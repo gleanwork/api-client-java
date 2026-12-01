@@ -90,7 +90,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @return The async call builder
      */
@@ -101,7 +101,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<PlatformAgentsCreateResponse>} - The async response
@@ -113,7 +113,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -215,7 +215,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @return The async call builder
      */
@@ -226,7 +229,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
@@ -240,7 +246,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
