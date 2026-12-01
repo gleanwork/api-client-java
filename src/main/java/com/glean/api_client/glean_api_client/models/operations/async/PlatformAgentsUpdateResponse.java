@@ -35,7 +35,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
     private HttpResponse<Blob> rawResponse;
 
     /**
-     * Agent updated and published.
+     * Agent updated.
      */
     private Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse;
 
@@ -88,7 +88,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
     }
 
     /**
-     * Agent updated and published.
+     * Agent updated.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -129,7 +129,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
     }
 
     /**
-     * Agent updated and published.
+     * Agent updated.
      */
     public PlatformAgentsUpdateResponse withPlatformAgentGetResponse(PlatformAgentGetResponse platformAgentGetResponse) {
         Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -139,7 +139,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
 
 
     /**
-     * Agent updated and published.
+     * Agent updated.
      */
     public PlatformAgentsUpdateResponse withPlatformAgentGetResponse(Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse) {
         Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -226,7 +226,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
 
 
         /**
-         * Agent updated and published.
+         * Agent updated.
          */
         public Builder platformAgentGetResponse(PlatformAgentGetResponse platformAgentGetResponse) {
             Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -235,7 +235,7 @@ public class PlatformAgentsUpdateResponse implements AsyncResponse {
         }
 
         /**
-         * Agent updated and published.
+         * Agent updated.
          */
         public Builder platformAgentGetResponse(Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse) {
             Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
