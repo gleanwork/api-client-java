@@ -38,6 +38,8 @@ public class AsyncGlean {
 
     private final AsyncChat chat;
 
+    private final AsyncModels models;
+
     private final AsyncSkills skills;
 
     private final AsyncSearch search;
@@ -45,6 +47,8 @@ public class AsyncGlean {
     private final AsyncAdmin admin;
 
     private final AsyncDepartments departments;
+
+    private final AsyncAnonymousauthtokens anonymousauthtokens;
 
     private final AsyncUsers users;
 
@@ -64,6 +68,10 @@ public class AsyncGlean {
         return chat;
     }
 
+    public AsyncModels models() {
+        return models;
+    }
+
     public AsyncSkills skills() {
         return skills;
     }
@@ -78,6 +86,10 @@ public class AsyncGlean {
 
     public AsyncDepartments departments() {
         return departments;
+    }
+
+    public AsyncAnonymousauthtokens anonymousauthtokens() {
+        return anonymousauthtokens;
     }
 
     public AsyncUsers users() {
@@ -108,10 +120,12 @@ public class AsyncGlean {
         this.sdkConfiguration = sdkConfiguration;
         this.agents = new AsyncAgents(syncSDK.agents(), sdkConfiguration);
         this.chat = new AsyncChat(syncSDK.chat(), sdkConfiguration);
+        this.models = new AsyncModels(syncSDK.models(), sdkConfiguration);
         this.skills = new AsyncSkills(syncSDK.skills(), sdkConfiguration);
         this.search = new AsyncSearch(syncSDK.search(), sdkConfiguration);
         this.admin = new AsyncAdmin(syncSDK.admin(), sdkConfiguration);
         this.departments = new AsyncDepartments(syncSDK.departments(), sdkConfiguration);
+        this.anonymousauthtokens = new AsyncAnonymousauthtokens(syncSDK.anonymousauthtokens(), sdkConfiguration);
         this.users = new AsyncUsers(syncSDK.users(), sdkConfiguration);
         this.documents = new AsyncDocuments(syncSDK.documents(), sdkConfiguration);
         this.triggers = new AsyncTriggers(syncSDK.triggers(), sdkConfiguration);

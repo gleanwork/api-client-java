@@ -26,10 +26,20 @@ import java.util.Optional;
  */
 public class PlatformAdminAgentFilter {
     /**
-     * The agent field to filter on. name matches agents whose name contains the value. description matches
-     * agents whose description contains the value.
+     * What to filter on.
+     * - name: matches agents whose name contains the value, ignoring case and
+     * surrounding whitespace. Each value is at most 256 characters.
      * 
-     * <p>Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+     * <p>- description: matches agents whose description contains the value,
+     * ignoring case and surrounding whitespace. Each value is at most 256
+     * characters.
+     * 
+     * <p>- is_orphaned: "true" matches agents with no owner who is an active user,
+     * meaning a user who is still in the workspace's people directory. This
+     * includes agents owned only by identity-provider groups or departments and
+     * agents with no owner. "false" matches the other agents. Agents built by
+     * Glean, including Turnkey agents, are never orphaned. Any other value
+     * returns 400.
      */
     @JsonProperty("field")
     @SpeakeasyMetadata("queryParam:name=field")
@@ -70,10 +80,20 @@ public class PlatformAdminAgentFilter {
     }
 
     /**
-     * The agent field to filter on. name matches agents whose name contains the value. description matches
-     * agents whose description contains the value.
+     * What to filter on.
+     * - name: matches agents whose name contains the value, ignoring case and
+     * surrounding whitespace. Each value is at most 256 characters.
      * 
-     * <p>Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+     * <p>- description: matches agents whose description contains the value,
+     * ignoring case and surrounding whitespace. Each value is at most 256
+     * characters.
+     * 
+     * <p>- is_orphaned: "true" matches agents with no owner who is an active user,
+     * meaning a user who is still in the workspace's people directory. This
+     * includes agents owned only by identity-provider groups or departments and
+     * agents with no owner. "false" matches the other agents. Agents built by
+     * Glean, including Turnkey agents, are never orphaned. Any other value
+     * returns 400.
      */
     @JsonIgnore
     public String field() {
@@ -103,10 +123,20 @@ public class PlatformAdminAgentFilter {
 
 
     /**
-     * The agent field to filter on. name matches agents whose name contains the value. description matches
-     * agents whose description contains the value.
+     * What to filter on.
+     * - name: matches agents whose name contains the value, ignoring case and
+     * surrounding whitespace. Each value is at most 256 characters.
      * 
-     * <p>Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+     * <p>- description: matches agents whose description contains the value,
+     * ignoring case and surrounding whitespace. Each value is at most 256
+     * characters.
+     * 
+     * <p>- is_orphaned: "true" matches agents with no owner who is an active user,
+     * meaning a user who is still in the workspace's people directory. This
+     * includes agents owned only by identity-provider groups or departments and
+     * agents with no owner. "false" matches the other agents. Agents built by
+     * Glean, including Turnkey agents, are never orphaned. Any other value
+     * returns 400.
      */
     public PlatformAdminAgentFilter withField(String field) {
         Utils.checkNotNull(field, "field");
@@ -186,10 +216,20 @@ public class PlatformAdminAgentFilter {
 
 
         /**
-         * The agent field to filter on. name matches agents whose name contains the value. description matches
-         * agents whose description contains the value.
+         * What to filter on.
+         * - name: matches agents whose name contains the value, ignoring case and
+         * surrounding whitespace. Each value is at most 256 characters.
          * 
-         * <p>Matching ignores case and surrounding whitespace. Each value is at most 256 characters.
+         * <p>- description: matches agents whose description contains the value,
+         * ignoring case and surrounding whitespace. Each value is at most 256
+         * characters.
+         * 
+         * <p>- is_orphaned: "true" matches agents with no owner who is an active user,
+         * meaning a user who is still in the workspace's people directory. This
+         * includes agents owned only by identity-provider groups or departments and
+         * agents with no owner. "false" matches the other agents. Agents built by
+         * Glean, including Turnkey agents, are never orphaned. Any other value
+         * returns 400.
          */
         public Builder field(String field) {
             Utils.checkNotNull(field, "field");

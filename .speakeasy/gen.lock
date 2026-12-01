@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 0359d4fe-2923-46fc-aaca-cf70b48dcfa1
 management:
-  docChecksum: 094550a27208e9e96bd1acb0ce2e6060
+  docChecksum: e404575285afab94491c593bded9d1e7
   docVersion: 0.9.0
   speakeasyVersion: 1.813.1
   generationVersion: 2.969.4
-  releaseVersion: 0.18.1
-  configChecksum: 5219abbffec650f9e58acf9e75e44e26
+  releaseVersion: 0.18.2
+  configChecksum: 6a8bba9abb770d0ff8ed2a76004bb554
   repoURL: https://github.com/gleanwork/api-client-java.git
   installationURL: https://github.com/gleanwork/api-client-java
   published: true
 persistentEdits:
-  generation_id: acb8a5a4-391a-431b-84d0-049349b056fc
-  pristine_commit_hash: 95d41ae0f1bde4a89463533416daaab545285cd7
-  pristine_tree_hash: 78702f0d7e949888c1a83cd72ccfd6895ac73432
+  generation_id: d51825ee-9ea9-431a-be52-80bc09fc068c
+  pristine_commit_hash: 32c259767028a91153dd55bce57a5cbad132e8f9
+  pristine_tree_hash: a051841a0d6eb3b4bdbcd6c23cc10f3a3e74f74f
 features:
   java:
     acceptHeaders: 2.81.2
@@ -1966,8 +1966,8 @@ trackedFiles:
     pristine_git_object: 89b36e083c1ba618a73e1628b7ca0ee941b7bfb2
   docs/models/components/PlatformAdminAgentFilter.md:
     id: 42b881168b08
-    last_write_checksum: sha1:4d838b0e6bc94783a12cf270853d98ff268ec84d
-    pristine_git_object: 216cc0d892939294f62a45f462162cc5082351ed
+    last_write_checksum: sha1:4f179e5593adcd633802e1a17fdffc5c76eff2f9
+    pristine_git_object: 759c8887638aceff291db99de05271dc97461627
   docs/models/components/PlatformAdminAgentFilterOperator.md:
     id: ff3406b7d5ec
     last_write_checksum: sha1:975c897225497c77b2abcfa4d3c606422c01322c
@@ -2150,8 +2150,8 @@ trackedFiles:
     pristine_git_object: e1dadc88a3743b9708b67b5a9a871c65b0a722ef
   docs/models/components/PlatformAgentUpdateRequest.md:
     id: 41e36e0ebaf5
-    last_write_checksum: sha1:c7113954ef6548b1cec48bb554134a5c7874283c
-    pristine_git_object: db897956421d3778408350b0c5119a431b0d5941
+    last_write_checksum: sha1:4c84c1a6ce9469aa045872b785936069f4d44214
+    pristine_git_object: 12a3a078037b3063ebe74d76cece9ea02e573d89
   docs/models/components/PlatformAgentsSearchRequest.md:
     id: 402f9db01fba
     last_write_checksum: sha1:efddcad835ad367ba6b700e2ce2893225fa7c82b
@@ -2160,6 +2160,10 @@ trackedFiles:
     id: 62eace9b8227
     last_write_checksum: sha1:632b5b991321c556416d437cb95cf5e51b3756b6
     pristine_git_object: d99b7704ed42401b74abccaaf46ad0aee9106b74
+  docs/models/components/PlatformAnonymousAuthToken.md:
+    id: 14233cac3e18
+    last_write_checksum: sha1:c5c344414309c59d23768b1f7a0041457ae9e99b
+    pristine_git_object: dfc0e6c2ac2e5c6a3da42e8f306e303fe77f1aba
   docs/models/components/PlatformAuthenticationSuggestion.md:
     id: 4f1565fdf46c
     last_write_checksum: sha1:2fb750681c98190e6d7ed4f21d4fd812e38ccec9
@@ -2380,6 +2384,10 @@ trackedFiles:
     id: 4f00756c77e6
     last_write_checksum: sha1:8a391070d3f8e58a29b53b34e71ea702519f0b38
     pristine_git_object: b14d42cc1ba1c22a2a6f454dac3b4c197133e443
+  docs/models/components/PlatformCreateAnonymousAuthTokenResponse.md:
+    id: ddd545a4ebfa
+    last_write_checksum: sha1:23b28da72c869877b7b1a4309b862a45dea949ab
+    pristine_git_object: b4bee0e49fcea9eaa666a98541b43ae0f0b423fa
   docs/models/components/PlatformDatasourceFilterInfo.md:
     id: 7ab826a1b826
     last_write_checksum: sha1:ef85fe704868fcbd977cefc6d615b8cde018a616
@@ -2532,6 +2540,22 @@ trackedFiles:
     id: 9a342ef6181d
     last_write_checksum: sha1:775ff2e4af1058ae3560093e7899e54ba84c43f8
     pristine_git_object: 9e1c93ff25cade1c7c04c05ee9f54b80172e07aa
+  docs/models/components/PlatformModel.md:
+    id: 5de8b573cd39
+    last_write_checksum: sha1:72e9d99a6aea8f060f076ed143025139cfd4f3a9
+    pristine_git_object: 54c357b83594a532707ca77fab12c1e78a7872bd
+  docs/models/components/PlatformModelChatEndpoint.md:
+    id: 0af063826a19
+    last_write_checksum: sha1:990f72ed3aafe9e5ad5268b76e6c1d95d425531f
+    pristine_git_object: ed92e845a79a2283b43e2339e91972b69229707a
+  docs/models/components/PlatformModelEndpoints.md:
+    id: da7459b48e7f
+    last_write_checksum: sha1:21ea9a93b7d6dedaa086b703e8ecc71893094b69
+    pristine_git_object: 06a14d8de12ad05cf63aa78c6a8dcc15d3adb2af
+  docs/models/components/PlatformModelsListResponse.md:
+    id: effd61526933
+    last_write_checksum: sha1:fd9e596a141f3a789930428f2199aa3da207c102
+    pristine_git_object: d98a40824e93633359be44531a38cb7cac498e43
   docs/models/components/PlatformOAuthClient.md:
     id: dc9e22963f14
     last_write_checksum: sha1:031483e5fa6046e7dc59584d4f87fd4c0ce09c28
@@ -2588,6 +2612,10 @@ trackedFiles:
     id: a89d7785f103
     last_write_checksum: sha1:3b700665719809b98c8908f81168091021a2e763
     pristine_git_object: 3f6de73eb45fcff1aab314f236d903c26ae92b3e
+  docs/models/components/PlatformReasoningEffort.md:
+    id: ad0942a9c351
+    last_write_checksum: sha1:b0e83a71246f12bc4e66a06fe4a3124f021dac44
+    pristine_git_object: 09a7dc403cdb37f542610abbfa9975ff610797e9
   docs/models/components/PlatformResult.md:
     id: b0d7a2d55a3c
     last_write_checksum: sha1:013df1ce92a61c910c4dcd8282d9ebc39834ef8b
@@ -4040,6 +4068,14 @@ trackedFiles:
     id: 0bf55414a5ca
     last_write_checksum: sha1:c1513708013028c8d8c9d1e83b32f73d906b4eb8
     pristine_git_object: 520453c31aff144952b4ae5748c5559a8e242d40
+  docs/models/operations/GetImageRequest.md:
+    id: a9753f34fe8f
+    last_write_checksum: sha1:fc0bb629c1da8424eb3317ebd628eee660d11994
+    pristine_git_object: c9d1b08648e711f347c1404f09cdb0330a5d43ef
+  docs/models/operations/GetImageResponse.md:
+    id: daa6cb0cb7e0
+    last_write_checksum: sha1:de59844b7646b2f3af93d27a450e9a05fe21fb90
+    pristine_git_object: 18c68bf6c06ed0169cbc605eda98f525f2459f31
   docs/models/operations/GetPersonPhotoRequest.md:
     id: 01b1cebf85ff
     last_write_checksum: sha1:b2680cb6db5b902a127ae19c97b1005a6c928b5a
@@ -4298,8 +4334,8 @@ trackedFiles:
     pristine_git_object: 7ec951818fbef87d1867f6c1756937757ce80b4f
   docs/models/operations/PlatformAdminAgentsListRequest.md:
     id: 8c87fc08cc3d
-    last_write_checksum: sha1:57cc07705c236de53ffdbbf4dd4269f368736bf5
-    pristine_git_object: 5262af0ec6ab0537dd18dc632137cba4f289a514
+    last_write_checksum: sha1:9e8fd2340e636cf6813bddb951de123c46c205d7
+    pristine_git_object: 4ecfcac2f498c0581c020872dc24bd25c079683d
   docs/models/operations/PlatformAdminAgentsListResponse.md:
     id: 51d3b14a81cb
     last_write_checksum: sha1:96ba1fd31bb5517237602563ed7d8dae285f9c94
@@ -4432,6 +4468,10 @@ trackedFiles:
     id: 82db6dc29e39
     last_write_checksum: sha1:d730d624e7c862d405843f12de3d9fb16e478c9e
     pristine_git_object: fc11735f7d2dec587886c82eed0e7134a279447e
+  docs/models/operations/PlatformAnonymousAuthTokensCreateResponse.md:
+    id: bb21919b88d4
+    last_write_checksum: sha1:1d84e28689e98b4d2e291148abf244a3ef5078c2
+    pristine_git_object: ea360925b1c2b2cd4092d08af5db2620675285f0
   docs/models/operations/PlatformChatCancelRequest.md:
     id: 9f6d60a325ec
     last_write_checksum: sha1:63aa8de03596c06101cc14bbd424126189c71279
@@ -4446,8 +4486,8 @@ trackedFiles:
     pristine_git_object: eb733534ae775f35501834b2719906c02f811bf7
   docs/models/operations/PlatformChatCreateRequest.md:
     id: 4fd6bd954008
-    last_write_checksum: sha1:d77984c4da6afc6d5bd186781f4054d470067d3a
-    pristine_git_object: be17d27e83a4c342ab05ee8a802c030025dabc71
+    last_write_checksum: sha1:aa301314eb192284bf6c110e96e0840e3edab4ed
+    pristine_git_object: 97c6687df799228063460361acf9cd0e8244667e
   docs/models/operations/PlatformChatCreateResponse.md:
     id: 92f81c654e6d
     last_write_checksum: sha1:56ac3cdd9f162b2ce64e515268a3c342ac48ca7d
@@ -4458,8 +4498,8 @@ trackedFiles:
     pristine_git_object: 1e95b3c5cfd4ddda44a99bdc3f21f4b731945bb1
   docs/models/operations/PlatformChatCreateStreamRequest.md:
     id: 5549db932a83
-    last_write_checksum: sha1:7739999d24c9dae4254a3a78911eeb7387f9817c
-    pristine_git_object: 049d00d8c7ccf11524043851969ca27a42ecce0e
+    last_write_checksum: sha1:12baee262f29d396fd6b744b8794961c3f71a4b2
+    pristine_git_object: afc63bf132b90f1cb947ea97797d38b0742f4c08
   docs/models/operations/PlatformChatCreateStreamResponse.md:
     id: 3c3852ec4a32
     last_write_checksum: sha1:7fb6b5ae80a36a8ef1e90981bb7bf89b5ab12353
@@ -4516,6 +4556,14 @@ trackedFiles:
     id: cc89b33d8216
     last_write_checksum: sha1:f1c21bb0f4d856ddb9e72bc43587673c79f68f6a
     pristine_git_object: b3389f2a221a671988a54f2645f932feb26e4d36
+  docs/models/operations/PlatformModelsListRequest.md:
+    id: 42f990ca83f0
+    last_write_checksum: sha1:82d222e1d14370680bfe681b1ca5c826ce8b74a4
+    pristine_git_object: 5ee4e0b0bb80008acd912b3d85477acfdcbed397
+  docs/models/operations/PlatformModelsListResponse.md:
+    id: "984166035802"
+    last_write_checksum: sha1:4ea352614f336bcbb11474fb2a7370a59b6ee377
+    pristine_git_object: 5a9a0af2dde26db36f50db2fb1f6c483f13fd530
   docs/models/operations/PlatformSearchFiltersRequest.md:
     id: 1a4008095fc4
     last_write_checksum: sha1:cd7c15a3f2da10917713db2b6bcf26e046df624c
@@ -5042,8 +5090,8 @@ trackedFiles:
     pristine_git_object: f3ecb5fda2b888721a48e50acb4e541bcc09a757
   docs/sdks/adminagents/README.md:
     id: 665e1b8d841f
-    last_write_checksum: sha1:6fb1c641fcec4706aa0111b4a73afebf8912b468
-    pristine_git_object: 7eda77d81d0f5cf5d489d4efae409e998291c913
+    last_write_checksum: sha1:13506abe7bbf0204f6f67401582ab8ad4f5167f0
+    pristine_git_object: b04344deb92b737c8b872486c2d58552cdf31348
   docs/sdks/agents/README.md:
     id: 5965d8232fd8
     last_write_checksum: sha1:c7f76285dbcac90301412436bfdb5f3e52fabe74
@@ -5052,6 +5100,10 @@ trackedFiles:
     id: 3d2e130a217c
     last_write_checksum: sha1:d518fe37c613bdef6f738b2e1ef52918bc782324
     pristine_git_object: 1ff9291d32d18fb9e26d0918577e6a6fee7d1bb0
+  docs/sdks/anonymousauthtokens/README.md:
+    id: 85d9ff725d47
+    last_write_checksum: sha1:78d5bc937e0797b84bf9ce4f543b1843c79c1630
+    pristine_git_object: 29482c2b49db137779842fb9c1d53475e54cd75c
   docs/sdks/answers/README.md:
     id: d1b7559999eb
     last_write_checksum: sha1:83347ba1bdce97b7b5cedb4aaf7f55070028ae6e
@@ -5070,8 +5122,8 @@ trackedFiles:
     pristine_git_object: 401ff982eaf16538bca2018203658a97f1ef4dc5
   docs/sdks/clientchat/README.md:
     id: baf998e3d238
-    last_write_checksum: sha1:0454cf41696f086dc21a0e8b442c270aa836c4be
-    pristine_git_object: 9798b4df82979dc3f8de62189cc5a07352fe21e9
+    last_write_checksum: sha1:278955c82202d220eca6413d6e21252531527684
+    pristine_git_object: 5b0cb2481900f393b77aceb89baaab969a609b26
   docs/sdks/clientdatasources/README.md:
     id: 0d629dc3ac5b
     last_write_checksum: sha1:5b80d287a3926544af948472c94aeb04b2a3209d
@@ -5148,6 +5200,10 @@ trackedFiles:
     id: 3f1f6d38fc33
     last_write_checksum: sha1:7861d928d090e50eaf4810cb18cb7adf373311de
     pristine_git_object: c5481713e9d49b78441fa006867dbab9b1cd1e16
+  docs/sdks/models/README.md:
+    id: b35bdf4bc7ed
+    last_write_checksum: sha1:e31f19089e921c495c9422410b23e64de5ca870c
+    pristine_git_object: ad51ff6c61f7c415508992b88e695229d70451b8
   docs/sdks/people/README.md:
     id: ff7b3ee21c2b
     last_write_checksum: sha1:11c7df9319425c3e6576de530c4ed73afe1caf2f
@@ -5202,8 +5258,8 @@ trackedFiles:
     pristine_git_object: 3decbce5bd40edbe278c1c5d2dbf585808e51d9a
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:f0954939708ad223a96609f23b296330ee78e5e9
-    pristine_git_object: 79d319c294e0f63e98a495bdbc4d7eb376394a01
+    last_write_checksum: sha1:e4c07cf0b84c1988c4bb6573a0123105261cdc55
+    pristine_git_object: 5dab3deb85387c85fe35cbbde746a8ee19f2eafc
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5248,6 +5304,10 @@ trackedFiles:
     id: 23fcf3ba5c75
     last_write_checksum: sha1:49afa7eb192ac32207a8348014518572efd9839c
     pristine_git_object: bd020833a06b14591863b55cce06c90afbcaafb1
+  src/main/java/com/glean/api_client/glean_api_client/Anonymousauthtokens.java:
+    id: e62bcbd1dc39
+    last_write_checksum: sha1:d7ed20b93fd8750cc067fec219e5b0925f6d54a0
+    pristine_git_object: e655c7a9329cd8b33a2761d785f86e4ac6e49094
   src/main/java/com/glean/api_client/glean_api_client/Answers.java:
     id: c21a171153db
     last_write_checksum: sha1:006fcbe7fa0f071d4c420f9a2f7e7205140fd2f4
@@ -5272,6 +5332,10 @@ trackedFiles:
     id: a4630e10d992
     last_write_checksum: sha1:7c428035d52f3d30599e89dddc3f339b972287be
     pristine_git_object: c9e663e4f900f5440bb06b7d7702884ee4864adc
+  src/main/java/com/glean/api_client/glean_api_client/AsyncAnonymousauthtokens.java:
+    id: b25c41602a44
+    last_write_checksum: sha1:5f1a35e267b80b42e87cea9b77539b72956b6dca
+    pristine_git_object: f1d6ace253347ce8683488b08e8bab5e035bc221
   src/main/java/com/glean/api_client/glean_api_client/AsyncAnswers.java:
     id: 2a2ddc20b08c
     last_write_checksum: sha1:47b1557dc1907d87d1637cba2d44740ce6cdf472
@@ -5294,8 +5358,8 @@ trackedFiles:
     pristine_git_object: cc6f794be77e4a3282336b71a4c3b4f741242e04
   src/main/java/com/glean/api_client/glean_api_client/AsyncClientChat.java:
     id: 4576354be4d8
-    last_write_checksum: sha1:3305b3f281c29ca23a8051cbb626582cfcc6b8d8
-    pristine_git_object: 03102976a7524230dab528b26bb6c7c655f10bde
+    last_write_checksum: sha1:fb0898cd6bc2c33dd65e5df9ae8eef6224f2e142
+    pristine_git_object: 88c48a7f661d29188b193d3c2261043565c577b9
   src/main/java/com/glean/api_client/glean_api_client/AsyncClientDatasources.java:
     id: a823c73e3290
     last_write_checksum: sha1:566f713df702645fdfe78e3d891003053b3a41c4
@@ -5350,8 +5414,8 @@ trackedFiles:
     pristine_git_object: ff5b227a3addb82a53c7712f4316e79dfde9fccf
   src/main/java/com/glean/api_client/glean_api_client/AsyncGlean.java:
     id: 41f5be2f8342
-    last_write_checksum: sha1:ace611ba628de3f69c048030d0cd635c28b1baec
-    pristine_git_object: 9d158d3effff93d487bfca9ac5f09fd1860987fa
+    last_write_checksum: sha1:5a63a8ff6883c431c523acbb56361dbdda4d4beb
+    pristine_git_object: c05eeda158cb3e162f926308d925f4fee1472e3e
   src/main/java/com/glean/api_client/glean_api_client/AsyncGovernance.java:
     id: 38b2443ece41
     last_write_checksum: sha1:d98fcd8de4bbdd2455f0b186d630f68cf0aede69
@@ -5392,6 +5456,10 @@ trackedFiles:
     id: be0304ffa4cc
     last_write_checksum: sha1:d5392d79b27aaf784da25ca05cc3438f3d3a4e85
     pristine_git_object: 1da4fb524af54b4a9c724dfaaf605f77c6b3cd86
+  src/main/java/com/glean/api_client/glean_api_client/AsyncModels.java:
+    id: 35f28a5acb80
+    last_write_checksum: sha1:055088cebf4faee5d8c8759c9421b08094f4b43f
+    pristine_git_object: 4c1acec00abc810e8a4d1014fa8a45b5eb8fc2c5
   src/main/java/com/glean/api_client/glean_api_client/AsyncOauth.java:
     id: 79625a2e57f6
     last_write_checksum: sha1:7089c19e0429aae397c185df388d0a890c8e65a3
@@ -5462,8 +5530,8 @@ trackedFiles:
     pristine_git_object: 8f9f2afc22ab200d529975d8d8c1a2d9530051f7
   src/main/java/com/glean/api_client/glean_api_client/ClientChat.java:
     id: 22b392d75521
-    last_write_checksum: sha1:9a9d453166ac5dca975e8a0a7f6d974b81679759
-    pristine_git_object: 6999a981990de8a02fd6597f135d5c6ea20ccd58
+    last_write_checksum: sha1:7830c40df20926acfb84e30cf711a3f7a1e6bb79
+    pristine_git_object: 00e09d3ab56e6f38442c9e4731b94d3cf9fb8bc6
   src/main/java/com/glean/api_client/glean_api_client/ClientDatasources.java:
     id: 85d636ad0221
     last_write_checksum: sha1:3c8d9e4af9d360aaa3a46e6a6a0d4f3edca960ff
@@ -5518,8 +5586,8 @@ trackedFiles:
     pristine_git_object: e2814c9220cc32bd6bf6a99a1e45dfd55fb633a4
   src/main/java/com/glean/api_client/glean_api_client/Glean.java:
     id: ebe9053b14eb
-    last_write_checksum: sha1:9ba65a326db249104ae9d5715aeb59e96a046eb6
-    pristine_git_object: 8ad875f3b46c6c57d3fa735a0d745506613b1692
+    last_write_checksum: sha1:e5b892958ef1bb7a5e816aebd6c8f3aea6f342be
+    pristine_git_object: 4303e2841c8efcdcd4defe9f9f02acc61f8a03d9
   src/main/java/com/glean/api_client/glean_api_client/Governance.java:
     id: 2d4a3c95da6a
     last_write_checksum: sha1:66221fd24d5e17ecdfed6bf44bbd6f73a1f93c67
@@ -5560,6 +5628,10 @@ trackedFiles:
     id: 7bc5862fa1f8
     last_write_checksum: sha1:2d4f1d412f2b9d08fc111e6ddfb0042c4e5ebac6
     pristine_git_object: 595c4424b8501e72ee72ebfc739fff14d8e965a2
+  src/main/java/com/glean/api_client/glean_api_client/Models.java:
+    id: 350c2beb8f80
+    last_write_checksum: sha1:c5562e6e843da226af36f430ec63891ea16fbf1a
+    pristine_git_object: 4ee9883e071984c3e79aff09f8045976e45d9b09
   src/main/java/com/glean/api_client/glean_api_client/Oauth.java:
     id: 9c1ebdd91bb6
     last_write_checksum: sha1:2e55e00d564b2ff54818a9b0be3a0562b8a34346
@@ -5586,8 +5658,8 @@ trackedFiles:
     pristine_git_object: 7b602f4005b8033d4d3c3e71ea1d7118eb47abaa
   src/main/java/com/glean/api_client/glean_api_client/SDKConfiguration.java:
     id: d5fcc61f5992
-    last_write_checksum: sha1:8c6bad67fb379ca3c0d5e3304ec4d94a1c66b948
-    pristine_git_object: df8079d333d3c71cf7bb391583dea3276f339cfa
+    last_write_checksum: sha1:2c775418888e3dcf80ae440fa465e7f6347fd323
+    pristine_git_object: 062ba278ce25229b01adf3d50ee4132c870f4714
   src/main/java/com/glean/api_client/glean_api_client/Search.java:
     id: f22d94b920b5
     last_write_checksum: sha1:1f78fef1e3e7efa317f39117e8ecd550bd2d0c30
@@ -7542,8 +7614,8 @@ trackedFiles:
     pristine_git_object: 0e422d22d595291835aa66af04cc03735e862a40
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAdminAgentFilter.java:
     id: d2de9d411d72
-    last_write_checksum: sha1:010cfe7562468d4f5c8fe70bff963ba266c632bc
-    pristine_git_object: be075c7746a42453392a0026fd3e517adb0b1d3a
+    last_write_checksum: sha1:965b9efeaf183f201b0210894d7b10858bed1537
+    pristine_git_object: f23b8fbd61cf8a081fa800d20bbc374b5242fea2
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAdminAgentFilterOperator.java:
     id: 29d662021871
     last_write_checksum: sha1:5d02de76a40008d40353f926601d72bc1e3f6a69
@@ -7730,8 +7802,8 @@ trackedFiles:
     pristine_git_object: d113322aab1e8ecffb93f58f7d95e877bc3c4167
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAgentUpdateRequest.java:
     id: "441703233469"
-    last_write_checksum: sha1:6a633017cb6e20b951165a3ab0ae27b246be7144
-    pristine_git_object: 40be57ae82d7553a193747aadf00c93f83e0587f
+    last_write_checksum: sha1:8154279d661c99affe3eeb65a5f96416212198b5
+    pristine_git_object: 34792f8bdc0b7eaa4e60697896b6b08c0607c8a9
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAgentsSearchRequest.java:
     id: bde39542be1c
     last_write_checksum: sha1:1af0591cb43cd18de14e26d90eabcfe43201eec0
@@ -7740,6 +7812,10 @@ trackedFiles:
     id: afb7301ebc31
     last_write_checksum: sha1:7c785dc14bc08d5ad72713edaff23b0a2bcbe3fc
     pristine_git_object: aa733159fc31e4d8d3d3719580082697b36892ed
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAnonymousAuthToken.java:
+    id: 5891bd9b6865
+    last_write_checksum: sha1:ca1cd42f44259234d64d02662b8546c045c49ef4
+    pristine_git_object: 0c4125364ee195d3f32e7d0ead1dda29b62d4cb7
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformAuthenticationSuggestion.java:
     id: 26e31c675ddd
     last_write_checksum: sha1:9eb3ad5b404eb201d098e26461ff9db9b8c8503c
@@ -7968,6 +8044,10 @@ trackedFiles:
     id: de39566bcffe
     last_write_checksum: sha1:769c4d48aedfb3638a6dde3e762d9373b3155d20
     pristine_git_object: 6c3564656db7d82a7cb0abfc6479e3bb0d163cc6
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformCreateAnonymousAuthTokenResponse.java:
+    id: 7bdfd2c56211
+    last_write_checksum: sha1:f0d3a6adea3046d8e91d86535b8bbe93f6017442
+    pristine_git_object: 659de3396746e03168271b26beb3d585b701139e
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformDatasourceFilterInfo.java:
     id: 95720dbf07ab
     last_write_checksum: sha1:fd5b3ed08348118c2d647c213c8a0d5e95176e0d
@@ -8120,6 +8200,22 @@ trackedFiles:
     id: 0193c8455994
     last_write_checksum: sha1:7a84c8cb93dc398cdb02d17f620fe6db00823106
     pristine_git_object: 5c5d904be155a548daa58f9622f33511d275abc5
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformModel.java:
+    id: 46d22abb7663
+    last_write_checksum: sha1:5c74d681e6bd542851feceed0a05a7452f4c7d8d
+    pristine_git_object: 77b8f09f855c7405586cb2895053c99a37c2c593
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformModelChatEndpoint.java:
+    id: f32469d5c391
+    last_write_checksum: sha1:fbadffc97a02115875fa097eed74f683bb5ff324
+    pristine_git_object: 7c94b485b67db5bcaa242138051665751a5eb019
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformModelEndpoints.java:
+    id: 3210ea3f0ab5
+    last_write_checksum: sha1:4447fa63e2aaaa36b84cc928a0acd8caa5e25b58
+    pristine_git_object: 0b618498190c507054e3268efa276fec855487a8
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformModelsListResponse.java:
+    id: c8d5322f5452
+    last_write_checksum: sha1:4520a898d06b674977aaac4a68c9f9aa1ef00e5f
+    pristine_git_object: 144b2114843074820e492634bf1f228c1b725395
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformOAuthClient.java:
     id: 6011f4d8ae09
     last_write_checksum: sha1:9ce0add837951f489ff5062503ecc04f00678c24
@@ -8176,6 +8272,10 @@ trackedFiles:
     id: 0e58c09c0b28
     last_write_checksum: sha1:8b469e1ec6948461d69d0d06162db756a2e31140
     pristine_git_object: 6c2a2883903d54f8255c0c35a01cb0d5d4cb37d2
+  src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformReasoningEffort.java:
+    id: 63edef007807
+    last_write_checksum: sha1:20a637e1be2ccbec095b7a5349da8cce24f5d3e7
+    pristine_git_object: f31925ac0f86d8aed65b08c052640655f9102390
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformResult.java:
     id: cfedffb9bb25
     last_write_checksum: sha1:740c36f3fdf792a7323b691c6c93ee705782d086
@@ -9868,6 +9968,18 @@ trackedFiles:
     id: e597d9ac1ff4
     last_write_checksum: sha1:1302053045bcbfc31d4bee0ea7a0f2970b47b352
     pristine_git_object: 1ca5c3b8b7b6d14f9beb97724ea38309fea553c3
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/GetImageRequest.java:
+    id: ed2f95161dca
+    last_write_checksum: sha1:8ce9e78d185bcde27f24cd652db355d6bb11cafd
+    pristine_git_object: 716d2c343d17649750f590851d3bf9f0a1d59b91
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/GetImageRequestBuilder.java:
+    id: d596133421f1
+    last_write_checksum: sha1:bc6e15f2aa38d407af69d781693272fa30966390
+    pristine_git_object: ad33eca3ce286f7960814922853f0aa04f7be579
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/GetImageResponse.java:
+    id: d063c638b077
+    last_write_checksum: sha1:cba7e0692d5b190feb2a2bb9c1a714000c8f8ef6
+    pristine_git_object: 2eb93a130e45a02add575879efee60fbc1a572f2
   src/main/java/com/glean/api_client/glean_api_client/models/operations/GetPersonPhotoRequest.java:
     id: 09b36d9c5470
     last_write_checksum: sha1:e4fe0123afec0865716794983a92d48bfbf88e26
@@ -10254,8 +10366,8 @@ trackedFiles:
     pristine_git_object: b9ea55b33ee7db77e6eb45e1623dc295a7aa5f98
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformAdminAgentsListRequest.java:
     id: 4d44ea644eae
-    last_write_checksum: sha1:f1e2f6cb79061866406f2195c16ae52c70b88f1c
-    pristine_git_object: 7a922df74f7ae41d520287ae6cbd829bb2fbd654
+    last_write_checksum: sha1:991c96ff2d3bd7d46caf44bbc412c8e2d6b13960
+    pristine_git_object: c3f3218d28d6368835d1462498101c81605f20fa
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformAdminAgentsListRequestBuilder.java:
     id: 3dc9b4882e76
     last_write_checksum: sha1:1b4136fb8c0b4909e932ebda530b86269c83b13e
@@ -10452,6 +10564,14 @@ trackedFiles:
     id: 461f85e467b2
     last_write_checksum: sha1:d1db1110dda0185103f04a80acfa023c0e4a2ce2
     pristine_git_object: 0b27779293d25cd145b8680fd9e52acb5dffdad6
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformAnonymousAuthTokensCreateRequestBuilder.java:
+    id: 444b46d638a0
+    last_write_checksum: sha1:db6abf6ecd2838687bbde9bfa46c101ffb27638f
+    pristine_git_object: 481f5309580e175df0f6afc822594e0669b673cb
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformAnonymousAuthTokensCreateResponse.java:
+    id: 51bc20c8d693
+    last_write_checksum: sha1:c2ab123534c085685e2012d4ab2b102194cbb0ab
+    pristine_git_object: 55bda98839b5d5c3c46ad8ed255a4957d65d57bc
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformChatCancelRequest.java:
     id: 55362cdc393e
     last_write_checksum: sha1:f6c89bf6721bef877570209a23a5e52532fdc14c
@@ -10470,8 +10590,8 @@ trackedFiles:
     pristine_git_object: b49d59212c5d34379fd0566e49b864de9e9aa718
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformChatCreateRequest.java:
     id: 4fe284ab93e7
-    last_write_checksum: sha1:fd650c3ae25923b2ea88ac215d44b219526e41c8
-    pristine_git_object: 9c4580b9c52aae14fb7517f0b2333a23ff3d2f10
+    last_write_checksum: sha1:1048f011d5c4e4424604e98d9f46b80867a5dd00
+    pristine_git_object: d6d29a6dfc63b6aa644677e72c15ce143c8af1eb
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformChatCreateRequestBuilder.java:
     id: 46e42c43e442
     last_write_checksum: sha1:ac7abac5a6c819719c591687e09f073ae2c0b650
@@ -10486,8 +10606,8 @@ trackedFiles:
     pristine_git_object: 564eea2ba1fc8dde5671ced8deb4f0f3e948ff00
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformChatCreateStreamRequest.java:
     id: 51c993a3bf3f
-    last_write_checksum: sha1:04cc404ea3161d8a66b4b3990eae8a613f2a8e02
-    pristine_git_object: 09b4e1c04405a1b6652a79c06f155b576164fac7
+    last_write_checksum: sha1:8ac0aeee0163a1e42290851df088fe06b5bb3d87
+    pristine_git_object: 09cdff94cbc7c6413cdeda25ff12481dbe58dcba
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformChatCreateStreamRequestBuilder.java:
     id: 233231117d7f
     last_write_checksum: sha1:ca5889291ecec57325fa97c82085d231b60c457f
@@ -10576,6 +10696,18 @@ trackedFiles:
     id: abd4eba9fb86
     last_write_checksum: sha1:5b02b91b23e7ee901104547095e3f7924dfd110e
     pristine_git_object: dcd81c1e74646ae8cb46b3a00e991f96e5c105b4
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformModelsListRequest.java:
+    id: 9a3c2de48b08
+    last_write_checksum: sha1:9ef205e0d3efb23efc31b292a7c54cbbd323e217
+    pristine_git_object: 202634603fca5a25687beef4ff479add2beb7a5d
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformModelsListRequestBuilder.java:
+    id: 8b6140e356ff
+    last_write_checksum: sha1:582c97648f1fb09a1fdd60296d5f71cec688a585
+    pristine_git_object: 2ea5386bbd25e48b69004baf52f5ab02a3ba42cf
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformModelsListResponse.java:
+    id: "84868597e214"
+    last_write_checksum: sha1:66f90e12fec4a8331d40a968a38bfbf63fe1cc3c
+    pristine_git_object: 0674c1494340055de1700701b2e11222d78273a8
   src/main/java/com/glean/api_client/glean_api_client/models/operations/PlatformSearchFiltersRequest.java:
     id: fbf5c5a7d902
     last_write_checksum: sha1:28a9be6e4a226c76371f91ad6e0bd7d9b138e340
@@ -11816,6 +11948,14 @@ trackedFiles:
     id: e96306d013c9
     last_write_checksum: sha1:b71efdf55a1c4282bfa4ef3b72c07edec6473d98
     pristine_git_object: 965882b3b3e77796c61b2b59186739e77a9c4548
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/GetImageRequestBuilder.java:
+    id: 170d195f00e6
+    last_write_checksum: sha1:42543399d4e3d8b1af80063efd09e4e93f9b1cf1
+    pristine_git_object: b223a7fba78e7336f7b9c095c1a074357553014c
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/GetImageResponse.java:
+    id: cae3d24a7f09
+    last_write_checksum: sha1:4d6745157b3731351c216f3fc3035b7f04693404
+    pristine_git_object: 3d714e50e04dd058b219b00a70f5f969a2ef7ef2
   src/main/java/com/glean/api_client/glean_api_client/models/operations/async/GetPersonPhotoRequestBuilder.java:
     id: fcdcb06f045b
     last_write_checksum: sha1:688cc7a59933aad38981fdf53c467c54d3970b1a
@@ -12200,6 +12340,14 @@ trackedFiles:
     id: 06e16a57e149
     last_write_checksum: sha1:d18f8e93cfff7d09bfaed8473e1d83589d83b38f
     pristine_git_object: 52c832e7326a532440f4cfdae12f93d707aa99d1
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformAnonymousAuthTokensCreateRequestBuilder.java:
+    id: e61a2d36d373
+    last_write_checksum: sha1:5ba2881dc182093a380fb0aff075f43ae9bcdc8b
+    pristine_git_object: 6f761da106c7e3285ed7ce0eda1d8eb2919cde89
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformAnonymousAuthTokensCreateResponse.java:
+    id: c6122783ea60
+    last_write_checksum: sha1:dc6e57d1e0588170ff6817061b329937613aba02
+    pristine_git_object: c554de96f096308067bf1efa0c151b1d1801e0c3
   src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformChatCancelRequestBuilder.java:
     id: 492bec4227dc
     last_write_checksum: sha1:b958dea73dd94bead421ca7df686027204b93b3d
@@ -12280,6 +12428,14 @@ trackedFiles:
     id: 8d8ac18f1e83
     last_write_checksum: sha1:5f10d3a14bbbfdf16852dc89fd681ad09e502dc2
     pristine_git_object: f58e294fa7648982ef78f39e5292d43a45b164db
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformModelsListRequestBuilder.java:
+    id: f1c6cb86b863
+    last_write_checksum: sha1:fff2b6f9fccd1594f4240964168711de0b75eeff
+    pristine_git_object: a941acc6153603e8b6839b5cefca7a1ad2de9f5e
+  src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformModelsListResponse.java:
+    id: a941d3e805df
+    last_write_checksum: sha1:78c81a47b81291d89076086ddd4367d93208324a
+    pristine_git_object: d7f038c90e1b1a69eb814918aa3565cc025b74b0
   src/main/java/com/glean/api_client/glean_api_client/models/operations/async/PlatformSearchFiltersRequestBuilder.java:
     id: d2c4c4038b1b
     last_write_checksum: sha1:0acafe9ae739ae574a1ac1cd8f3ca86c25d68953
@@ -13144,6 +13300,10 @@ trackedFiles:
     id: 46207fe96766
     last_write_checksum: sha1:02ff12bea0360cd6de0310858c3bb29cd0e91be4
     pristine_git_object: 112d140cef80d0dbd36db8c7b5f4a73101a82022
+  src/main/java/com/glean/api_client/glean_api_client/operations/GetImage.java:
+    id: 59bef7cc2194
+    last_write_checksum: sha1:f9096f20d7f2c52c2be7addd2e3996e5a1088e67
+    pristine_git_object: 97e3779985074b634593c0f5c5f36de76267ea73
   src/main/java/com/glean/api_client/glean_api_client/operations/GetPersonPhoto.java:
     id: 5d8e90bc9bec
     last_write_checksum: sha1:4dcbb8ceae966524c62b8c03af378f0a43061ace
@@ -13340,6 +13500,10 @@ trackedFiles:
     id: 8d2dcc6a3e5f
     last_write_checksum: sha1:edfcda71cb17bbb3c3c8269cde60c9fd9e1c6372
     pristine_git_object: c7a46ad6b3b8165ffbb3265a1ce45f2b60283f30
+  src/main/java/com/glean/api_client/glean_api_client/operations/PlatformAnonymousAuthTokensCreate.java:
+    id: 538ade37a25b
+    last_write_checksum: sha1:112e0ffbabdf6b4292b5d1c43f55ff916241d34b
+    pristine_git_object: ceaae425ff52f330bc036245a89aa965e6f55381
   src/main/java/com/glean/api_client/glean_api_client/operations/PlatformChatCancel.java:
     id: 4b78390c5d24
     last_write_checksum: sha1:af888311303bdd1300af8b583677506505586ceb
@@ -13380,6 +13544,10 @@ trackedFiles:
     id: 0189f1811a7d
     last_write_checksum: sha1:48f58c833859e08290f6ec87614d08a97980db24
     pristine_git_object: 6f90741ed89c271641316d6af83776e9e27d32ad
+  src/main/java/com/glean/api_client/glean_api_client/operations/PlatformModelsList.java:
+    id: 9e57aea3c88a
+    last_write_checksum: sha1:77a824fd92dfbbf9ee16c241805289073272eed3
+    pristine_git_object: 5716352f80b77fe0d186e5a87e4ef4f54493e270
   src/main/java/com/glean/api_client/glean_api_client/operations/PlatformSearch.java:
     id: 9b5d67796029
     last_write_checksum: sha1:e0fb857afd6fbfc965eaf37b40f6191862da923c
@@ -15695,6 +15863,35 @@ examples:
           application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
         "500":
           application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+  platform-models-list:
+    speakeasy-default-platform-models-list:
+      parameters:
+        query:
+          page_size: 20
+      responses:
+        "200":
+          application/json: {"results": [{"id": "GPT5_6_LUNA", "display_name": "Aliyah76", "creator": "<value>", "endpoints": {}}], "has_more": false, "next_cursor": "<value>", "request_id": "<id>"}
+        "400":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+        "500":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+  platform-anonymous-auth-tokens-create:
+    speakeasy-default-platform-anonymous-auth-tokens-create:
+      responses:
+        "201":
+          application/json: {"anonymous_auth_token": {"token": "<value>", "expires_at": "2026-08-31T08:43:32.756Z"}, "request_id": "<id>"}
+        "400":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+        "500":
+          application/problem+json: {"type": "https://developers.glean.com/errors/invalid-cursor", "title": "Invalid Pagination Cursor", "status": 400, "detail": "The provided cursor has expired. Start a new search to get a fresh cursor.\n", "code": "invalid_cursor", "documentation_url": "https://developers.glean.com/errors/invalid-cursor", "request_id": "req_7f8a9b0c1d2e", "errors": [{"pointer": "/messages/0/role", "detail": "Must be one of: USER, GLEAN_AI.", "code": "invalid_cursor"}]}
+  getImage:
+    speakeasy-default-get-image:
+      parameters:
+        query:
+          key: "<key>"
+      responses:
+        "200":
+          image/*: "x-file: example.file"
 examplesVersion: 1.0.2
 generatedTests:
   activity: "2025-06-09T18:03:44Z"
@@ -15837,6 +16034,13 @@ generatedTests:
   get_/rest/api/v1/tools/list: "2025-06-09T18:03:44Z"
   post_/rest/api/v1/tools/call: "2025-06-09T18:03:44Z"
   listpolicies: "2025-06-09T18:03:44Z"
+releaseNotes: |
+  ## Java SDK Changes:
+  * `glean.models.list()`: **Added**
+  * `glean.anonymousauthtokens.create()`: **Added**
+  * `glean.client.chat.retrieveImage()`: **Added**
+  * `glean.chat.create()`:  `request` **Changed**
+  * `glean.chat.createStream()`:  `request` **Changed**
 generatedFiles:
   - .gitattributes
   - USAGE.md

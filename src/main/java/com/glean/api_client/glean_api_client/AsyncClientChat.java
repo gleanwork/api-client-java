@@ -18,6 +18,7 @@ import com.glean.api_client.glean_api_client.models.operations.DeleteallchatsReq
 import com.glean.api_client.glean_api_client.models.operations.DeletechatfilesRequest;
 import com.glean.api_client.glean_api_client.models.operations.DeletechatsRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetChatFileRequest;
+import com.glean.api_client.glean_api_client.models.operations.GetImageRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetchatRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetchatapplicationRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetchatfilesRequest;
@@ -35,6 +36,8 @@ import com.glean.api_client.glean_api_client.models.operations.async.Deletechats
 import com.glean.api_client.glean_api_client.models.operations.async.DeletechatsResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.GetChatFileRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.GetChatFileResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.GetImageRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.GetImageResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.GetchatRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.GetchatResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.GetchatapplicationRequestBuilder;
@@ -51,6 +54,7 @@ import com.glean.api_client.glean_api_client.operations.Deleteallchats;
 import com.glean.api_client.glean_api_client.operations.Deletechatfiles;
 import com.glean.api_client.glean_api_client.operations.Deletechats;
 import com.glean.api_client.glean_api_client.operations.GetChatFile;
+import com.glean.api_client.glean_api_client.operations.GetImage;
 import com.glean.api_client.glean_api_client.operations.Getchat;
 import com.glean.api_client.glean_api_client.operations.Getchatapplication;
 import com.glean.api_client.glean_api_client.operations.Getchatfiles;
@@ -791,6 +795,63 @@ public class AsyncClientChat {
                 .build();
         AsyncRequestOperation<GetChatFileRequest, GetChatFileResponse> operation
               = new GetChatFile.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @return The async call builder
+     */
+    public GetImageRequestBuilder retrieveImage() {
+        return new GetImageRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @param key Image key from the image URL in a chat response.
+     * @return {@code CompletableFuture<GetImageResponse>} - The async response
+     */
+    public CompletableFuture<GetImageResponse> retrieveImage(String key) {
+        return retrieveImage(key, Optional.empty());
+    }
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @param key Image key from the image URL in a chat response.
+     * @param options additional options
+     * @return {@code CompletableFuture<GetImageResponse>} - The async response
+     */
+    public CompletableFuture<GetImageResponse> retrieveImage(String key, Optional<Options> options) {
+        GetImageRequest request =
+            GetImageRequest
+                .builder()
+                .key(key)
+                .build();
+        AsyncRequestOperation<GetImageRequest, GetImageResponse> operation
+              = new GetImage.Async(sdkConfiguration, options, _headers);
         return operation.doRequest(request)
             .thenCompose(operation::handleResponse);
     }
