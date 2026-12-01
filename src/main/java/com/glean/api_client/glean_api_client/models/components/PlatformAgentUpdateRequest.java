@@ -50,7 +50,7 @@ public class PlatformAgentUpdateRequest {
     private Optional<String> instructions;
 
     /**
-     * Skills defined inline.
+     * Skills defined inline. The supplied list replaces the entire saved list.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("skills")
@@ -58,21 +58,24 @@ public class PlatformAgentUpdateRequest {
 
     /**
      * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-     * `subagents`.
+     * `subagents`. The supplied list replaces the entire saved list.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("dependencies")
     private Optional<? extends List<PlatformAgentDependency>> dependencies;
 
     /**
-     * Tool providers and the subset of their tools available to the agent.
+     * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+     * entire saved list.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("tools")
     private Optional<? extends List<PlatformAgentToolset>> tools;
 
     /**
-     * Glean Search configuration. Send `null` to turn off Glean Search.
+     * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+     * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+     * Search.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("glean_search_config")
@@ -86,7 +89,7 @@ public class PlatformAgentUpdateRequest {
     private Optional<? extends PlatformAgentLlmModel> model;
 
     /**
-     * Service credentials the agent uses to call tools.
+     * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("service_credentials")
@@ -100,8 +103,10 @@ public class PlatformAgentUpdateRequest {
     private Optional<? extends PlatformAgentChannels> channels;
 
     /**
-     * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-     * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+     * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+     * replaces the entire saved list, so saved subagents left out are removed.
+     * 
+     * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("subagents")
@@ -186,7 +191,7 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Skills defined inline.
+     * Skills defined inline. The supplied list replaces the entire saved list.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -196,7 +201,7 @@ public class PlatformAgentUpdateRequest {
 
     /**
      * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-     * `subagents`.
+     * `subagents`. The supplied list replaces the entire saved list.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -205,7 +210,8 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Tool providers and the subset of their tools available to the agent.
+     * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+     * entire saved list.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -214,7 +220,9 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Glean Search configuration. Send `null` to turn off Glean Search.
+     * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+     * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+     * Search.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -232,7 +240,7 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Service credentials the agent uses to call tools.
+     * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -250,8 +258,10 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-     * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+     * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+     * replaces the entire saved list, so saved subagents left out are removed.
+     * 
+     * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -331,7 +341,7 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Skills defined inline.
+     * Skills defined inline. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withSkills(List<PlatformAgentSkill> skills) {
         Utils.checkNotNull(skills, "skills");
@@ -341,7 +351,7 @@ public class PlatformAgentUpdateRequest {
 
 
     /**
-     * Skills defined inline.
+     * Skills defined inline. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withSkills(Optional<? extends List<PlatformAgentSkill>> skills) {
         Utils.checkNotNull(skills, "skills");
@@ -351,7 +361,7 @@ public class PlatformAgentUpdateRequest {
 
     /**
      * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-     * `subagents`.
+     * `subagents`. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withDependencies(List<PlatformAgentDependency> dependencies) {
         Utils.checkNotNull(dependencies, "dependencies");
@@ -362,7 +372,7 @@ public class PlatformAgentUpdateRequest {
 
     /**
      * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-     * `subagents`.
+     * `subagents`. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withDependencies(Optional<? extends List<PlatformAgentDependency>> dependencies) {
         Utils.checkNotNull(dependencies, "dependencies");
@@ -371,7 +381,8 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Tool providers and the subset of their tools available to the agent.
+     * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+     * entire saved list.
      */
     public PlatformAgentUpdateRequest withTools(List<PlatformAgentToolset> tools) {
         Utils.checkNotNull(tools, "tools");
@@ -381,7 +392,8 @@ public class PlatformAgentUpdateRequest {
 
 
     /**
-     * Tool providers and the subset of their tools available to the agent.
+     * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+     * entire saved list.
      */
     public PlatformAgentUpdateRequest withTools(Optional<? extends List<PlatformAgentToolset>> tools) {
         Utils.checkNotNull(tools, "tools");
@@ -390,7 +402,9 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Glean Search configuration. Send `null` to turn off Glean Search.
+     * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+     * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+     * Search.
      */
     public PlatformAgentUpdateRequest withGleanSearchConfig(PlatformAgentGleanSearchConfig gleanSearchConfig) {
         Utils.checkNotNull(gleanSearchConfig, "gleanSearchConfig");
@@ -399,7 +413,9 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Glean Search configuration. Send `null` to turn off Glean Search.
+     * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+     * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+     * Search.
      */
     public PlatformAgentUpdateRequest withGleanSearchConfig(JsonNullable<? extends PlatformAgentGleanSearchConfig> gleanSearchConfig) {
         Utils.checkNotNull(gleanSearchConfig, "gleanSearchConfig");
@@ -427,7 +443,7 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Service credentials the agent uses to call tools.
+     * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withServiceCredentials(List<PlatformAgentServiceCredential> serviceCredentials) {
         Utils.checkNotNull(serviceCredentials, "serviceCredentials");
@@ -437,7 +453,7 @@ public class PlatformAgentUpdateRequest {
 
 
     /**
-     * Service credentials the agent uses to call tools.
+     * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
      */
     public PlatformAgentUpdateRequest withServiceCredentials(Optional<? extends List<PlatformAgentServiceCredential>> serviceCredentials) {
         Utils.checkNotNull(serviceCredentials, "serviceCredentials");
@@ -465,8 +481,10 @@ public class PlatformAgentUpdateRequest {
     }
 
     /**
-     * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-     * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+     * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+     * replaces the entire saved list, so saved subagents left out are removed.
+     * 
+     * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
      */
     public PlatformAgentUpdateRequest withSubagents(List<PlatformSubagent> subagents) {
         Utils.checkNotNull(subagents, "subagents");
@@ -476,8 +494,10 @@ public class PlatformAgentUpdateRequest {
 
 
     /**
-     * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-     * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+     * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+     * replaces the entire saved list, so saved subagents left out are removed.
+     * 
+     * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
      */
     public PlatformAgentUpdateRequest withSubagents(Optional<? extends List<PlatformSubagent>> subagents) {
         Utils.checkNotNull(subagents, "subagents");
@@ -644,7 +664,7 @@ public class PlatformAgentUpdateRequest {
 
 
         /**
-         * Skills defined inline.
+         * Skills defined inline. The supplied list replaces the entire saved list.
          */
         public Builder skills(List<PlatformAgentSkill> skills) {
             Utils.checkNotNull(skills, "skills");
@@ -653,7 +673,7 @@ public class PlatformAgentUpdateRequest {
         }
 
         /**
-         * Skills defined inline.
+         * Skills defined inline. The supplied list replaces the entire saved list.
          */
         public Builder skills(Optional<? extends List<PlatformAgentSkill>> skills) {
             Utils.checkNotNull(skills, "skills");
@@ -664,7 +684,7 @@ public class PlatformAgentUpdateRequest {
 
         /**
          * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-         * `subagents`.
+         * `subagents`. The supplied list replaces the entire saved list.
          */
         public Builder dependencies(List<PlatformAgentDependency> dependencies) {
             Utils.checkNotNull(dependencies, "dependencies");
@@ -674,7 +694,7 @@ public class PlatformAgentUpdateRequest {
 
         /**
          * Published artifacts referenced by platform ID. Their content is not inlined in `skills` or
-         * `subagents`.
+         * `subagents`. The supplied list replaces the entire saved list.
          */
         public Builder dependencies(Optional<? extends List<PlatformAgentDependency>> dependencies) {
             Utils.checkNotNull(dependencies, "dependencies");
@@ -684,7 +704,8 @@ public class PlatformAgentUpdateRequest {
 
 
         /**
-         * Tool providers and the subset of their tools available to the agent.
+         * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+         * entire saved list.
          */
         public Builder tools(List<PlatformAgentToolset> tools) {
             Utils.checkNotNull(tools, "tools");
@@ -693,7 +714,8 @@ public class PlatformAgentUpdateRequest {
         }
 
         /**
-         * Tool providers and the subset of their tools available to the agent.
+         * Tool providers and the subset of their tools available to the agent. The supplied list replaces the
+         * entire saved list.
          */
         public Builder tools(Optional<? extends List<PlatformAgentToolset>> tools) {
             Utils.checkNotNull(tools, "tools");
@@ -703,7 +725,9 @@ public class PlatformAgentUpdateRequest {
 
 
         /**
-         * Glean Search configuration. Send `null` to turn off Glean Search.
+         * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+         * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+         * Search.
          */
         public Builder gleanSearchConfig(PlatformAgentGleanSearchConfig gleanSearchConfig) {
             Utils.checkNotNull(gleanSearchConfig, "gleanSearchConfig");
@@ -712,7 +736,9 @@ public class PlatformAgentUpdateRequest {
         }
 
         /**
-         * Glean Search configuration. Send `null` to turn off Glean Search.
+         * Glean Search configuration. The supplied object replaces the entire saved configuration, including
+         * `datasource_instances` and `urls`, so omitted fields are not kept. Send `null` to turn off Glean
+         * Search.
          */
         public Builder gleanSearchConfig(JsonNullable<? extends PlatformAgentGleanSearchConfig> gleanSearchConfig) {
             Utils.checkNotNull(gleanSearchConfig, "gleanSearchConfig");
@@ -741,7 +767,7 @@ public class PlatformAgentUpdateRequest {
 
 
         /**
-         * Service credentials the agent uses to call tools.
+         * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
          */
         public Builder serviceCredentials(List<PlatformAgentServiceCredential> serviceCredentials) {
             Utils.checkNotNull(serviceCredentials, "serviceCredentials");
@@ -750,7 +776,7 @@ public class PlatformAgentUpdateRequest {
         }
 
         /**
-         * Service credentials the agent uses to call tools.
+         * Service credentials the agent uses to call tools. The supplied list replaces the entire saved list.
          */
         public Builder serviceCredentials(Optional<? extends List<PlatformAgentServiceCredential>> serviceCredentials) {
             Utils.checkNotNull(serviceCredentials, "serviceCredentials");
@@ -779,8 +805,10 @@ public class PlatformAgentUpdateRequest {
 
 
         /**
-         * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-         * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+         * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+         * replaces the entire saved list, so saved subagents left out are removed.
+         * 
+         * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
          */
         public Builder subagents(List<PlatformSubagent> subagents) {
             Utils.checkNotNull(subagents, "subagents");
@@ -789,8 +817,10 @@ public class PlatformAgentUpdateRequest {
         }
 
         /**
-         * Subagents the agent dispatches work to. Subagents cannot contain subagents. Keep a saved subagent's
-         * `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
+         * Subagents the agent dispatches work to. Subagents cannot contain subagents. The supplied list
+         * replaces the entire saved list, so saved subagents left out are removed.
+         * 
+         * <p>Keep a saved subagent's `subagent_id` to preserve it, and omit `subagent_id` to add a subagent.
          */
         public Builder subagents(Optional<? extends List<PlatformSubagent>> subagents) {
             Utils.checkNotNull(subagents, "subagents");

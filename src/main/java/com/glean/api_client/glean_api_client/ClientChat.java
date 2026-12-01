@@ -30,6 +30,9 @@ import com.glean.api_client.glean_api_client.models.operations.DeletechatsRespon
 import com.glean.api_client.glean_api_client.models.operations.GetChatFileRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetChatFileRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.GetChatFileResponse;
+import com.glean.api_client.glean_api_client.models.operations.GetImageRequest;
+import com.glean.api_client.glean_api_client.models.operations.GetImageRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.GetImageResponse;
 import com.glean.api_client.glean_api_client.models.operations.GetchatRequest;
 import com.glean.api_client.glean_api_client.models.operations.GetchatRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.GetchatResponse;
@@ -51,6 +54,7 @@ import com.glean.api_client.glean_api_client.operations.Deleteallchats;
 import com.glean.api_client.glean_api_client.operations.Deletechatfiles;
 import com.glean.api_client.glean_api_client.operations.Deletechats;
 import com.glean.api_client.glean_api_client.operations.GetChatFile;
+import com.glean.api_client.glean_api_client.operations.GetImage;
 import com.glean.api_client.glean_api_client.operations.Getchat;
 import com.glean.api_client.glean_api_client.operations.Getchatapplication;
 import com.glean.api_client.glean_api_client.operations.Getchatfiles;
@@ -787,6 +791,63 @@ public class ClientChat {
                 .build();
         RequestOperation<GetChatFileRequest, GetChatFileResponse> operation
               = new GetChatFile.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @return The call builder
+     */
+    public GetImageRequestBuilder retrieveImage() {
+        return new GetImageRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @param key Image key from the image URL in a chat response.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetImageResponse retrieveImage(String key) {
+        return retrieveImage(key, Optional.empty());
+    }
+
+    /**
+     * Download a document image
+     * 
+     * <p>Download an image from an indexed document, such as an image linked in a chat response. Chat
+     * responses link these images as `/api/v1/images?key=&lt;key&gt;`; pass the same key here. Returns the
+     * image bytes with a Content-Type header matching the image format.
+     * 
+     * <p>Only document images are supported, and the caller must have access to the source document.
+     * 
+     * @param key Image key from the image URL in a chat response.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public GetImageResponse retrieveImage(String key, Optional<Options> options) {
+        GetImageRequest request =
+            GetImageRequest
+                .builder()
+                .key(key)
+                .build();
+        RequestOperation<GetImageRequest, GetImageResponse> operation
+              = new GetImage.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 

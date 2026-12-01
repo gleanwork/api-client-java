@@ -14,6 +14,7 @@
 * [retrieveFiles](#retrievefiles) - Get files uploaded by a user for Chat
 * [deleteFiles](#deletefiles) - Delete files uploaded by a user for chat
 * [retrieveFile](#retrievefile) - Download a chat file
+* [retrieveImage](#retrieveimage) - Download a document image
 * [createStream](#createstream) - Chat
 
 ## create
@@ -50188,6 +50189,56 @@ public class Application {
 ### Response
 
 **[GetChatFileResponse](../../models/operations/GetChatFileResponse.md)**
+
+### Errors
+
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models/errors/APIException | 4XX, 5XX                   | \*/\*                      |
+
+## retrieveImage
+
+Download an image from an indexed document, such as an image linked in a chat response. Chat responses link these images as `/api/v1/images?key=<key>`; pass the same key here. Returns the image bytes with a Content-Type header matching the image format. Only document images are supported, and the caller must have access to the source document.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="getImage" method="get" path="/rest/api/v1/images" -->
+```java
+package hello.world;
+
+import com.glean.api_client.glean_api_client.Glean;
+import com.glean.api_client.glean_api_client.models.operations.GetImageResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws Exception {
+
+        Glean sdk = Glean.builder()
+                .apiToken(System.getenv().getOrDefault("GLEAN_API_TOKEN", ""))
+            .build();
+
+        GetImageResponse res = sdk.client().chat().retrieveImage()
+                .key("<key>")
+                .call();
+
+        if (res.responseStream().isPresent()) {
+            // handle response
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                        | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `key`                                            | *String*                                         | :heavy_check_mark:                               | Image key from the image URL in a chat response. |
+
+### Response
+
+**[GetImageResponse](../../models/operations/GetImageResponse.md)**
 
 ### Errors
 
