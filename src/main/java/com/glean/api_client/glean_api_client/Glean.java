@@ -63,6 +63,9 @@ public class Glean {
     private final Chat chat;
 
 
+    private final Models models;
+
+
     private final Skills skills;
 
 
@@ -73,6 +76,9 @@ public class Glean {
 
 
     private final Departments departments;
+
+
+    private final Anonymousauthtokens anonymousauthtokens;
 
 
     private final Users users;
@@ -100,6 +106,11 @@ public class Glean {
     }
 
 
+    public Models models() {
+        return models;
+    }
+
+
     public Skills skills() {
         return skills;
     }
@@ -117,6 +128,11 @@ public class Glean {
 
     public Departments departments() {
         return departments;
+    }
+
+
+    public Anonymousauthtokens anonymousauthtokens() {
+        return anonymousauthtokens;
     }
 
 
@@ -328,10 +344,12 @@ public class Glean {
         sdkConfiguration.initialize();
         this.agents = new Agents(sdkConfiguration);
         this.chat = new Chat(sdkConfiguration);
+        this.models = new Models(sdkConfiguration);
         this.skills = new Skills(sdkConfiguration);
         this.search = new Search(sdkConfiguration);
         this.admin = new Admin(sdkConfiguration);
         this.departments = new Departments(sdkConfiguration);
+        this.anonymousauthtokens = new Anonymousauthtokens(sdkConfiguration);
         this.users = new Users(sdkConfiguration);
         this.documents = new Documents(sdkConfiguration);
         this.triggers = new Triggers(sdkConfiguration);

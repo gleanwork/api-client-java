@@ -34,11 +34,12 @@ public class PlatformAdminAgentsListRequest {
     private Optional<String> cursor;
 
     /**
-     * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-     * description, with the operator EQUALS. Multiple values OR within a filter.
+     * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+     * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
      * 
      * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+     * send [{"field":"is_orphaned","values":["true"]}].
      */
     @SpeakeasyMetadata("queryParam:serialization=json,name=filters")
     private Optional<? extends List<PlatformAdminAgentFilter>> filters;
@@ -78,11 +79,12 @@ public class PlatformAdminAgentsListRequest {
     }
 
     /**
-     * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-     * description, with the operator EQUALS. Multiple values OR within a filter.
+     * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+     * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
      * 
      * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+     * send [{"field":"is_orphaned","values":["true"]}].
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -136,11 +138,12 @@ public class PlatformAdminAgentsListRequest {
     }
 
     /**
-     * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-     * description, with the operator EQUALS. Multiple values OR within a filter.
+     * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+     * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
      * 
      * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+     * send [{"field":"is_orphaned","values":["true"]}].
      */
     public PlatformAdminAgentsListRequest withFilters(List<PlatformAdminAgentFilter> filters) {
         Utils.checkNotNull(filters, "filters");
@@ -150,11 +153,12 @@ public class PlatformAdminAgentsListRequest {
 
 
     /**
-     * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-     * description, with the operator EQUALS. Multiple values OR within a filter.
+     * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+     * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
      * 
      * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+     * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+     * send [{"field":"is_orphaned","values":["true"]}].
      */
     public PlatformAdminAgentsListRequest withFilters(Optional<? extends List<PlatformAdminAgentFilter>> filters) {
         Utils.checkNotNull(filters, "filters");
@@ -246,11 +250,12 @@ public class PlatformAdminAgentsListRequest {
 
 
         /**
-         * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-         * description, with the operator EQUALS. Multiple values OR within a filter.
+         * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+         * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
          * 
          * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-         * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+         * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+         * send [{"field":"is_orphaned","values":["true"]}].
          */
         public Builder filters(List<PlatformAdminAgentFilter> filters) {
             Utils.checkNotNull(filters, "filters");
@@ -259,11 +264,12 @@ public class PlatformAdminAgentsListRequest {
         }
 
         /**
-         * JSON-encoded filters that choose which agents are returned. The supported fields are name and
-         * description, with the operator EQUALS. Multiple values OR within a filter.
+         * JSON-encoded filters that choose which agents are returned. The supported fields are name,
+         * description, and is_orphaned, with the operator EQUALS. Multiple values OR within a filter.
          * 
          * <p>Multiple filters AND together, and each field can appear in only one filter. For example, to return
-         * agents whose name contains "HR", send [{"field":"name","values":["HR"]}].
+         * agents whose name contains "HR", send [{"field":"name","values":["HR"]}]. To return orphaned agents,
+         * send [{"field":"is_orphaned","values":["true"]}].
          */
         public Builder filters(Optional<? extends List<PlatformAdminAgentFilter>> filters) {
             Utils.checkNotNull(filters, "filters");

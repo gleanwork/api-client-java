@@ -10,11 +10,13 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.glean.api_client.glean_api_client.models.components.PlatformReasoningEffort;
 import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 
 
@@ -47,23 +49,53 @@ public class PlatformChatCreateStreamRequest {
     @JsonProperty("conversation_id")
     private Optional<String> conversationId;
 
+    /**
+     * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+     * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+     * across a deployment change. Other request checks still apply.
+     * 
+     * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+     * different model.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("model")
+    private Optional<String> model;
+
+    /**
+     * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+     * 
+     * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+     * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+     * request checks still apply.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("reasoning_effort")
+    private Optional<? extends PlatformReasoningEffort> reasoningEffort;
+
     @JsonCreator
     public PlatformChatCreateStreamRequest(
             @JsonProperty("input") PlatformChatCreateStreamInput input,
             @JsonProperty("store") Optional<Boolean> store,
-            @JsonProperty("conversation_id") Optional<String> conversationId) {
+            @JsonProperty("conversation_id") Optional<String> conversationId,
+            @JsonProperty("model") Optional<String> model,
+            @JsonProperty("reasoning_effort") Optional<? extends PlatformReasoningEffort> reasoningEffort) {
         Utils.checkNotNull(input, "input");
         Utils.checkNotNull(store, "store");
         Utils.checkNotNull(conversationId, "conversationId");
+        Utils.checkNotNull(model, "model");
+        Utils.checkNotNull(reasoningEffort, "reasoningEffort");
         this.input = input;
         this.stream = Builder._SINGLETON_VALUE_Stream.value();
         this.store = store;
         this.conversationId = conversationId;
+        this.model = model;
+        this.reasoningEffort = reasoningEffort;
     }
     
     public PlatformChatCreateStreamRequest(
             PlatformChatCreateStreamInput input) {
-        this(input, Optional.empty(), Optional.empty());
+        this(input, Optional.empty(), Optional.empty(),
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -96,6 +128,32 @@ public class PlatformChatCreateStreamRequest {
     @JsonIgnore
     public Optional<String> conversationId() {
         return conversationId;
+    }
+
+    /**
+     * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+     * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+     * across a deployment change. Other request checks still apply.
+     * 
+     * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+     * different model.
+     */
+    @JsonIgnore
+    public Optional<String> model() {
+        return model;
+    }
+
+    /**
+     * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+     * 
+     * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+     * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+     * request checks still apply.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<PlatformReasoningEffort> reasoningEffort() {
+        return (Optional<PlatformReasoningEffort>) reasoningEffort;
     }
 
     public static Builder builder() {
@@ -155,6 +213,62 @@ public class PlatformChatCreateStreamRequest {
         return this;
     }
 
+    /**
+     * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+     * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+     * across a deployment change. Other request checks still apply.
+     * 
+     * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+     * different model.
+     */
+    public PlatformChatCreateStreamRequest withModel(String model) {
+        Utils.checkNotNull(model, "model");
+        this.model = Optional.ofNullable(model);
+        return this;
+    }
+
+
+    /**
+     * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+     * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+     * across a deployment change. Other request checks still apply.
+     * 
+     * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+     * different model.
+     */
+    public PlatformChatCreateStreamRequest withModel(Optional<String> model) {
+        Utils.checkNotNull(model, "model");
+        this.model = model;
+        return this;
+    }
+
+    /**
+     * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+     * 
+     * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+     * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+     * request checks still apply.
+     */
+    public PlatformChatCreateStreamRequest withReasoningEffort(PlatformReasoningEffort reasoningEffort) {
+        Utils.checkNotNull(reasoningEffort, "reasoningEffort");
+        this.reasoningEffort = Optional.ofNullable(reasoningEffort);
+        return this;
+    }
+
+
+    /**
+     * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+     * 
+     * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+     * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+     * request checks still apply.
+     */
+    public PlatformChatCreateStreamRequest withReasoningEffort(Optional<? extends PlatformReasoningEffort> reasoningEffort) {
+        Utils.checkNotNull(reasoningEffort, "reasoningEffort");
+        this.reasoningEffort = reasoningEffort;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -168,14 +282,16 @@ public class PlatformChatCreateStreamRequest {
             Utils.enhancedDeepEquals(this.input, other.input) &&
             Utils.enhancedDeepEquals(this.stream, other.stream) &&
             Utils.enhancedDeepEquals(this.store, other.store) &&
-            Utils.enhancedDeepEquals(this.conversationId, other.conversationId);
+            Utils.enhancedDeepEquals(this.conversationId, other.conversationId) &&
+            Utils.enhancedDeepEquals(this.model, other.model) &&
+            Utils.enhancedDeepEquals(this.reasoningEffort, other.reasoningEffort);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             input, stream, store,
-            conversationId);
+            conversationId, model, reasoningEffort);
     }
     
     @Override
@@ -184,7 +300,9 @@ public class PlatformChatCreateStreamRequest {
                 "input", input,
                 "stream", stream,
                 "store", store,
-                "conversationId", conversationId);
+                "conversationId", conversationId,
+                "model", model,
+                "reasoningEffort", reasoningEffort);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -195,6 +313,10 @@ public class PlatformChatCreateStreamRequest {
         private Optional<Boolean> store;
 
         private Optional<String> conversationId = Optional.empty();
+
+        private Optional<String> model = Optional.empty();
+
+        private Optional<? extends PlatformReasoningEffort> reasoningEffort = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -253,13 +375,70 @@ public class PlatformChatCreateStreamRequest {
             return this;
         }
 
+
+        /**
+         * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+         * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+         * across a deployment change. Other request checks still apply.
+         * 
+         * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+         * different model.
+         */
+        public Builder model(String model) {
+            Utils.checkNotNull(model, "model");
+            this.model = Optional.ofNullable(model);
+            return this;
+        }
+
+        /**
+         * Model for this turn, matched exactly to an id from GET /api/models. When GET /api/models reports
+         * `endpoints.chat` for the model, `POST /api/chat` does not reject this value at `/model`, except
+         * across a deployment change. Other request checks still apply.
+         * 
+         * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
+         * different model.
+         */
+        public Builder model(Optional<String> model) {
+            Utils.checkNotNull(model, "model");
+            this.model = model;
+            return this;
+        }
+
+
+        /**
+         * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+         * 
+         * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+         * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+         * request checks still apply.
+         */
+        public Builder reasoningEffort(PlatformReasoningEffort reasoningEffort) {
+            Utils.checkNotNull(reasoningEffort, "reasoningEffort");
+            this.reasoningEffort = Optional.ofNullable(reasoningEffort);
+            return this;
+        }
+
+        /**
+         * Reasoning effort for this turn. Requires `model`. When omitted, the model's default effort applies.
+         * 
+         * <p>When GET /api/models lists this value in `endpoints.chat.reasoning_efforts` for the model, `POST
+         * /api/chat` does not reject it at `/reasoning_effort`, except across a deployment change. Other
+         * request checks still apply.
+         */
+        public Builder reasoningEffort(Optional<? extends PlatformReasoningEffort> reasoningEffort) {
+            Utils.checkNotNull(reasoningEffort, "reasoningEffort");
+            this.reasoningEffort = reasoningEffort;
+            return this;
+        }
+
         public PlatformChatCreateStreamRequest build() {
             if (store == null) {
                 store = _SINGLETON_VALUE_Store.value();
             }
 
             return new PlatformChatCreateStreamRequest(
-                input, store, conversationId);
+                input, store, conversationId,
+                model, reasoningEffort);
         }
 
 
