@@ -48,11 +48,12 @@ public class AsyncUsers {
     /**
      * List users
      * 
-     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. The list
-     * includes the same people as the Glean People directory. Filter by name, email, manager_id, or
-     * department_id to find specific users.
+     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. Only about the
+     * first 2 KB of a name is compared, less when user_id is long, so names that share that leading part
+     * are ordered by user_id. The list includes the same people as the Glean People directory.
      * 
-     * <p>Use the returned user_id values with other Platform APIs, for example as usage limit targets.
+     * <p>Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id
+     * values with other Platform APIs, for example as usage limit targets.
      * 
      * @return The async call builder
      */
@@ -63,11 +64,12 @@ public class AsyncUsers {
     /**
      * List users
      * 
-     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. The list
-     * includes the same people as the Glean People directory. Filter by name, email, manager_id, or
-     * department_id to find specific users.
+     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. Only about the
+     * first 2 KB of a name is compared, less when user_id is long, so names that share that leading part
+     * are ordered by user_id. The list includes the same people as the Glean People directory.
      * 
-     * <p>Use the returned user_id values with other Platform APIs, for example as usage limit targets.
+     * <p>Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id
+     * values with other Platform APIs, for example as usage limit targets.
      * 
      * @return {@code CompletableFuture<PlatformUsersListResponse>} - The async response
      */
@@ -80,11 +82,12 @@ public class AsyncUsers {
     /**
      * List users
      * 
-     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. The list
-     * includes the same people as the Glean People directory. Filter by name, email, manager_id, or
-     * department_id to find specific users.
+     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. Only about the
+     * first 2 KB of a name is compared, less when user_id is long, so names that share that leading part
+     * are ordered by user_id. The list includes the same people as the Glean People directory.
      * 
-     * <p>Use the returned user_id values with other Platform APIs, for example as usage limit targets.
+     * <p>Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id
+     * values with other Platform APIs, for example as usage limit targets.
      * 
      * @param pageSize Maximum number of users to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
@@ -105,11 +108,12 @@ public class AsyncUsers {
     /**
      * List users
      * 
-     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. The list
-     * includes the same people as the Glean People directory. Filter by name, email, manager_id, or
-     * department_id to find specific users.
+     * <p>List the users in the Glean directory, ordered by display_name and then by user_id. Only about the
+     * first 2 KB of a name is compared, less when user_id is long, so names that share that leading part
+     * are ordered by user_id. The list includes the same people as the Glean People directory.
      * 
-     * <p>Use the returned user_id values with other Platform APIs, for example as usage limit targets.
+     * <p>Filter by name, email, manager_id, or department_id to find specific users. Use the returned user_id
+     * values with other Platform APIs, for example as usage limit targets.
      * 
      * @param pageSize Maximum number of users to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
