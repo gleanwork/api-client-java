@@ -14,11 +14,14 @@
 * [getRun](#getrun) - Get agent run
 * [cancelRun](#cancelrun) - Cancel an agent run
 * [respondToRun](#respondtorun) - Respond to agent run approvals
+* [listVersions](#listversions) - List agent versions
+* [createVersion](#createversion) - Create agent version
+* [getVersion](#getversion) - Get agent version
 * [createRunStream](#createrunstream) - Create a streaming agent run
 
 ## create
 
-Create and publish an agent from its complete definition.
+Create an agent from its complete definition. The agent is published unless `draft` is true.
 
 
 ### Example Usage
@@ -188,7 +191,7 @@ public class Application {
 
 ## update
 
-Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to a published agent are published. Updates to a draft agent stay in its draft until `draft` is false.
 
 
 ### Example Usage
@@ -594,6 +597,180 @@ public class Application {
 | Error Type                                   | Status Code                                  | Content Type                                 |
 | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
 | models/errors/PlatformProblemDetailException | 400, 401, 403, 404, 408, 409, 413, 429       | application/problem+json                     |
+| models/errors/PlatformProblemDetailException | 500, 503                                     | application/problem+json                     |
+| models/errors/APIException                   | 4XX, 5XX                                     | \*/\*                                        |
+
+## listVersions
+
+List saved versions of an agent, newest first. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="platform-agents-list-versions" method="get" path="/api/agents/{agent_id}/versions" -->
+```java
+package hello.world;
+
+import com.glean.api_client.glean_api_client.Glean;
+import com.glean.api_client.glean_api_client.models.errors.PlatformProblemDetailException;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListVersionsResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws PlatformProblemDetailException, Exception {
+
+        Glean sdk = Glean.builder()
+                .apiToken(System.getenv().getOrDefault("GLEAN_API_TOKEN", ""))
+            .build();
+
+        PlatformAgentsListVersionsResponse res = sdk.agents().listVersions()
+                .agentId("{agent_id}")
+                .pageSize(20L)
+                .call();
+
+        if (res.platformAgentVersionsListResponse().isPresent()) {
+            System.out.println(res.platformAgentVersionsListResponse().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                              | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `agentId`                                                              | *String*                                                               | :heavy_check_mark:                                                     | ID of the agent whose versions to list.                                | {agent_id}                                                             |
+| `pageSize`                                                             | *Optional\<Long>*                                                      | :heavy_minus_sign:                                                     | Maximum number of versions to return. Defaults to 20. Maximum is 50.   |                                                                        |
+| `cursor`                                                               | *Optional\<String>*                                                    | :heavy_minus_sign:                                                     | Opaque pagination cursor returned as next_cursor by the previous page. |                                                                        |
+
+### Response
+
+**[PlatformAgentsListVersionsResponse](../../models/operations/PlatformAgentsListVersionsResponse.md)**
+
+### Errors
+
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| models/errors/PlatformProblemDetailException | 400, 401, 403, 404, 408, 429                 | application/problem+json                     |
+| models/errors/PlatformProblemDetailException | 500, 503                                     | application/problem+json                     |
+| models/errors/APIException                   | 4XX, 5XX                                     | \*/\*                                        |
+
+## createVersion
+
+Save a complete agent as a named version without publishing it. The agent's published definition is unchanged. When the agent already has 50 saved versions, the oldest one is deleted. Requires permission to edit the agent.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="platform-agents-create-version" method="post" path="/api/agents/{agent_id}/versions" -->
+```java
+package hello.world;
+
+import com.glean.api_client.glean_api_client.Glean;
+import com.glean.api_client.glean_api_client.models.components.PlatformAgentCreateRequest;
+import com.glean.api_client.glean_api_client.models.components.PlatformAgentVersionCreateRequest;
+import com.glean.api_client.glean_api_client.models.errors.PlatformProblemDetailException;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateVersionResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws PlatformProblemDetailException, Exception {
+
+        Glean sdk = Glean.builder()
+                .apiToken(System.getenv().getOrDefault("GLEAN_API_TOKEN", ""))
+            .build();
+
+        PlatformAgentsCreateVersionResponse res = sdk.agents().createVersion()
+                .agentId("{agent_id}")
+                .platformAgentVersionCreateRequest(PlatformAgentVersionCreateRequest.builder()
+                    .displayName("Stricter HR policy wording")
+                    .agent(PlatformAgentCreateRequest.builder()
+                        .name("HR Policy Agent")
+                        .instructions("Answer only from the 2026 HR policy handbook.")
+                        .build())
+                    .build())
+                .call();
+
+        if (res.platformAgentVersionGetResponse().isPresent()) {
+            System.out.println(res.platformAgentVersionGetResponse().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                         | Type                                                                                              | Required                                                                                          | Description                                                                                       | Example                                                                                           |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `agentId`                                                                                         | *String*                                                                                          | :heavy_check_mark:                                                                                | ID of the agent to save a version of.                                                             | {agent_id}                                                                                        |
+| `platformAgentVersionCreateRequest`                                                               | [PlatformAgentVersionCreateRequest](../../models/components/PlatformAgentVersionCreateRequest.md) | :heavy_check_mark:                                                                                | N/A                                                                                               |                                                                                                   |
+
+### Response
+
+**[PlatformAgentsCreateVersionResponse](../../models/operations/PlatformAgentsCreateVersionResponse.md)**
+
+### Errors
+
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| models/errors/PlatformProblemDetailException | 400, 401, 403, 404, 408, 413, 429            | application/problem+json                     |
+| models/errors/PlatformProblemDetailException | 500, 503                                     | application/problem+json                     |
+| models/errors/APIException                   | 4XX, 5XX                                     | \*/\*                                        |
+
+## getVersion
+
+Retrieve a saved version of an agent, including the complete agent it saved.
+
+
+### Example Usage
+
+<!-- UsageSnippet language="java" operationID="platform-agents-get-version" method="get" path="/api/agents/{agent_id}/versions/{version_id}" -->
+```java
+package hello.world;
+
+import com.glean.api_client.glean_api_client.Glean;
+import com.glean.api_client.glean_api_client.models.errors.PlatformProblemDetailException;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetVersionResponse;
+import java.lang.Exception;
+
+public class Application {
+
+    public static void main(String[] args) throws PlatformProblemDetailException, Exception {
+
+        Glean sdk = Glean.builder()
+                .apiToken(System.getenv().getOrDefault("GLEAN_API_TOKEN", ""))
+            .build();
+
+        PlatformAgentsGetVersionResponse res = sdk.agents().getVersion()
+                .agentId("{agent_id}")
+                .versionId("{version_id}")
+                .call();
+
+        if (res.platformAgentVersionGetResponse().isPresent()) {
+            System.out.println(res.platformAgentVersionGetResponse().get());
+        }
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                       | Type                                                                            | Required                                                                        | Description                                                                     | Example                                                                         |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `agentId`                                                                       | *String*                                                                        | :heavy_check_mark:                                                              | ID of the agent.                                                                | {agent_id}                                                                      |
+| `versionId`                                                                     | *String*                                                                        | :heavy_check_mark:                                                              | Opaque ID of the agent version to retrieve, as returned by List agent versions. | {version_id}                                                                    |
+
+### Response
+
+**[PlatformAgentsGetVersionResponse](../../models/operations/PlatformAgentsGetVersionResponse.md)**
+
+### Errors
+
+| Error Type                                   | Status Code                                  | Content Type                                 |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| models/errors/PlatformProblemDetailException | 400, 401, 403, 404, 408, 429                 | application/problem+json                     |
 | models/errors/PlatformProblemDetailException | 500, 503                                     | application/problem+json                     |
 | models/errors/APIException                   | 4XX, 5XX                                     | \*/\*                                        |
 
