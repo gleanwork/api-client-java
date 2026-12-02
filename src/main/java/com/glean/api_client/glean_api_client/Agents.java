@@ -10,6 +10,7 @@ import com.glean.api_client.glean_api_client.models.components.PlatformAgentCrea
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentRunCancellationRequest;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentRunResponsesRequest;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentUpdateRequest;
+import com.glean.api_client.glean_api_client.models.components.PlatformAgentVersionCreateRequest;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentsSearchRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCancelRunRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCancelRunRequestBuilder;
@@ -27,9 +28,15 @@ import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCre
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunStreamRequestBody;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunStreamRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunStreamResponse;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateVersionRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateVersionResponse;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteResponse;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteVersionRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteVersionResponse;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetResponse;
@@ -39,6 +46,12 @@ import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGet
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetSchemasRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetSchemasRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetSchemasResponse;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetVersionRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetVersionResponse;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListVersionsRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListVersionsRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListVersionsResponse;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsSearchRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsSearchResponse;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsUpdateRequest;
@@ -49,15 +62,20 @@ import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreate;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRun;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRunResponses;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRunStream;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateVersion;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsDelete;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsDeleteVersion;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGet;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetRun;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetSchemas;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetVersion;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsListVersions;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsSearch;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsUpdate;
 import com.glean.api_client.glean_api_client.utils.Headers;
 import com.glean.api_client.glean_api_client.utils.Options;
 import java.lang.Boolean;
+import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
 
@@ -84,7 +102,7 @@ public class Agents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @return The call builder
      */
@@ -95,7 +113,7 @@ public class Agents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return The response from the API call
@@ -108,7 +126,7 @@ public class Agents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -209,7 +227,10 @@ public class Agents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @return The call builder
      */
@@ -220,7 +241,10 @@ public class Agents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
@@ -235,7 +259,10 @@ public class Agents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
@@ -736,6 +763,238 @@ public class Agents {
                 .build();
         RequestOperation<PlatformAgentsCreateRunResponsesRequest, PlatformAgentsCreateRunResponsesResponse> operation
               = new PlatformAgentsCreateRunResponses.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @return The call builder
+     */
+    public PlatformAgentsListVersionsRequestBuilder listVersions() {
+        return new PlatformAgentsListVersionsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsListVersionsResponse listVersions(String agentId) {
+        return listVersions(agentId, Optional.empty(), Optional.empty(),
+            Optional.empty());
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @param pageSize Maximum number of versions to return. Defaults to 20. Maximum is 50.
+     * @param cursor Opaque pagination cursor returned as next_cursor by the previous page.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsListVersionsResponse listVersions(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor) {
+        return listVersions(agentId, pageSize, cursor,
+            Optional.empty());
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @param pageSize Maximum number of versions to return. Defaults to 20. Maximum is 50.
+     * @param cursor Opaque pagination cursor returned as next_cursor by the previous page.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsListVersionsResponse listVersions(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor, Optional<Options> options) {
+        PlatformAgentsListVersionsRequest request =
+            PlatformAgentsListVersionsRequest
+                .builder()
+                .agentId(agentId)
+                .pageSize(pageSize)
+                .cursor(cursor)
+                .build();
+        RequestOperation<PlatformAgentsListVersionsRequest, PlatformAgentsListVersionsResponse> operation
+              = new PlatformAgentsListVersions.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @return The call builder
+     */
+    public PlatformAgentsCreateVersionRequestBuilder createVersion() {
+        return new PlatformAgentsCreateVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent to save a version of.
+     * @param platformAgentVersionCreateRequest Complete agent to save and the name of the version.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsCreateVersionResponse createVersion(String agentId, PlatformAgentVersionCreateRequest platformAgentVersionCreateRequest) {
+        return createVersion(agentId, platformAgentVersionCreateRequest, Optional.empty());
+    }
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent to save a version of.
+     * @param platformAgentVersionCreateRequest Complete agent to save and the name of the version.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsCreateVersionResponse createVersion(
+            String agentId, PlatformAgentVersionCreateRequest platformAgentVersionCreateRequest,
+            Optional<Options> options) {
+        PlatformAgentsCreateVersionRequest request =
+            PlatformAgentsCreateVersionRequest
+                .builder()
+                .agentId(agentId)
+                .platformAgentVersionCreateRequest(platformAgentVersionCreateRequest)
+                .build();
+        RequestOperation<PlatformAgentsCreateVersionRequest, PlatformAgentsCreateVersionResponse> operation
+              = new PlatformAgentsCreateVersion.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @return The call builder
+     */
+    public PlatformAgentsGetVersionRequestBuilder getVersion() {
+        return new PlatformAgentsGetVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to retrieve, as returned by List agent versions.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsGetVersionResponse getVersion(String agentId, String versionId) {
+        return getVersion(agentId, versionId, Optional.empty());
+    }
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to retrieve, as returned by List agent versions.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsGetVersionResponse getVersion(
+            String agentId, String versionId,
+            Optional<Options> options) {
+        PlatformAgentsGetVersionRequest request =
+            PlatformAgentsGetVersionRequest
+                .builder()
+                .agentId(agentId)
+                .versionId(versionId)
+                .build();
+        RequestOperation<PlatformAgentsGetVersionRequest, PlatformAgentsGetVersionResponse> operation
+              = new PlatformAgentsGetVersion.Sync(sdkConfiguration, options, _headers);
+        return operation.handleResponse(operation.doRequest(request));
+    }
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @return The call builder
+     */
+    public PlatformAgentsDeleteVersionRequestBuilder deleteVersion() {
+        return new PlatformAgentsDeleteVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to delete, as returned by List agent versions.
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsDeleteVersionResponse deleteVersion(String agentId, String versionId) {
+        return deleteVersion(agentId, versionId, Optional.empty());
+    }
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to delete, as returned by List agent versions.
+     * @param options additional options
+     * @return The response from the API call
+     * @throws RuntimeException subclass if the API call fails
+     */
+    public PlatformAgentsDeleteVersionResponse deleteVersion(
+            String agentId, String versionId,
+            Optional<Options> options) {
+        PlatformAgentsDeleteVersionRequest request =
+            PlatformAgentsDeleteVersionRequest
+                .builder()
+                .agentId(agentId)
+                .versionId(versionId)
+                .build();
+        RequestOperation<PlatformAgentsDeleteVersionRequest, PlatformAgentsDeleteVersionResponse> operation
+              = new PlatformAgentsDeleteVersion.Sync(sdkConfiguration, options, _headers);
         return operation.handleResponse(operation.doRequest(request));
     }
 
