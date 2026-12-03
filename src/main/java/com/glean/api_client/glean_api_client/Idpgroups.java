@@ -46,20 +46,21 @@ public class Idpgroups {
      * List IdP groups
      * 
      * <p>List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name
-     * and then by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage
-     * limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the
-     * datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage
-     * settings response, and this API always lists that instance's groups.
+     * and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is
+     * long, so names that share that leading part are ordered by idp_group_id. Use idp_group_id to name a
+     * group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs.
      * 
-     * <p>To list only those groups, pass that value in a provider_instance filter of the filters parameter,
-     * for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`,
-     * URL-encoded as
+     * <p>Usage limits apply only to IdP groups from the datasource instance in
+     * usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and
+     * this API always lists that instance's groups. To list only those groups, pass that value in a
+     * provider_instance filter of the filters parameter, for example
+     * `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as
      * `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`.
      * Send a provider filter to list only one provider's groups, and a name filter to list only the groups
-     * whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left
-     * out.
+     * whose display_name contains a value.
      * 
-     * <p>The caller must be able to read the workspace configuration or the workspace billing.
+     * <p>Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read
+     * the workspace configuration or the workspace billing.
      * 
      * @return The call builder
      */
@@ -71,20 +72,21 @@ public class Idpgroups {
      * List IdP groups
      * 
      * <p>List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name
-     * and then by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage
-     * limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the
-     * datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage
-     * settings response, and this API always lists that instance's groups.
+     * and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is
+     * long, so names that share that leading part are ordered by idp_group_id. Use idp_group_id to name a
+     * group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs.
      * 
-     * <p>To list only those groups, pass that value in a provider_instance filter of the filters parameter,
-     * for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`,
-     * URL-encoded as
+     * <p>Usage limits apply only to IdP groups from the datasource instance in
+     * usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and
+     * this API always lists that instance's groups. To list only those groups, pass that value in a
+     * provider_instance filter of the filters parameter, for example
+     * `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as
      * `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`.
      * Send a provider filter to list only one provider's groups, and a name filter to list only the groups
-     * whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left
-     * out.
+     * whose display_name contains a value.
      * 
-     * <p>The caller must be able to read the workspace configuration or the workspace billing.
+     * <p>Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read
+     * the workspace configuration or the workspace billing.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -98,20 +100,21 @@ public class Idpgroups {
      * List IdP groups
      * 
      * <p>List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name
-     * and then by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage
-     * limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the
-     * datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage
-     * settings response, and this API always lists that instance's groups.
+     * and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is
+     * long, so names that share that leading part are ordered by idp_group_id. Use idp_group_id to name a
+     * group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs.
      * 
-     * <p>To list only those groups, pass that value in a provider_instance filter of the filters parameter,
-     * for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`,
-     * URL-encoded as
+     * <p>Usage limits apply only to IdP groups from the datasource instance in
+     * usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and
+     * this API always lists that instance's groups. To list only those groups, pass that value in a
+     * provider_instance filter of the filters parameter, for example
+     * `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as
      * `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`.
      * Send a provider filter to list only one provider's groups, and a name filter to list only the groups
-     * whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left
-     * out.
+     * whose display_name contains a value.
      * 
-     * <p>The caller must be able to read the workspace configuration or the workspace billing.
+     * <p>Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read
+     * the workspace configuration or the workspace billing.
      * 
      * @param pageSize Maximum number of IdP groups to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
@@ -131,20 +134,21 @@ public class Idpgroups {
      * List IdP groups
      * 
      * <p>List the identity provider (IdP) groups that Glean loads from the directory, ordered by display_name
-     * and then by idp_group_id. Use idp_group_id to name a group in other Platform APIs, such as the usage
-     * limit evaluation and limit increase request APIs. Usage limits apply only to IdP groups from the
-     * datasource instance in usage_settings.user_grouping.idp_group_provider_instance of the get usage
-     * settings response, and this API always lists that instance's groups.
+     * and then by idp_group_id. Only about the first 2 KB of a name is compared, less when idp_group_id is
+     * long, so names that share that leading part are ordered by idp_group_id. Use idp_group_id to name a
+     * group in other Platform APIs, such as the usage limit evaluation and limit increase request APIs.
      * 
-     * <p>To list only those groups, pass that value in a provider_instance filter of the filters parameter,
-     * for example `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`,
-     * URL-encoded as
+     * <p>Usage limits apply only to IdP groups from the datasource instance in
+     * usage_settings.user_grouping.idp_group_provider_instance of the get usage settings response, and
+     * this API always lists that instance's groups. To list only those groups, pass that value in a
+     * provider_instance filter of the filters parameter, for example
+     * `filters=[{"field":"provider_instance","operator":"EQUALS","values":["okta"]}]`, URL-encoded as
      * `filters=%5B%7B%22field%22%3A%22provider_instance%22%2C%22operator%22%3A%22EQUALS%22%2C%22values%22%3A%5B%22okta%22%5D%7D%5D`.
      * Send a provider filter to list only one provider's groups, and a name filter to list only the groups
-     * whose display_name contains a value. Internal O365 ownership groups and SharePoint groups are left
-     * out.
+     * whose display_name contains a value.
      * 
-     * <p>The caller must be able to read the workspace configuration or the workspace billing.
+     * <p>Internal O365 ownership groups and SharePoint groups are left out. The caller must be able to read
+     * the workspace configuration or the workspace billing.
      * 
      * @param pageSize Maximum number of IdP groups to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.

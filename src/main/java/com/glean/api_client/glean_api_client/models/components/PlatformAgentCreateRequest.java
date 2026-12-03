@@ -9,6 +9,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import java.lang.Boolean;
 import java.lang.Override;
@@ -119,6 +121,13 @@ public class PlatformAgentCreateRequest {
     @JsonProperty("trigger")
     private Optional<? extends PlatformAgentTrigger> trigger;
 
+    /**
+     * Whether to save the agent as an unpublished draft instead of publishing it.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("draft")
+    private Optional<Boolean> draft;
+
     @JsonCreator
     public PlatformAgentCreateRequest(
             @JsonProperty("name") String name,
@@ -133,7 +142,8 @@ public class PlatformAgentCreateRequest {
             @JsonProperty("use_agent_identity") Optional<Boolean> useAgentIdentity,
             @JsonProperty("channels") Optional<? extends PlatformAgentChannels> channels,
             @JsonProperty("subagents") Optional<? extends List<PlatformSubagent>> subagents,
-            @JsonProperty("trigger") Optional<? extends PlatformAgentTrigger> trigger) {
+            @JsonProperty("trigger") Optional<? extends PlatformAgentTrigger> trigger,
+            @JsonProperty("draft") Optional<Boolean> draft) {
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(description, "description");
         Utils.checkNotNull(instructions, "instructions");
@@ -147,6 +157,7 @@ public class PlatformAgentCreateRequest {
         Utils.checkNotNull(channels, "channels");
         Utils.checkNotNull(subagents, "subagents");
         Utils.checkNotNull(trigger, "trigger");
+        Utils.checkNotNull(draft, "draft");
         this.name = name;
         this.description = description;
         this.instructions = instructions;
@@ -160,6 +171,7 @@ public class PlatformAgentCreateRequest {
         this.channels = channels;
         this.subagents = subagents;
         this.trigger = trigger;
+        this.draft = draft;
     }
     
     public PlatformAgentCreateRequest(
@@ -168,7 +180,7 @@ public class PlatformAgentCreateRequest {
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty());
+            Optional.empty(), Optional.empty());
     }
 
     /**
@@ -288,6 +300,14 @@ public class PlatformAgentCreateRequest {
     @JsonIgnore
     public Optional<PlatformAgentTrigger> trigger() {
         return (Optional<PlatformAgentTrigger>) trigger;
+    }
+
+    /**
+     * Whether to save the agent as an unpublished draft instead of publishing it.
+     */
+    @JsonIgnore
+    public Optional<Boolean> draft() {
+        return draft;
     }
 
     public static Builder builder() {
@@ -544,6 +564,25 @@ public class PlatformAgentCreateRequest {
         return this;
     }
 
+    /**
+     * Whether to save the agent as an unpublished draft instead of publishing it.
+     */
+    public PlatformAgentCreateRequest withDraft(boolean draft) {
+        Utils.checkNotNull(draft, "draft");
+        this.draft = Optional.ofNullable(draft);
+        return this;
+    }
+
+
+    /**
+     * Whether to save the agent as an unpublished draft instead of publishing it.
+     */
+    public PlatformAgentCreateRequest withDraft(Optional<Boolean> draft) {
+        Utils.checkNotNull(draft, "draft");
+        this.draft = draft;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -566,7 +605,8 @@ public class PlatformAgentCreateRequest {
             Utils.enhancedDeepEquals(this.useAgentIdentity, other.useAgentIdentity) &&
             Utils.enhancedDeepEquals(this.channels, other.channels) &&
             Utils.enhancedDeepEquals(this.subagents, other.subagents) &&
-            Utils.enhancedDeepEquals(this.trigger, other.trigger);
+            Utils.enhancedDeepEquals(this.trigger, other.trigger) &&
+            Utils.enhancedDeepEquals(this.draft, other.draft);
     }
     
     @Override
@@ -576,7 +616,7 @@ public class PlatformAgentCreateRequest {
             skills, dependencies, tools,
             gleanSearchConfig, model, serviceCredentials,
             useAgentIdentity, channels, subagents,
-            trigger);
+            trigger, draft);
     }
     
     @Override
@@ -594,7 +634,8 @@ public class PlatformAgentCreateRequest {
                 "useAgentIdentity", useAgentIdentity,
                 "channels", channels,
                 "subagents", subagents,
-                "trigger", trigger);
+                "trigger", trigger,
+                "draft", draft);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -625,6 +666,8 @@ public class PlatformAgentCreateRequest {
         private Optional<? extends List<PlatformSubagent>> subagents = Optional.empty();
 
         private Optional<? extends PlatformAgentTrigger> trigger = Optional.empty();
+
+        private Optional<Boolean> draft;
 
         private Builder() {
           // force use of static builder() method
@@ -880,15 +923,43 @@ public class PlatformAgentCreateRequest {
             return this;
         }
 
+
+        /**
+         * Whether to save the agent as an unpublished draft instead of publishing it.
+         */
+        public Builder draft(boolean draft) {
+            Utils.checkNotNull(draft, "draft");
+            this.draft = Optional.ofNullable(draft);
+            return this;
+        }
+
+        /**
+         * Whether to save the agent as an unpublished draft instead of publishing it.
+         */
+        public Builder draft(Optional<Boolean> draft) {
+            Utils.checkNotNull(draft, "draft");
+            this.draft = draft;
+            return this;
+        }
+
         public PlatformAgentCreateRequest build() {
+            if (draft == null) {
+                draft = _SINGLETON_VALUE_Draft.value();
+            }
 
             return new PlatformAgentCreateRequest(
                 name, description, instructions,
                 skills, dependencies, tools,
                 gleanSearchConfig, model, serviceCredentials,
                 useAgentIdentity, channels, subagents,
-                trigger);
+                trigger, draft);
         }
 
+
+        private static final LazySingletonValue<Optional<Boolean>> _SINGLETON_VALUE_Draft =
+                new LazySingletonValue<>(
+                        "draft",
+                        "false",
+                        new TypeReference<Optional<Boolean>>() {});
     }
 }
