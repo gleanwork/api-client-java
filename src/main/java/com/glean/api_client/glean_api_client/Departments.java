@@ -45,12 +45,14 @@ public class Departments {
     /**
      * List departments
      * 
-     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. The
-     * list includes every department that at least one user belongs to or that a usage limit names, so a
-     * caller can show the name of a department that a usage limit still names after its users leave it.
-     * Department names are exact, so names that differ only by case are different departments.
+     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. Only
+     * about the first 2 KB of a name is compared, less when department_id is long, so names that share
+     * that leading part are ordered by department_id. The list includes every department that at least one
+     * user belongs to or that a usage limit names, so a caller can show the name of a department that a
+     * usage limit still names after its users leave it.
      * 
-     * <p>Send a name filter to return only the departments whose display_name contains a value.
+     * <p>Department names are exact, so names that differ only by case are different departments. Send a name
+     * filter to return only the departments whose display_name contains a value.
      * 
      * @return The call builder
      */
@@ -61,12 +63,14 @@ public class Departments {
     /**
      * List departments
      * 
-     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. The
-     * list includes every department that at least one user belongs to or that a usage limit names, so a
-     * caller can show the name of a department that a usage limit still names after its users leave it.
-     * Department names are exact, so names that differ only by case are different departments.
+     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. Only
+     * about the first 2 KB of a name is compared, less when department_id is long, so names that share
+     * that leading part are ordered by department_id. The list includes every department that at least one
+     * user belongs to or that a usage limit names, so a caller can show the name of a department that a
+     * usage limit still names after its users leave it.
      * 
-     * <p>Send a name filter to return only the departments whose display_name contains a value.
+     * <p>Department names are exact, so names that differ only by case are different departments. Send a name
+     * filter to return only the departments whose display_name contains a value.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -79,12 +83,14 @@ public class Departments {
     /**
      * List departments
      * 
-     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. The
-     * list includes every department that at least one user belongs to or that a usage limit names, so a
-     * caller can show the name of a department that a usage limit still names after its users leave it.
-     * Department names are exact, so names that differ only by case are different departments.
+     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. Only
+     * about the first 2 KB of a name is compared, less when department_id is long, so names that share
+     * that leading part are ordered by department_id. The list includes every department that at least one
+     * user belongs to or that a usage limit names, so a caller can show the name of a department that a
+     * usage limit still names after its users leave it.
      * 
-     * <p>Send a name filter to return only the departments whose display_name contains a value.
+     * <p>Department names are exact, so names that differ only by case are different departments. Send a name
+     * filter to return only the departments whose display_name contains a value.
      * 
      * @param pageSize Maximum number of departments to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
@@ -103,12 +109,14 @@ public class Departments {
     /**
      * List departments
      * 
-     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. The
-     * list includes every department that at least one user belongs to or that a usage limit names, so a
-     * caller can show the name of a department that a usage limit still names after its users leave it.
-     * Department names are exact, so names that differ only by case are different departments.
+     * <p>List the departments in the Glean directory, ordered by display_name and then by department_id. Only
+     * about the first 2 KB of a name is compared, less when department_id is long, so names that share
+     * that leading part are ordered by department_id. The list includes every department that at least one
+     * user belongs to or that a usage limit names, so a caller can show the name of a department that a
+     * usage limit still names after its users leave it.
      * 
-     * <p>Send a name filter to return only the departments whose display_name contains a value.
+     * <p>Department names are exact, so names that differ only by case are different departments. Send a name
+     * filter to return only the departments whose display_name contains a value.
      * 
      * @param pageSize Maximum number of departments to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
