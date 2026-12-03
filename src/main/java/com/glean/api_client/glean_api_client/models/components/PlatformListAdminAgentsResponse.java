@@ -23,7 +23,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 public class PlatformListAdminAgentsResponse {
     /**
-     * The agents on this page, ordered by name and then by agent_id.
+     * The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name
+     * is compared, less when agent_id is long, so names that share that leading part are ordered by
+     * agent_id.
      */
     @JsonProperty("results")
     private List<PlatformAgent> results;
@@ -72,7 +74,9 @@ public class PlatformListAdminAgentsResponse {
     }
 
     /**
-     * The agents on this page, ordered by name and then by agent_id.
+     * The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name
+     * is compared, less when agent_id is long, so names that share that leading part are ordered by
+     * agent_id.
      */
     @JsonIgnore
     public List<PlatformAgent> results() {
@@ -109,7 +113,9 @@ public class PlatformListAdminAgentsResponse {
 
 
     /**
-     * The agents on this page, ordered by name and then by agent_id.
+     * The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name
+     * is compared, less when agent_id is long, so names that share that leading part are ordered by
+     * agent_id.
      */
     public PlatformListAdminAgentsResponse withResults(List<PlatformAgent> results) {
         Utils.checkNotNull(results, "results");
@@ -202,7 +208,9 @@ public class PlatformListAdminAgentsResponse {
 
 
         /**
-         * The agents on this page, ordered by name and then by agent_id.
+         * The agents on this page, ordered by name and then by agent_id. Only about the first 2 KB of a name
+         * is compared, less when agent_id is long, so names that share that leading part are ordered by
+         * agent_id.
          */
         public Builder results(List<PlatformAgent> results) {
             Utils.checkNotNull(results, "results");
