@@ -12,6 +12,7 @@ import com.glean.api_client.glean_api_client.models.components.PlatformAgentRunC
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentRunResponsesRequest;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentRunStreamEvent;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentUpdateRequest;
+import com.glean.api_client.glean_api_client.models.components.PlatformAgentVersionCreateRequest;
 import com.glean.api_client.glean_api_client.models.components.PlatformAgentsSearchRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCancelRunRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunRequest;
@@ -19,10 +20,15 @@ import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCre
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunResponsesRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunStreamRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateRunStreamRequestBody;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsCreateVersionRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsDeleteVersionRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetRunRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetSchemasRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetVersionRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListRunsRequest;
+import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsListVersionsRequest;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsUpdateRequest;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCancelRunRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCancelRunResponse;
@@ -34,14 +40,24 @@ import com.glean.api_client.glean_api_client.models.operations.async.PlatformAge
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCreateRunResponsesResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCreateRunStreamRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCreateRunStreamResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCreateVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsCreateVersionResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsDeleteRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsDeleteResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsDeleteVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsDeleteVersionResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetRunRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetRunResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetSchemasRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetSchemasResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetVersionRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsGetVersionResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsListRunsRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsListRunsResponse;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsListVersionsRequestBuilder;
+import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsListVersionsResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsSearchRequestBuilder;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsSearchResponse;
 import com.glean.api_client.glean_api_client.models.operations.async.PlatformAgentsUpdateRequestBuilder;
@@ -51,10 +67,15 @@ import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreate;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRun;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRunResponses;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateRunStream;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsCreateVersion;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsDelete;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsDeleteVersion;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGet;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetRun;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetSchemas;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsGetVersion;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsListRuns;
+import com.glean.api_client.glean_api_client.operations.PlatformAgentsListVersions;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsSearch;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsUpdate;
 import com.glean.api_client.glean_api_client.utils.Headers;
@@ -62,6 +83,7 @@ import com.glean.api_client.glean_api_client.utils.Options;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import com.glean.api_client.glean_api_client.utils.reactive.EventStream;
 import java.lang.Boolean;
+import java.lang.Long;
 import java.lang.String;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -90,7 +112,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @return The async call builder
      */
@@ -101,7 +123,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<PlatformAgentsCreateResponse>} - The async response
@@ -113,7 +135,7 @@ public class AsyncAgents {
     /**
      * Create agent
      * 
-     * <p>Create and publish an agent from its complete definition.
+     * <p>Create an agent from its complete definition. The agent is published unless `draft` is true.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -130,7 +152,8 @@ public class AsyncAgents {
     /**
      * Search agents
      * 
-     * <p>Search agents available to the authenticated user by agent name.
+     * <p>Search agents available to the authenticated user by agent name. Results come one page at a time.
+     * When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
      * 
      * @return The async call builder
      */
@@ -141,7 +164,8 @@ public class AsyncAgents {
     /**
      * Search agents
      * 
-     * <p>Search agents available to the authenticated user by agent name.
+     * <p>Search agents available to the authenticated user by agent name. Results come one page at a time.
+     * When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @return {@code CompletableFuture<PlatformAgentsSearchResponse>} - The async response
@@ -153,7 +177,8 @@ public class AsyncAgents {
     /**
      * Search agents
      * 
-     * <p>Search agents available to the authenticated user by agent name.
+     * <p>Search agents available to the authenticated user by agent name. Results come one page at a time.
+     * When has_more is true, send next_cursor as cursor, with the same name, to get the next page.
      * 
      * @param request The request object containing all the parameters for the API call.
      * @param options additional options
@@ -215,7 +240,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @return The async call builder
      */
@@ -226,7 +254,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
@@ -240,7 +271,10 @@ public class AsyncAgents {
     /**
      * Update agent
      * 
-     * <p>Update and publish an agent. Supplied fields replace their saved values and omitted fields are kept.
+     * <p>Update an agent. Supplied fields replace their saved values, and omitted fields are kept. Updates to
+     * a published agent are published.
+     * 
+     * <p>Updates to a draft agent stay in its draft until `draft` is false.
      * 
      * @param agentId The ID of the agent to update.
      * @param platformAgentUpdateRequest Agent fields to change. At least one field is required. Each supplied field replaces its saved value, and arrays and objects are replaced whole. Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search. `use_agent_identity` is set at creation and cannot be changed.
@@ -366,6 +400,83 @@ public class AsyncAgents {
                 .build();
         AsyncRequestOperation<PlatformAgentsGetSchemasRequest, PlatformAgentsGetSchemasResponse> operation
               = new PlatformAgentsGetSchemas.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * List agent runs
+     * 
+     * <p>List the authenticated user's persisted runs of an agent, newest first. Each result holds run
+     * metadata only
+     * 
+     * @return The async call builder
+     */
+    public PlatformAgentsListRunsRequestBuilder listRuns() {
+        return new PlatformAgentsListRunsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List agent runs
+     * 
+     * <p>List the authenticated user's persisted runs of an agent, newest first. Each result holds run
+     * metadata only
+     * 
+     * @param agentId ID of the agent whose runs should be listed.
+     * @return {@code CompletableFuture<PlatformAgentsListRunsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListRunsResponse> listRuns(String agentId) {
+        return listRuns(
+                agentId, Optional.empty(), Optional.empty(),
+                Optional.empty());
+    }
+
+    /**
+     * List agent runs
+     * 
+     * <p>List the authenticated user's persisted runs of an agent, newest first. Each result holds run
+     * metadata only
+     * 
+     * @param agentId ID of the agent whose runs should be listed.
+     * @param pageSize Maximum number of runs to return. Defaults to 50. Maximum is 100.
+     * @param cursor Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.
+     *         
+     * @return {@code CompletableFuture<PlatformAgentsListRunsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListRunsResponse> listRuns(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor) {
+        return listRuns(
+                agentId, pageSize, cursor,
+                Optional.empty());
+    }
+
+    /**
+     * List agent runs
+     * 
+     * <p>List the authenticated user's persisted runs of an agent, newest first. Each result holds run
+     * metadata only
+     * 
+     * @param agentId ID of the agent whose runs should be listed.
+     * @param pageSize Maximum number of runs to return. Defaults to 50. Maximum is 100.
+     * @param cursor Opaque pagination cursor from a previous response. Send it with the same agent_id that the previous request used.
+     *         
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformAgentsListRunsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListRunsResponse> listRuns(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor, Optional<Options> options) {
+        PlatformAgentsListRunsRequest request =
+            PlatformAgentsListRunsRequest
+                .builder()
+                .agentId(agentId)
+                .pageSize(pageSize)
+                .cursor(cursor)
+                .build();
+        AsyncRequestOperation<PlatformAgentsListRunsRequest, PlatformAgentsListRunsResponse> operation
+              = new PlatformAgentsListRuns.Async(sdkConfiguration, options, _headers);
         return operation.doRequest(request)
             .thenCompose(operation::handleResponse);
     }
@@ -739,6 +850,239 @@ public class AsyncAgents {
                 .build();
         AsyncRequestOperation<PlatformAgentsCreateRunResponsesRequest, PlatformAgentsCreateRunResponsesResponse> operation
               = new PlatformAgentsCreateRunResponses.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @return The async call builder
+     */
+    public PlatformAgentsListVersionsRequestBuilder listVersions() {
+        return new PlatformAgentsListVersionsRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @return {@code CompletableFuture<PlatformAgentsListVersionsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListVersionsResponse> listVersions(String agentId) {
+        return listVersions(
+                agentId, Optional.empty(), Optional.empty(),
+                Optional.empty());
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @param pageSize Maximum number of versions to return. Defaults to 20. Maximum is 50.
+     * @param cursor Opaque pagination cursor returned as next_cursor by the previous page.
+     * @return {@code CompletableFuture<PlatformAgentsListVersionsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListVersionsResponse> listVersions(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor) {
+        return listVersions(
+                agentId, pageSize, cursor,
+                Optional.empty());
+    }
+
+    /**
+     * List agent versions
+     * 
+     * <p>List saved versions of an agent, newest first. Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent whose versions to list.
+     * @param pageSize Maximum number of versions to return. Defaults to 20. Maximum is 50.
+     * @param cursor Opaque pagination cursor returned as next_cursor by the previous page.
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformAgentsListVersionsResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsListVersionsResponse> listVersions(
+            String agentId, Optional<Long> pageSize,
+            Optional<String> cursor, Optional<Options> options) {
+        PlatformAgentsListVersionsRequest request =
+            PlatformAgentsListVersionsRequest
+                .builder()
+                .agentId(agentId)
+                .pageSize(pageSize)
+                .cursor(cursor)
+                .build();
+        AsyncRequestOperation<PlatformAgentsListVersionsRequest, PlatformAgentsListVersionsResponse> operation
+              = new PlatformAgentsListVersions.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @return The async call builder
+     */
+    public PlatformAgentsCreateVersionRequestBuilder createVersion() {
+        return new PlatformAgentsCreateVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent to save a version of.
+     * @param platformAgentVersionCreateRequest Complete agent to save and the name of the version.
+     * @return {@code CompletableFuture<PlatformAgentsCreateVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsCreateVersionResponse> createVersion(String agentId, PlatformAgentVersionCreateRequest platformAgentVersionCreateRequest) {
+        return createVersion(agentId, platformAgentVersionCreateRequest, Optional.empty());
+    }
+
+    /**
+     * Create agent version
+     * 
+     * <p>Save a complete agent as a named version without publishing it. The agent's published definition is
+     * unchanged. When the agent already has 50 saved versions, the oldest one is deleted.
+     * 
+     * <p>Requires permission to edit the agent.
+     * 
+     * @param agentId ID of the agent to save a version of.
+     * @param platformAgentVersionCreateRequest Complete agent to save and the name of the version.
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformAgentsCreateVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsCreateVersionResponse> createVersion(
+            String agentId, PlatformAgentVersionCreateRequest platformAgentVersionCreateRequest,
+            Optional<Options> options) {
+        PlatformAgentsCreateVersionRequest request =
+            PlatformAgentsCreateVersionRequest
+                .builder()
+                .agentId(agentId)
+                .platformAgentVersionCreateRequest(platformAgentVersionCreateRequest)
+                .build();
+        AsyncRequestOperation<PlatformAgentsCreateVersionRequest, PlatformAgentsCreateVersionResponse> operation
+              = new PlatformAgentsCreateVersion.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @return The async call builder
+     */
+    public PlatformAgentsGetVersionRequestBuilder getVersion() {
+        return new PlatformAgentsGetVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to retrieve, as returned by List agent versions.
+     * @return {@code CompletableFuture<PlatformAgentsGetVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsGetVersionResponse> getVersion(String agentId, String versionId) {
+        return getVersion(agentId, versionId, Optional.empty());
+    }
+
+    /**
+     * Get agent version
+     * 
+     * <p>Retrieve a saved version of an agent, including the complete agent it saved.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to retrieve, as returned by List agent versions.
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformAgentsGetVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsGetVersionResponse> getVersion(
+            String agentId, String versionId,
+            Optional<Options> options) {
+        PlatformAgentsGetVersionRequest request =
+            PlatformAgentsGetVersionRequest
+                .builder()
+                .agentId(agentId)
+                .versionId(versionId)
+                .build();
+        AsyncRequestOperation<PlatformAgentsGetVersionRequest, PlatformAgentsGetVersionResponse> operation
+              = new PlatformAgentsGetVersion.Async(sdkConfiguration, options, _headers);
+        return operation.doRequest(request)
+            .thenCompose(operation::handleResponse);
+    }
+
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @return The async call builder
+     */
+    public PlatformAgentsDeleteVersionRequestBuilder deleteVersion() {
+        return new PlatformAgentsDeleteVersionRequestBuilder(sdkConfiguration);
+    }
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to delete, as returned by List agent versions.
+     * @return {@code CompletableFuture<PlatformAgentsDeleteVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsDeleteVersionResponse> deleteVersion(String agentId, String versionId) {
+        return deleteVersion(agentId, versionId, Optional.empty());
+    }
+
+    /**
+     * Delete agent version
+     * 
+     * <p>Delete a saved version of an agent. The agent itself is unchanged. Requires permission to edit the
+     * agent.
+     * 
+     * @param agentId ID of the agent.
+     * @param versionId Opaque ID of the agent version to delete, as returned by List agent versions.
+     * @param options additional options
+     * @return {@code CompletableFuture<PlatformAgentsDeleteVersionResponse>} - The async response
+     */
+    public CompletableFuture<PlatformAgentsDeleteVersionResponse> deleteVersion(
+            String agentId, String versionId,
+            Optional<Options> options) {
+        PlatformAgentsDeleteVersionRequest request =
+            PlatformAgentsDeleteVersionRequest
+                .builder()
+                .agentId(agentId)
+                .versionId(versionId)
+                .build();
+        AsyncRequestOperation<PlatformAgentsDeleteVersionRequest, PlatformAgentsDeleteVersionResponse> operation
+              = new PlatformAgentsDeleteVersion.Async(sdkConfiguration, options, _headers);
         return operation.doRequest(request)
             .thenCompose(operation::handleResponse);
     }
