@@ -1139,3 +1139,13 @@ Based on:
 - [java v0.18.2] .
 ### Releases
 - [Maven Central v0.18.2] https://central.sonatype.com/artifact/com.glean.api-client/glean-api-client/0.18.2 - .
+
+## 2026-12-04 22:25:22
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.813.4 (2.969.7) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [java v0.18.3] .
+### Releases
+- [Maven Central v0.18.3] https://central.sonatype.com/artifact/com.glean.api-client/glean-api-client/0.18.3 - .
