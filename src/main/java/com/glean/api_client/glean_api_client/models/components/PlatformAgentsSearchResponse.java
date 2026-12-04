@@ -6,19 +6,36 @@ package com.glean.api_client.glean_api_client.models.components;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
 import java.util.List;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class PlatformAgentsSearchResponse {
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request.
      */
     @JsonProperty("agents")
     private List<PlatformAgent> agents;
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    @JsonProperty("has_more")
+    private boolean hasMore;
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("next_cursor")
+    private JsonNullable<String> nextCursor;
 
     /**
      * Platform-generated request ID for support correlation.
@@ -29,19 +46,49 @@ public class PlatformAgentsSearchResponse {
     @JsonCreator
     public PlatformAgentsSearchResponse(
             @JsonProperty("agents") List<PlatformAgent> agents,
+            @JsonProperty("has_more") boolean hasMore,
+            @JsonProperty("next_cursor") JsonNullable<String> nextCursor,
             @JsonProperty("request_id") String requestId) {
         Utils.checkNotNull(agents, "agents");
+        Utils.checkNotNull(hasMore, "hasMore");
+        Utils.checkNotNull(nextCursor, "nextCursor");
         Utils.checkNotNull(requestId, "requestId");
         this.agents = agents;
+        this.hasMore = hasMore;
+        this.nextCursor = nextCursor;
         this.requestId = requestId;
+    }
+    
+    public PlatformAgentsSearchResponse(
+            List<PlatformAgent> agents,
+            boolean hasMore,
+            String requestId) {
+        this(agents, hasMore, JsonNullable.undefined(),
+            requestId);
     }
 
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request.
      */
     @JsonIgnore
     public List<PlatformAgent> agents() {
         return agents;
+    }
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    @JsonIgnore
+    public boolean hasMore() {
+        return hasMore;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    @JsonIgnore
+    public JsonNullable<String> nextCursor() {
+        return nextCursor;
     }
 
     /**
@@ -58,11 +105,38 @@ public class PlatformAgentsSearchResponse {
 
 
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request.
      */
     public PlatformAgentsSearchResponse withAgents(List<PlatformAgent> agents) {
         Utils.checkNotNull(agents, "agents");
         this.agents = agents;
+        return this;
+    }
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    public PlatformAgentsSearchResponse withHasMore(boolean hasMore) {
+        Utils.checkNotNull(hasMore, "hasMore");
+        this.hasMore = hasMore;
+        return this;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    public PlatformAgentsSearchResponse withNextCursor(String nextCursor) {
+        Utils.checkNotNull(nextCursor, "nextCursor");
+        this.nextCursor = JsonNullable.of(nextCursor);
+        return this;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    public PlatformAgentsSearchResponse withNextCursor(JsonNullable<String> nextCursor) {
+        Utils.checkNotNull(nextCursor, "nextCursor");
+        this.nextCursor = nextCursor;
         return this;
     }
 
@@ -86,19 +160,24 @@ public class PlatformAgentsSearchResponse {
         PlatformAgentsSearchResponse other = (PlatformAgentsSearchResponse) o;
         return 
             Utils.enhancedDeepEquals(this.agents, other.agents) &&
+            Utils.enhancedDeepEquals(this.hasMore, other.hasMore) &&
+            Utils.enhancedDeepEquals(this.nextCursor, other.nextCursor) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            agents, requestId);
+            agents, hasMore, nextCursor,
+            requestId);
     }
     
     @Override
     public String toString() {
         return Utils.toString(PlatformAgentsSearchResponse.class,
                 "agents", agents,
+                "hasMore", hasMore,
+                "nextCursor", nextCursor,
                 "requestId", requestId);
     }
 
@@ -106,6 +185,10 @@ public class PlatformAgentsSearchResponse {
     public final static class Builder {
 
         private List<PlatformAgent> agents;
+
+        private Boolean hasMore;
+
+        private JsonNullable<String> nextCursor = JsonNullable.undefined();
 
         private String requestId;
 
@@ -115,11 +198,40 @@ public class PlatformAgentsSearchResponse {
 
 
         /**
-         * Agents matching the search request.
+         * Agents on this page that match the search request.
          */
         public Builder agents(List<PlatformAgent> agents) {
             Utils.checkNotNull(agents, "agents");
             this.agents = agents;
+            return this;
+        }
+
+
+        /**
+         * Whether more matching agents are available after this page.
+         */
+        public Builder hasMore(boolean hasMore) {
+            Utils.checkNotNull(hasMore, "hasMore");
+            this.hasMore = hasMore;
+            return this;
+        }
+
+
+        /**
+         * Opaque cursor for the next page; null or absent when has_more is false.
+         */
+        public Builder nextCursor(String nextCursor) {
+            Utils.checkNotNull(nextCursor, "nextCursor");
+            this.nextCursor = JsonNullable.of(nextCursor);
+            return this;
+        }
+
+        /**
+         * Opaque cursor for the next page; null or absent when has_more is false.
+         */
+        public Builder nextCursor(JsonNullable<String> nextCursor) {
+            Utils.checkNotNull(nextCursor, "nextCursor");
+            this.nextCursor = nextCursor;
             return this;
         }
 
@@ -136,7 +248,8 @@ public class PlatformAgentsSearchResponse {
         public PlatformAgentsSearchResponse build() {
 
             return new PlatformAgentsSearchResponse(
-                agents, requestId);
+                agents, hasMore, nextCursor,
+                requestId);
         }
 
     }

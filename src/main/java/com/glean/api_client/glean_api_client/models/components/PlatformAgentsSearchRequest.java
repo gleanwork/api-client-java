@@ -9,7 +9,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Long;
 import java.lang.Override;
 import java.lang.String;
 import java.util.Optional;
@@ -24,15 +27,36 @@ public class PlatformAgentsSearchRequest {
     @JsonProperty("name")
     private Optional<String> name;
 
+    /**
+     * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("page_size")
+    private Optional<Long> pageSize;
+
+    /**
+     * Opaque pagination cursor from a previous response. Send the same name that the previous request
+     * used.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("cursor")
+    private Optional<String> cursor;
+
     @JsonCreator
     public PlatformAgentsSearchRequest(
-            @JsonProperty("name") Optional<String> name) {
+            @JsonProperty("name") Optional<String> name,
+            @JsonProperty("page_size") Optional<Long> pageSize,
+            @JsonProperty("cursor") Optional<String> cursor) {
         Utils.checkNotNull(name, "name");
+        Utils.checkNotNull(pageSize, "pageSize");
+        Utils.checkNotNull(cursor, "cursor");
         this.name = name;
+        this.pageSize = pageSize;
+        this.cursor = cursor;
     }
     
     public PlatformAgentsSearchRequest() {
-        this(Optional.empty());
+        this(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -42,6 +66,23 @@ public class PlatformAgentsSearchRequest {
     @JsonIgnore
     public Optional<String> name() {
         return name;
+    }
+
+    /**
+     * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+     */
+    @JsonIgnore
+    public Optional<Long> pageSize() {
+        return pageSize;
+    }
+
+    /**
+     * Opaque pagination cursor from a previous response. Send the same name that the previous request
+     * used.
+     */
+    @JsonIgnore
+    public Optional<String> cursor() {
+        return cursor;
     }
 
     public static Builder builder() {
@@ -70,6 +111,46 @@ public class PlatformAgentsSearchRequest {
         return this;
     }
 
+    /**
+     * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+     */
+    public PlatformAgentsSearchRequest withPageSize(long pageSize) {
+        Utils.checkNotNull(pageSize, "pageSize");
+        this.pageSize = Optional.ofNullable(pageSize);
+        return this;
+    }
+
+
+    /**
+     * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+     */
+    public PlatformAgentsSearchRequest withPageSize(Optional<Long> pageSize) {
+        Utils.checkNotNull(pageSize, "pageSize");
+        this.pageSize = pageSize;
+        return this;
+    }
+
+    /**
+     * Opaque pagination cursor from a previous response. Send the same name that the previous request
+     * used.
+     */
+    public PlatformAgentsSearchRequest withCursor(String cursor) {
+        Utils.checkNotNull(cursor, "cursor");
+        this.cursor = Optional.ofNullable(cursor);
+        return this;
+    }
+
+
+    /**
+     * Opaque pagination cursor from a previous response. Send the same name that the previous request
+     * used.
+     */
+    public PlatformAgentsSearchRequest withCursor(Optional<String> cursor) {
+        Utils.checkNotNull(cursor, "cursor");
+        this.cursor = cursor;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -80,25 +161,33 @@ public class PlatformAgentsSearchRequest {
         }
         PlatformAgentsSearchRequest other = (PlatformAgentsSearchRequest) o;
         return 
-            Utils.enhancedDeepEquals(this.name, other.name);
+            Utils.enhancedDeepEquals(this.name, other.name) &&
+            Utils.enhancedDeepEquals(this.pageSize, other.pageSize) &&
+            Utils.enhancedDeepEquals(this.cursor, other.cursor);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            name);
+            name, pageSize, cursor);
     }
     
     @Override
     public String toString() {
         return Utils.toString(PlatformAgentsSearchRequest.class,
-                "name", name);
+                "name", name,
+                "pageSize", pageSize,
+                "cursor", cursor);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
         private Optional<String> name = Optional.empty();
+
+        private Optional<Long> pageSize;
+
+        private Optional<String> cursor = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -125,11 +214,60 @@ public class PlatformAgentsSearchRequest {
             return this;
         }
 
-        public PlatformAgentsSearchRequest build() {
 
-            return new PlatformAgentsSearchRequest(
-                name);
+        /**
+         * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+         */
+        public Builder pageSize(long pageSize) {
+            Utils.checkNotNull(pageSize, "pageSize");
+            this.pageSize = Optional.ofNullable(pageSize);
+            return this;
         }
 
+        /**
+         * Maximum number of agents to return. Defaults to 100. Maximum is 100.
+         */
+        public Builder pageSize(Optional<Long> pageSize) {
+            Utils.checkNotNull(pageSize, "pageSize");
+            this.pageSize = pageSize;
+            return this;
+        }
+
+
+        /**
+         * Opaque pagination cursor from a previous response. Send the same name that the previous request
+         * used.
+         */
+        public Builder cursor(String cursor) {
+            Utils.checkNotNull(cursor, "cursor");
+            this.cursor = Optional.ofNullable(cursor);
+            return this;
+        }
+
+        /**
+         * Opaque pagination cursor from a previous response. Send the same name that the previous request
+         * used.
+         */
+        public Builder cursor(Optional<String> cursor) {
+            Utils.checkNotNull(cursor, "cursor");
+            this.cursor = cursor;
+            return this;
+        }
+
+        public PlatformAgentsSearchRequest build() {
+            if (pageSize == null) {
+                pageSize = _SINGLETON_VALUE_PageSize.value();
+            }
+
+            return new PlatformAgentsSearchRequest(
+                name, pageSize, cursor);
+        }
+
+
+        private static final LazySingletonValue<Optional<Long>> _SINGLETON_VALUE_PageSize =
+                new LazySingletonValue<>(
+                        "page_size",
+                        "100",
+                        new TypeReference<Optional<Long>>() {});
     }
 }
