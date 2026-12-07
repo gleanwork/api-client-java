@@ -23,7 +23,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 public class PlatformListOAuthClientsResponse {
     /**
-     * The clients on this page, ordered by display_name and then by client_id.
+     * The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB
+     * of a name is compared, less when client_id is long, so names that share that leading part are
+     * ordered by client_id.
      */
     @JsonProperty("results")
     private List<PlatformOAuthClient> results;
@@ -72,7 +74,9 @@ public class PlatformListOAuthClientsResponse {
     }
 
     /**
-     * The clients on this page, ordered by display_name and then by client_id.
+     * The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB
+     * of a name is compared, less when client_id is long, so names that share that leading part are
+     * ordered by client_id.
      */
     @JsonIgnore
     public List<PlatformOAuthClient> results() {
@@ -109,7 +113,9 @@ public class PlatformListOAuthClientsResponse {
 
 
     /**
-     * The clients on this page, ordered by display_name and then by client_id.
+     * The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB
+     * of a name is compared, less when client_id is long, so names that share that leading part are
+     * ordered by client_id.
      */
     public PlatformListOAuthClientsResponse withResults(List<PlatformOAuthClient> results) {
         Utils.checkNotNull(results, "results");
@@ -202,7 +208,9 @@ public class PlatformListOAuthClientsResponse {
 
 
         /**
-         * The clients on this page, ordered by display_name and then by client_id.
+         * The clients on this page, ordered by display_name and then by client_id. Only about the first 2 KB
+         * of a name is compared, less when client_id is long, so names that share that leading part are
+         * ordered by client_id.
          */
         public Builder results(List<PlatformOAuthClient> results) {
             Utils.checkNotNull(results, "results");
