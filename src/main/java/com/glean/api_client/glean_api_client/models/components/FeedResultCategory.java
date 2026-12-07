@@ -69,6 +69,7 @@ public class FeedResultCategory {
     public static final FeedResultCategory PROJECT_FOCUS_BLOCK = new FeedResultCategory("PROJECT_FOCUS_BLOCK");
     public static final FeedResultCategory PROJECT_NEXT_STEP = new FeedResultCategory("PROJECT_NEXT_STEP");
     public static final FeedResultCategory DEMO_CARD = new FeedResultCategory("DEMO_CARD");
+    public static final FeedResultCategory LOOKBACK = new FeedResultCategory("LOOKBACK");
     public static final FeedResultCategory PERSONAL_AGENT_NUX = new FeedResultCategory("PERSONAL_AGENT_NUX");
     public static final FeedResultCategory RESOLVE_MEETING_CONFLICT = new FeedResultCategory("RESOLVE_MEETING_CONFLICT");
     public static final FeedResultCategory FINDING_MEETING_ROOM = new FeedResultCategory("FINDING_MEETING_ROOM");
@@ -201,6 +202,7 @@ public class FeedResultCategory {
         map.put("PROJECT_FOCUS_BLOCK", PROJECT_FOCUS_BLOCK);
         map.put("PROJECT_NEXT_STEP", PROJECT_NEXT_STEP);
         map.put("DEMO_CARD", DEMO_CARD);
+        map.put("LOOKBACK", LOOKBACK);
         map.put("PERSONAL_AGENT_NUX", PERSONAL_AGENT_NUX);
         map.put("RESOLVE_MEETING_CONFLICT", RESOLVE_MEETING_CONFLICT);
         map.put("FINDING_MEETING_ROOM", FINDING_MEETING_ROOM);
@@ -265,6 +267,7 @@ public class FeedResultCategory {
         map.put("PROJECT_FOCUS_BLOCK", FeedResultCategoryEnum.PROJECT_FOCUS_BLOCK);
         map.put("PROJECT_NEXT_STEP", FeedResultCategoryEnum.PROJECT_NEXT_STEP);
         map.put("DEMO_CARD", FeedResultCategoryEnum.DEMO_CARD);
+        map.put("LOOKBACK", FeedResultCategoryEnum.LOOKBACK);
         map.put("PERSONAL_AGENT_NUX", FeedResultCategoryEnum.PERSONAL_AGENT_NUX);
         map.put("RESOLVE_MEETING_CONFLICT", FeedResultCategoryEnum.RESOLVE_MEETING_CONFLICT);
         map.put("FINDING_MEETING_ROOM", FeedResultCategoryEnum.FINDING_MEETING_ROOM);
@@ -330,6 +333,7 @@ public class FeedResultCategory {
         PROJECT_FOCUS_BLOCK("PROJECT_FOCUS_BLOCK"),
         PROJECT_NEXT_STEP("PROJECT_NEXT_STEP"),
         DEMO_CARD("DEMO_CARD"),
+        LOOKBACK("LOOKBACK"),
         PERSONAL_AGENT_NUX("PERSONAL_AGENT_NUX"),
         RESOLVE_MEETING_CONFLICT("RESOLVE_MEETING_CONFLICT"),
         FINDING_MEETING_ROOM("FINDING_MEETING_ROOM"),
