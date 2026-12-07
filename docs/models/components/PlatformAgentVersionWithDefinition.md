@@ -1,0 +1,13 @@
+# PlatformAgentVersionWithDefinition
+
+A saved version of an agent and the complete agent it saved.
+
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `versionId`                                                                                           | *String*                                                                                              | :heavy_check_mark:                                                                                    | Opaque ID of the version, unique within the agent. It is not an ordinal; do not sort or compare IDs.<br/> |
+| `displayName`                                                                                         | *String*                                                                                              | :heavy_check_mark:                                                                                    | Name given to the version when it was created.                                                        |
+| `createdAt`                                                                                           | [OffsetDateTime](https://docs.oracle.com/javase/8/docs/api/java/time/OffsetDateTime.html)             | :heavy_check_mark:                                                                                    | Time the version was created.                                                                         |
+| `agent`                                                                                               | [PlatformAgent](../../models/components/PlatformAgent.md)                                             | :heavy_check_mark:                                                                                    | An agent available to the authenticated user.                                                         |

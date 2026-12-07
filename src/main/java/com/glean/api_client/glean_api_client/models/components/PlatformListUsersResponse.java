@@ -23,7 +23,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 public class PlatformListUsersResponse {
     /**
-     * The users on this page, ordered by display_name and then by user_id.
+     * The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a
+     * name is compared, less when user_id is long, so names that share that leading part are ordered by
+     * user_id.
      */
     @JsonProperty("results")
     private List<PlatformUser> results;
@@ -72,7 +74,9 @@ public class PlatformListUsersResponse {
     }
 
     /**
-     * The users on this page, ordered by display_name and then by user_id.
+     * The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a
+     * name is compared, less when user_id is long, so names that share that leading part are ordered by
+     * user_id.
      */
     @JsonIgnore
     public List<PlatformUser> results() {
@@ -109,7 +113,9 @@ public class PlatformListUsersResponse {
 
 
     /**
-     * The users on this page, ordered by display_name and then by user_id.
+     * The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a
+     * name is compared, less when user_id is long, so names that share that leading part are ordered by
+     * user_id.
      */
     public PlatformListUsersResponse withResults(List<PlatformUser> results) {
         Utils.checkNotNull(results, "results");
@@ -202,7 +208,9 @@ public class PlatformListUsersResponse {
 
 
         /**
-         * The users on this page, ordered by display_name and then by user_id.
+         * The users on this page, ordered by display_name and then by user_id. Only about the first 2 KB of a
+         * name is compared, less when user_id is long, so names that share that leading part are ordered by
+         * user_id.
          */
         public Builder results(List<PlatformUser> results) {
             Utils.checkNotNull(results, "results");
