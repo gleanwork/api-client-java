@@ -1,0 +1,10 @@
+# PlatformAgentsListVersionsRequest
+
+
+## Fields
+
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `agentId`                                                              | *String*                                                               | :heavy_check_mark:                                                     | ID of the agent whose versions to list.                                | {agent_id}                                                             |
+| `pageSize`                                                             | *Optional\<Long>*                                                      | :heavy_minus_sign:                                                     | Maximum number of versions to return. Defaults to 20. Maximum is 50.   |                                                                        |
+| `cursor`                                                               | *Optional\<String>*                                                    | :heavy_minus_sign:                                                     | Opaque pagination cursor returned as next_cursor by the previous page. |                                                                        |
