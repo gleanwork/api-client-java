@@ -43,12 +43,15 @@ public class AsyncAdminAgents {
     /**
      * List all agents
      * 
-     * <p>List every agent in the workspace, ordered by name and then by agent_id. Each agent has the same
-     * shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is
-     * shared with, so it includes private and disabled agents.
+     * <p>List every agent in the workspace, ordered by name and then by agent_id. Only about the first 2 KB
+     * of a name is compared, less when agent_id is long, so names that share that leading part are ordered
+     * by agent_id. Each agent has the same shape that Get agent returns.
      * 
-     * <p>Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit
-     * target. The caller must be able to read all agents, administer agents, or read workspace billing.
+     * <p>Unlike agent search, the list does not depend on who an agent is shared with, so it includes private
+     * and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for
+     * example as a usage limit target.
+     * 
+     * <p>The caller must be able to read all agents, administer agents, or read workspace billing.
      * 
      * @return The async call builder
      */
@@ -59,12 +62,15 @@ public class AsyncAdminAgents {
     /**
      * List all agents
      * 
-     * <p>List every agent in the workspace, ordered by name and then by agent_id. Each agent has the same
-     * shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is
-     * shared with, so it includes private and disabled agents.
+     * <p>List every agent in the workspace, ordered by name and then by agent_id. Only about the first 2 KB
+     * of a name is compared, less when agent_id is long, so names that share that leading part are ordered
+     * by agent_id. Each agent has the same shape that Get agent returns.
      * 
-     * <p>Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit
-     * target. The caller must be able to read all agents, administer agents, or read workspace billing.
+     * <p>Unlike agent search, the list does not depend on who an agent is shared with, so it includes private
+     * and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for
+     * example as a usage limit target.
+     * 
+     * <p>The caller must be able to read all agents, administer agents, or read workspace billing.
      * 
      * @return {@code CompletableFuture<PlatformAdminAgentsListResponse>} - The async response
      */
@@ -77,12 +83,15 @@ public class AsyncAdminAgents {
     /**
      * List all agents
      * 
-     * <p>List every agent in the workspace, ordered by name and then by agent_id. Each agent has the same
-     * shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is
-     * shared with, so it includes private and disabled agents.
+     * <p>List every agent in the workspace, ordered by name and then by agent_id. Only about the first 2 KB
+     * of a name is compared, less when agent_id is long, so names that share that leading part are ordered
+     * by agent_id. Each agent has the same shape that Get agent returns.
      * 
-     * <p>Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit
-     * target. The caller must be able to read all agents, administer agents, or read workspace billing.
+     * <p>Unlike agent search, the list does not depend on who an agent is shared with, so it includes private
+     * and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for
+     * example as a usage limit target.
+     * 
+     * <p>The caller must be able to read all agents, administer agents, or read workspace billing.
      * 
      * @param pageSize Maximum number of agents to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
@@ -101,12 +110,15 @@ public class AsyncAdminAgents {
     /**
      * List all agents
      * 
-     * <p>List every agent in the workspace, ordered by name and then by agent_id. Each agent has the same
-     * shape that Get agent returns. Unlike agent search, the list does not depend on who an agent is
-     * shared with, so it includes private and disabled agents.
+     * <p>List every agent in the workspace, ordered by name and then by agent_id. Only about the first 2 KB
+     * of a name is compared, less when agent_id is long, so names that share that leading part are ordered
+     * by agent_id. Each agent has the same shape that Get agent returns.
      * 
-     * <p>Deleted agents are left out. Use the agent_id with other Platform APIs, for example as a usage limit
-     * target. The caller must be able to read all agents, administer agents, or read workspace billing.
+     * <p>Unlike agent search, the list does not depend on who an agent is shared with, so it includes private
+     * and disabled agents. Deleted agents are left out. Use the agent_id with other Platform APIs, for
+     * example as a usage limit target.
+     * 
+     * <p>The caller must be able to read all agents, administer agents, or read workspace billing.
      * 
      * @param pageSize Maximum number of agents to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.

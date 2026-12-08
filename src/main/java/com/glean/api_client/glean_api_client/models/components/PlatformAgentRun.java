@@ -41,14 +41,17 @@ public class PlatformAgentRun {
     private Optional<? extends List<PlatformMessage>> messages;
 
     /**
-     * Metadata passed to the agent.
+     * Metadata passed to the agent. Successful or paused runs started without conversation history return
+     * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("metadata")
     private Optional<? extends Map<String, Object>> metadata;
 
     /**
-     * Status of the agent run.
+     * Status of the agent run. `requires_input` means the run paused for user input; continue it by
+     * creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses
+     * require DURABLE execution.
      */
     @JsonProperty("status")
     private PlatformAgentExecutionStatus status;
@@ -106,7 +109,8 @@ public class PlatformAgentRun {
     }
 
     /**
-     * Metadata passed to the agent.
+     * Metadata passed to the agent. Successful or paused runs started without conversation history return
+     * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -115,7 +119,9 @@ public class PlatformAgentRun {
     }
 
     /**
-     * Status of the agent run.
+     * Status of the agent run. `requires_input` means the run paused for user input; continue it by
+     * creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses
+     * require DURABLE execution.
      */
     @JsonIgnore
     public PlatformAgentExecutionStatus status() {
@@ -175,7 +181,8 @@ public class PlatformAgentRun {
     }
 
     /**
-     * Metadata passed to the agent.
+     * Metadata passed to the agent. Successful or paused runs started without conversation history return
+     * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
      */
     public PlatformAgentRun withMetadata(Map<String, Object> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -185,7 +192,8 @@ public class PlatformAgentRun {
 
 
     /**
-     * Metadata passed to the agent.
+     * Metadata passed to the agent. Successful or paused runs started without conversation history return
+     * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
      */
     public PlatformAgentRun withMetadata(Optional<? extends Map<String, Object>> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -194,7 +202,9 @@ public class PlatformAgentRun {
     }
 
     /**
-     * Status of the agent run.
+     * Status of the agent run. `requires_input` means the run paused for user input; continue it by
+     * creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses
+     * require DURABLE execution.
      */
     public PlatformAgentRun withStatus(PlatformAgentExecutionStatus status) {
         Utils.checkNotNull(status, "status");
@@ -303,7 +313,8 @@ public class PlatformAgentRun {
 
 
         /**
-         * Metadata passed to the agent.
+         * Metadata passed to the agent. Successful or paused runs started without conversation history return
+         * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
          */
         public Builder metadata(Map<String, Object> metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -312,7 +323,8 @@ public class PlatformAgentRun {
         }
 
         /**
-         * Metadata passed to the agent.
+         * Metadata passed to the agent. Successful or paused runs started without conversation history return
+         * `chat_session_id`, which a later run can pass in its metadata to continue the conversation.
          */
         public Builder metadata(Optional<? extends Map<String, Object>> metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -322,7 +334,9 @@ public class PlatformAgentRun {
 
 
         /**
-         * Status of the agent run.
+         * Status of the agent run. `requires_input` means the run paused for user input; continue it by
+         * creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses
+         * require DURABLE execution.
          */
         public Builder status(PlatformAgentExecutionStatus status) {
             Utils.checkNotNull(status, "status");
