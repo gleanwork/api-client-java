@@ -37,15 +37,21 @@ public class PlatformAgentsCreateRunRequestBody {
     private Optional<? extends Map<String, Object>> input;
 
     /**
-     * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-     * message MUST specify a valid `role` and non-empty `content`.
+     * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+     * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+     * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+     * `metadata.chat_session_id`.
+     * 
+     * <p>The most recent message should be a `USER` message.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("messages")
     private Optional<? extends List<PlatformMessageInput>> messages;
 
     /**
-     * Metadata to pass to the agent.
+     * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+     * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+     * DURABLE mode.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("metadata")
@@ -105,8 +111,12 @@ public class PlatformAgentsCreateRunRequestBody {
     }
 
     /**
-     * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-     * message MUST specify a valid `role` and non-empty `content`.
+     * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+     * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+     * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+     * `metadata.chat_session_id`.
+     * 
+     * <p>The most recent message should be a `USER` message.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -115,7 +125,9 @@ public class PlatformAgentsCreateRunRequestBody {
     }
 
     /**
-     * Metadata to pass to the agent.
+     * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+     * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+     * DURABLE mode.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -172,8 +184,12 @@ public class PlatformAgentsCreateRunRequestBody {
     }
 
     /**
-     * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-     * message MUST specify a valid `role` and non-empty `content`.
+     * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+     * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+     * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+     * `metadata.chat_session_id`.
+     * 
+     * <p>The most recent message should be a `USER` message.
      */
     public PlatformAgentsCreateRunRequestBody withMessages(List<PlatformMessageInput> messages) {
         Utils.checkNotNull(messages, "messages");
@@ -183,8 +199,12 @@ public class PlatformAgentsCreateRunRequestBody {
 
 
     /**
-     * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-     * message MUST specify a valid `role` and non-empty `content`.
+     * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+     * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+     * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+     * `metadata.chat_session_id`.
+     * 
+     * <p>The most recent message should be a `USER` message.
      */
     public PlatformAgentsCreateRunRequestBody withMessages(Optional<? extends List<PlatformMessageInput>> messages) {
         Utils.checkNotNull(messages, "messages");
@@ -193,7 +213,9 @@ public class PlatformAgentsCreateRunRequestBody {
     }
 
     /**
-     * Metadata to pass to the agent.
+     * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+     * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+     * DURABLE mode.
      */
     public PlatformAgentsCreateRunRequestBody withMetadata(Map<String, Object> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -203,7 +225,9 @@ public class PlatformAgentsCreateRunRequestBody {
 
 
     /**
-     * Metadata to pass to the agent.
+     * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+     * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+     * DURABLE mode.
      */
     public PlatformAgentsCreateRunRequestBody withMetadata(Optional<? extends Map<String, Object>> metadata) {
         Utils.checkNotNull(metadata, "metadata");
@@ -320,8 +344,12 @@ public class PlatformAgentsCreateRunRequestBody {
 
 
         /**
-         * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-         * message MUST specify a valid `role` and non-empty `content`.
+         * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+         * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+         * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+         * `metadata.chat_session_id`.
+         * 
+         * <p>The most recent message should be a `USER` message.
          */
         public Builder messages(List<PlatformMessageInput> messages) {
             Utils.checkNotNull(messages, "messages");
@@ -330,8 +358,12 @@ public class PlatformAgentsCreateRunRequestBody {
         }
 
         /**
-         * Messages to pass to the agent. When provided, the array MUST contain at least one message and each
-         * message MUST specify a valid `role` and non-empty `content`.
+         * Messages to pass to the agent, ordered from oldest to newest, so the last message is the most
+         * recent. When provided, the array MUST contain at least one message and each message MUST specify a
+         * valid `role` and non-empty `content`. Messages other than `USER` messages cannot be combined with
+         * `metadata.chat_session_id`.
+         * 
+         * <p>The most recent message should be a `USER` message.
          */
         public Builder messages(Optional<? extends List<PlatformMessageInput>> messages) {
             Utils.checkNotNull(messages, "messages");
@@ -341,7 +373,9 @@ public class PlatformAgentsCreateRunRequestBody {
 
 
         /**
-         * Metadata to pass to the agent.
+         * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+         * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+         * DURABLE mode.
          */
         public Builder metadata(Map<String, Object> metadata) {
             Utils.checkNotNull(metadata, "metadata");
@@ -350,7 +384,9 @@ public class PlatformAgentsCreateRunRequestBody {
         }
 
         /**
-         * Metadata to pass to the agent.
+         * Metadata to pass to the agent. Set `chat_session_id` to a value returned in a previous run's
+         * `metadata` to continue that conversation; it accepts only `USER` messages and is not supported in
+         * DURABLE mode.
          */
         public Builder metadata(Optional<? extends Map<String, Object>> metadata) {
             Utils.checkNotNull(metadata, "metadata");
