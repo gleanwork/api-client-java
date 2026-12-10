@@ -6,10 +6,13 @@ package com.glean.api_client.glean_api_client.models.operations.async;
 
 import static com.glean.api_client.glean_api_client.operations.Operations.AsyncRequestOperation;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.glean.api_client.glean_api_client.SDKConfiguration;
 import com.glean.api_client.glean_api_client.models.operations.PlatformAgentsGetRequest;
+import com.glean.api_client.glean_api_client.models.operations.State;
 import com.glean.api_client.glean_api_client.operations.PlatformAgentsGet;
 import com.glean.api_client.glean_api_client.utils.Headers;
+import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.Options;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import java.lang.String;
@@ -20,6 +23,10 @@ import java.util.concurrent.CompletableFuture;
 public class PlatformAgentsGetRequestBuilder {
 
     private String agentId;
+    private Optional<? extends State> state = Utils.readDefaultOrConstValue(
+                            "state",
+                            "\"PUBLISHED\"",
+                            new TypeReference<Optional<? extends State>>() {});
     private Optional<Duration> timeout = Optional.empty();
     private final SDKConfiguration sdkConfiguration;
     private final Headers _headers = new Headers(); 
@@ -31,6 +38,18 @@ public class PlatformAgentsGetRequestBuilder {
     public PlatformAgentsGetRequestBuilder agentId(String agentId) {
         Utils.checkNotNull(agentId, "agentId");
         this.agentId = agentId;
+        return this;
+    }
+                
+    public PlatformAgentsGetRequestBuilder state(State state) {
+        Utils.checkNotNull(state, "state");
+        this.state = Optional.of(state);
+        return this;
+    }
+
+    public PlatformAgentsGetRequestBuilder state(Optional<? extends State> state) {
+        Utils.checkNotNull(state, "state");
+        this.state = state;
         return this;
     }
                 
@@ -48,8 +67,12 @@ public class PlatformAgentsGetRequestBuilder {
 
 
     private PlatformAgentsGetRequest buildRequest() {
+        if (state == null) {
+            state = _SINGLETON_VALUE_State.value();
+        }
 
-        PlatformAgentsGetRequest request = new PlatformAgentsGetRequest(agentId);
+        PlatformAgentsGetRequest request = new PlatformAgentsGetRequest(agentId,
+            state);
 
         return request;
     }
@@ -66,4 +89,10 @@ public class PlatformAgentsGetRequestBuilder {
         return operation.doRequest(request)
             .thenCompose(operation::handleResponse);
     }
+
+    private static final LazySingletonValue<Optional<? extends State>> _SINGLETON_VALUE_State =
+            new LazySingletonValue<>(
+                    "state",
+                    "\"PUBLISHED\"",
+                    new TypeReference<Optional<? extends State>>() {});
 }

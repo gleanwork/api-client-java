@@ -82,6 +82,7 @@ public class JustificationType {
     public static final JustificationType PROJECT_FOCUS_BLOCK = new JustificationType("PROJECT_FOCUS_BLOCK");
     public static final JustificationType PROJECT_NEXT_STEP = new JustificationType("PROJECT_NEXT_STEP");
     public static final JustificationType DEMO_CARD = new JustificationType("DEMO_CARD");
+    public static final JustificationType LOOKBACK = new JustificationType("LOOKBACK");
     public static final JustificationType PERSONAL_AGENT_NUX = new JustificationType("PERSONAL_AGENT_NUX");
     public static final JustificationType RESOLVE_MEETING_CONFLICT = new JustificationType("RESOLVE_MEETING_CONFLICT");
     public static final JustificationType FINDING_MEETING_ROOM = new JustificationType("FINDING_MEETING_ROOM");
@@ -227,6 +228,7 @@ public class JustificationType {
         map.put("PROJECT_FOCUS_BLOCK", PROJECT_FOCUS_BLOCK);
         map.put("PROJECT_NEXT_STEP", PROJECT_NEXT_STEP);
         map.put("DEMO_CARD", DEMO_CARD);
+        map.put("LOOKBACK", LOOKBACK);
         map.put("PERSONAL_AGENT_NUX", PERSONAL_AGENT_NUX);
         map.put("RESOLVE_MEETING_CONFLICT", RESOLVE_MEETING_CONFLICT);
         map.put("FINDING_MEETING_ROOM", FINDING_MEETING_ROOM);
@@ -304,6 +306,7 @@ public class JustificationType {
         map.put("PROJECT_FOCUS_BLOCK", JustificationTypeEnum.PROJECT_FOCUS_BLOCK);
         map.put("PROJECT_NEXT_STEP", JustificationTypeEnum.PROJECT_NEXT_STEP);
         map.put("DEMO_CARD", JustificationTypeEnum.DEMO_CARD);
+        map.put("LOOKBACK", JustificationTypeEnum.LOOKBACK);
         map.put("PERSONAL_AGENT_NUX", JustificationTypeEnum.PERSONAL_AGENT_NUX);
         map.put("RESOLVE_MEETING_CONFLICT", JustificationTypeEnum.RESOLVE_MEETING_CONFLICT);
         map.put("FINDING_MEETING_ROOM", JustificationTypeEnum.FINDING_MEETING_ROOM);
@@ -382,6 +385,7 @@ public class JustificationType {
         PROJECT_FOCUS_BLOCK("PROJECT_FOCUS_BLOCK"),
         PROJECT_NEXT_STEP("PROJECT_NEXT_STEP"),
         DEMO_CARD("DEMO_CARD"),
+        LOOKBACK("LOOKBACK"),
         PERSONAL_AGENT_NUX("PERSONAL_AGENT_NUX"),
         RESOLVE_MEETING_CONFLICT("RESOLVE_MEETING_CONFLICT"),
         FINDING_MEETING_ROOM("FINDING_MEETING_ROOM"),

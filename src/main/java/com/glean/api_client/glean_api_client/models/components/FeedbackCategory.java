@@ -30,6 +30,7 @@ public enum FeedbackCategory {
     SUMMARY("SUMMARY"),
     GENERAL("GENERAL"),
     PRISM("PRISM"),
+    GERALD("GERALD"),
     PROMPTS("PROMPTS");
 
     @JsonValue
