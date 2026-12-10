@@ -55,7 +55,8 @@ public class PlatformChatCreateStreamRequest {
      * across a deployment change. Other request checks still apply.
      * 
      * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-     * different model.
+     * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+     * model or is rejected at `/text/format`.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("model")
@@ -136,7 +137,8 @@ public class PlatformChatCreateStreamRequest {
      * across a deployment change. Other request checks still apply.
      * 
      * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-     * different model.
+     * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+     * model or is rejected at `/text/format`.
      */
     @JsonIgnore
     public Optional<String> model() {
@@ -219,7 +221,8 @@ public class PlatformChatCreateStreamRequest {
      * across a deployment change. Other request checks still apply.
      * 
      * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-     * different model.
+     * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+     * model or is rejected at `/text/format`.
      */
     public PlatformChatCreateStreamRequest withModel(String model) {
         Utils.checkNotNull(model, "model");
@@ -234,7 +237,8 @@ public class PlatformChatCreateStreamRequest {
      * across a deployment change. Other request checks still apply.
      * 
      * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-     * different model.
+     * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+     * model or is rejected at `/text/format`.
      */
     public PlatformChatCreateStreamRequest withModel(Optional<String> model) {
         Utils.checkNotNull(model, "model");
@@ -382,7 +386,8 @@ public class PlatformChatCreateStreamRequest {
          * across a deployment change. Other request checks still apply.
          * 
          * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-         * different model.
+         * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+         * model or is rejected at `/text/format`.
          */
         public Builder model(String model) {
             Utils.checkNotNull(model, "model");
@@ -396,7 +401,8 @@ public class PlatformChatCreateStreamRequest {
          * across a deployment change. Other request checks still apply.
          * 
          * <p>The model is requested, not guaranteed: deployment configuration can still run the turn on a
-         * different model.
+         * different model. With a `JSON_SCHEMA` text format, `model` is required, and the turn runs on this
+         * model or is rejected at `/text/format`.
          */
         public Builder model(Optional<String> model) {
             Utils.checkNotNull(model, "model");

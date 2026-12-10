@@ -22,8 +22,7 @@ import java.util.Optional;
 /**
  * MessageType
  * 
- * <p>Semantically groups content of a certain type. It can be used for purposes such as differential UI
- * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+ * <p>Semantic type of a chat message.
  */
 public class MessageType {
 

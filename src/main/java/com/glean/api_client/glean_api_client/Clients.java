@@ -46,13 +46,15 @@ public class Clients {
      * List OAuth clients
      * 
      * <p>List the static OAuth clients that admins created for this workspace, ordered by display_name and
-     * then by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop,
-     * are not listed. Disabled clients are left out unless an is_enabled filter includes the value
-     * "false".
+     * then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so
+     * names that share that leading part are ordered by client_id. Dynamically registered clients and
+     * Glean's own clients, such as Glean Desktop, are not listed.
      * 
-     * <p>Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported
-     * app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to
-     * the usage APIs. The caller needs admin read or billing read permission.
+     * <p>Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to
+     * find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a
+     * usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs.
+     * 
+     * <p>The caller needs admin read or billing read permission.
      * 
      * @return The call builder
      */
@@ -64,13 +66,15 @@ public class Clients {
      * List OAuth clients
      * 
      * <p>List the static OAuth clients that admins created for this workspace, ordered by display_name and
-     * then by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop,
-     * are not listed. Disabled clients are left out unless an is_enabled filter includes the value
-     * "false".
+     * then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so
+     * names that share that leading part are ordered by client_id. Dynamically registered clients and
+     * Glean's own clients, such as Glean Desktop, are not listed.
      * 
-     * <p>Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported
-     * app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to
-     * the usage APIs. The caller needs admin read or billing read permission.
+     * <p>Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to
+     * find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a
+     * usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs.
+     * 
+     * <p>The caller needs admin read or billing read permission.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -84,13 +88,15 @@ public class Clients {
      * List OAuth clients
      * 
      * <p>List the static OAuth clients that admins created for this workspace, ordered by display_name and
-     * then by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop,
-     * are not listed. Disabled clients are left out unless an is_enabled filter includes the value
-     * "false".
+     * then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so
+     * names that share that leading part are ordered by client_id. Dynamically registered clients and
+     * Glean's own clients, such as Glean Desktop, are not listed.
      * 
-     * <p>Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported
-     * app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to
-     * the usage APIs. The caller needs admin read or billing read permission.
+     * <p>Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to
+     * find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a
+     * usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs.
+     * 
+     * <p>The caller needs admin read or billing read permission.
      * 
      * @param pageSize Maximum number of clients to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.
@@ -110,13 +116,15 @@ public class Clients {
      * List OAuth clients
      * 
      * <p>List the static OAuth clients that admins created for this workspace, ordered by display_name and
-     * then by client_id. Dynamically registered clients and Glean's own clients, such as Glean Desktop,
-     * are not listed. Disabled clients are left out unless an is_enabled filter includes the value
-     * "false".
+     * then by client_id. Only about the first 2 KB of a name is compared, less when client_id is long, so
+     * names that share that leading part are ordered by client_id. Dynamically registered clients and
+     * Glean's own clients, such as Glean Desktop, are not listed.
      * 
-     * <p>Use filters to find clients by name, client_id, usage_client_id, LLM Gateway access, or supported
-     * app. To set a usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to
-     * the usage APIs. The caller needs admin read or billing read permission.
+     * <p>Disabled clients are left out unless an is_enabled filter includes the value "false". Use filters to
+     * find clients by name, client_id, usage_client_id, LLM Gateway access, or supported app. To set a
+     * usage limit for a client, send its ai_gateway.usage_client_id, not its client_id, to the usage APIs.
+     * 
+     * <p>The caller needs admin read or billing read permission.
      * 
      * @param pageSize Maximum number of clients to return. Defaults to 50. Maximum is 100.
      * @param cursor Opaque pagination cursor from a previous response. Send the same filters that the previous request used.

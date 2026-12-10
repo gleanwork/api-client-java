@@ -20,7 +20,9 @@ import java.util.List;
  * Other request checks still apply, and the access check runs before the model check.
  * 
  * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
- * different model, and agent routing and expert handoffs can delegate parts of a turn.
+ * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+ * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+ * experts are not used.
  */
 public class PlatformModelChatEndpoint {
     /**
