@@ -88,8 +88,7 @@ public class ChatMessage {
     private Optional<String> messageTrackingToken;
 
     /**
-     * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-     * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+     * Semantic type of a chat message.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("messageType")
@@ -220,8 +219,7 @@ public class ChatMessage {
     }
 
     /**
-     * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-     * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+     * Semantic type of a chat message.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -406,8 +404,7 @@ public class ChatMessage {
     }
 
     /**
-     * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-     * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+     * Semantic type of a chat message.
      */
     public ChatMessage withMessageType(MessageType messageType) {
         Utils.checkNotNull(messageType, "messageType");
@@ -417,8 +414,7 @@ public class ChatMessage {
 
 
     /**
-     * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-     * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+     * Semantic type of a chat message.
      */
     public ChatMessage withMessageType(Optional<? extends MessageType> messageType) {
         Utils.checkNotNull(messageType, "messageType");
@@ -688,8 +684,7 @@ public class ChatMessage {
 
 
         /**
-         * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-         * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+         * Semantic type of a chat message.
          */
         public Builder messageType(MessageType messageType) {
             Utils.checkNotNull(messageType, "messageType");
@@ -698,8 +693,7 @@ public class ChatMessage {
         }
 
         /**
-         * Semantically groups content of a certain type. It can be used for purposes such as differential UI
-         * treatment. USER authored messages should be of type CONTENT and do not need `messageType` specified.
+         * Semantic type of a chat message.
          */
         public Builder messageType(Optional<? extends MessageType> messageType) {
             Utils.checkNotNull(messageType, "messageType");

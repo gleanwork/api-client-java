@@ -43,6 +43,8 @@ public class PlatformTriggerEventReason {
     public static final PlatformTriggerEventReason CLOSED = new PlatformTriggerEventReason("CLOSED");
     public static final PlatformTriggerEventReason COMMENT_ADDED = new PlatformTriggerEventReason("COMMENT_ADDED");
     public static final PlatformTriggerEventReason COMMENT_RESOLVED = new PlatformTriggerEventReason("COMMENT_RESOLVED");
+    public static final PlatformTriggerEventReason CALENDAR_GUEST_ADDED = new PlatformTriggerEventReason("CALENDAR_GUEST_ADDED");
+    public static final PlatformTriggerEventReason CALENDAR_GUEST_REMOVED = new PlatformTriggerEventReason("CALENDAR_GUEST_REMOVED");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -133,6 +135,8 @@ public class PlatformTriggerEventReason {
         map.put("CLOSED", CLOSED);
         map.put("COMMENT_ADDED", COMMENT_ADDED);
         map.put("COMMENT_RESOLVED", COMMENT_RESOLVED);
+        map.put("CALENDAR_GUEST_ADDED", CALENDAR_GUEST_ADDED);
+        map.put("CALENDAR_GUEST_REMOVED", CALENDAR_GUEST_REMOVED);
         return map;
     }
 
@@ -155,6 +159,8 @@ public class PlatformTriggerEventReason {
         map.put("CLOSED", PlatformTriggerEventReasonEnum.CLOSED);
         map.put("COMMENT_ADDED", PlatformTriggerEventReasonEnum.COMMENT_ADDED);
         map.put("COMMENT_RESOLVED", PlatformTriggerEventReasonEnum.COMMENT_RESOLVED);
+        map.put("CALENDAR_GUEST_ADDED", PlatformTriggerEventReasonEnum.CALENDAR_GUEST_ADDED);
+        map.put("CALENDAR_GUEST_REMOVED", PlatformTriggerEventReasonEnum.CALENDAR_GUEST_REMOVED);
         return map;
     }
     
@@ -177,7 +183,9 @@ public class PlatformTriggerEventReason {
         WEBHOOK_CREATED("WEBHOOK_CREATED"),
         CLOSED("CLOSED"),
         COMMENT_ADDED("COMMENT_ADDED"),
-        COMMENT_RESOLVED("COMMENT_RESOLVED"),;
+        COMMENT_RESOLVED("COMMENT_RESOLVED"),
+        CALENDAR_GUEST_ADDED("CALENDAR_GUEST_ADDED"),
+        CALENDAR_GUEST_REMOVED("CALENDAR_GUEST_REMOVED"),;
 
         private final String value;
 

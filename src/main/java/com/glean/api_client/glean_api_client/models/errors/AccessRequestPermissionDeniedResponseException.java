@@ -13,7 +13,9 @@ import com.glean.api_client.glean_api_client.models.components.UserRole;
 import com.glean.api_client.glean_api_client.utils.Blob;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import jakarta.annotation.Nullable;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.lang.Boolean;
 import java.lang.Deprecated;
 import java.lang.Exception;
@@ -25,6 +27,7 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 
 @SuppressWarnings("serial")
 public class AccessRequestPermissionDeniedResponseException extends GleanError {
@@ -55,6 +58,9 @@ public class AccessRequestPermissionDeniedResponseException extends GleanError {
         try {
             bytes = Utils.extractByteArrayFromBody(response);
         } catch (Exception e) {
+            if (Utils.isRequestTimeout(e)) {
+                throw new UncheckedIOException((IOException) e);
+            }
             return new AccessRequestPermissionDeniedResponseException(response.statusCode(), null, response, null, e);
         }
         try {
@@ -75,6 +81,12 @@ public class AccessRequestPermissionDeniedResponseException extends GleanError {
                 .handle((bytes, err) -> {
                     // if a body read error occurs, we want to transform the exception
                     if (err != null) {
+                        Throwable cause = err instanceof CompletionException && err.getCause() != null
+                                ? err.getCause()
+                                : err;
+                        if (Utils.isRequestTimeout(cause)) {
+                            throw new UncheckedIOException((IOException) cause);
+                        }
                         throw new AsyncAPIException(
                                 "Error reading response body: " + err.getMessage(),
                                 response.statusCode(),

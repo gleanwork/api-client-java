@@ -24,7 +24,7 @@ public class PlatformAgentRunWaitResponse {
     private Optional<? extends PlatformAgentRun> run;
 
     /**
-     * Messages returned by the completed run.
+     * Messages returned by the run.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("messages")
@@ -61,7 +61,7 @@ public class PlatformAgentRunWaitResponse {
     }
 
     /**
-     * Messages returned by the completed run.
+     * Messages returned by the run.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -96,7 +96,7 @@ public class PlatformAgentRunWaitResponse {
     }
 
     /**
-     * Messages returned by the completed run.
+     * Messages returned by the run.
      */
     public PlatformAgentRunWaitResponse withMessages(List<PlatformMessage> messages) {
         Utils.checkNotNull(messages, "messages");
@@ -106,7 +106,7 @@ public class PlatformAgentRunWaitResponse {
 
 
     /**
-     * Messages returned by the completed run.
+     * Messages returned by the run.
      */
     public PlatformAgentRunWaitResponse withMessages(Optional<? extends List<PlatformMessage>> messages) {
         Utils.checkNotNull(messages, "messages");
@@ -180,7 +180,7 @@ public class PlatformAgentRunWaitResponse {
 
 
         /**
-         * Messages returned by the completed run.
+         * Messages returned by the run.
          */
         public Builder messages(List<PlatformMessage> messages) {
             Utils.checkNotNull(messages, "messages");
@@ -189,7 +189,7 @@ public class PlatformAgentRunWaitResponse {
         }
 
         /**
-         * Messages returned by the completed run.
+         * Messages returned by the run.
          */
         public Builder messages(Optional<? extends List<PlatformMessage>> messages) {
             Utils.checkNotNull(messages, "messages");

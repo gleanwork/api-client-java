@@ -31,7 +31,9 @@ public class PlatformModelEndpoints {
      * Other request checks still apply, and the access check runs before the model check.
      * 
      * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-     * different model, and agent routing and expert handoffs can delegate parts of a turn.
+     * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+     * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+     * experts are not used.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("chat")
@@ -54,7 +56,9 @@ public class PlatformModelEndpoints {
      * Other request checks still apply, and the access check runs before the model check.
      * 
      * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-     * different model, and agent routing and expert handoffs can delegate parts of a turn.
+     * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+     * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+     * experts are not used.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -73,7 +77,9 @@ public class PlatformModelEndpoints {
      * Other request checks still apply, and the access check runs before the model check.
      * 
      * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-     * different model, and agent routing and expert handoffs can delegate parts of a turn.
+     * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+     * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+     * experts are not used.
      */
     public PlatformModelEndpoints withChat(PlatformModelChatEndpoint chat) {
         Utils.checkNotNull(chat, "chat");
@@ -88,7 +94,9 @@ public class PlatformModelEndpoints {
      * Other request checks still apply, and the access check runs before the model check.
      * 
      * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-     * different model, and agent routing and expert handoffs can delegate parts of a turn.
+     * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+     * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+     * experts are not used.
      */
     public PlatformModelEndpoints withChat(Optional<? extends PlatformModelChatEndpoint> chat) {
         Utils.checkNotNull(chat, "chat");
@@ -137,7 +145,9 @@ public class PlatformModelEndpoints {
          * Other request checks still apply, and the access check runs before the model check.
          * 
          * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-         * different model, and agent routing and expert handoffs can delegate parts of a turn.
+         * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+         * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+         * experts are not used.
          */
         public Builder chat(PlatformModelChatEndpoint chat) {
             Utils.checkNotNull(chat, "chat");
@@ -151,7 +161,9 @@ public class PlatformModelEndpoints {
          * Other request checks still apply, and the access check runs before the model check.
          * 
          * <p>Acceptance does not guarantee which model runs: deployment configuration can still run the turn on a
-         * different model, and agent routing and expert handoffs can delegate parts of a turn.
+         * different model, and agent routing and expert handoffs can delegate parts of a turn. With a
+         * `JSON_SCHEMA` text format, the turn runs on the selected model or is rejected at `/text/format`, and
+         * experts are not used.
          */
         public Builder chat(Optional<? extends PlatformModelChatEndpoint> chat) {
             Utils.checkNotNull(chat, "chat");

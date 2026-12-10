@@ -51,11 +51,17 @@ import java.util.concurrent.CompletableFuture;
 public class AsyncClientAgents {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
+    private final AsyncGuardrails guardrails;
     private final ClientAgents syncSDK;
 
     AsyncClientAgents(ClientAgents syncSDK, SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+        this.guardrails = new AsyncGuardrails(syncSDK.guardrails(), this.sdkConfiguration);
         this.syncSDK = syncSDK;
+    }
+
+    public final AsyncGuardrails guardrails() {
+        return guardrails;
     }
 
     /**

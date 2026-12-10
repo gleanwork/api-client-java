@@ -6,19 +6,51 @@ package com.glean.api_client.glean_api_client.models.components;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Boolean;
+import java.lang.Deprecated;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.List;
+import java.util.Optional;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 
 public class PlatformAgentsSearchResponse {
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+     * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+     * Becomes required when agents is removed.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("results")
+    private Optional<? extends List<PlatformAgent>> results;
+
+    /**
+     * Deprecated. Use results, which has the same contents.
+     * 
+     * @deprecated field: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
      */
     @JsonProperty("agents")
+    @Deprecated
     private List<PlatformAgent> agents;
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    @JsonProperty("has_more")
+    private boolean hasMore;
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("next_cursor")
+    private JsonNullable<String> nextCursor;
 
     /**
      * Platform-generated request ID for support correlation.
@@ -28,20 +60,67 @@ public class PlatformAgentsSearchResponse {
 
     @JsonCreator
     public PlatformAgentsSearchResponse(
+            @JsonProperty("results") Optional<? extends List<PlatformAgent>> results,
             @JsonProperty("agents") List<PlatformAgent> agents,
+            @JsonProperty("has_more") boolean hasMore,
+            @JsonProperty("next_cursor") JsonNullable<String> nextCursor,
             @JsonProperty("request_id") String requestId) {
+        Utils.checkNotNull(results, "results");
         Utils.checkNotNull(agents, "agents");
+        Utils.checkNotNull(hasMore, "hasMore");
+        Utils.checkNotNull(nextCursor, "nextCursor");
         Utils.checkNotNull(requestId, "requestId");
+        this.results = results;
         this.agents = agents;
+        this.hasMore = hasMore;
+        this.nextCursor = nextCursor;
         this.requestId = requestId;
+    }
+    
+    public PlatformAgentsSearchResponse(
+            List<PlatformAgent> agents,
+            boolean hasMore,
+            String requestId) {
+        this(Optional.empty(), agents, hasMore,
+            JsonNullable.undefined(), requestId);
     }
 
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+     * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+     * Becomes required when agents is removed.
      */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<List<PlatformAgent>> results() {
+        return (Optional<List<PlatformAgent>>) results;
+    }
+
+    /**
+     * Deprecated. Use results, which has the same contents.
+     * 
+     * @deprecated field: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
+     */
+    @Deprecated
     @JsonIgnore
     public List<PlatformAgent> agents() {
         return agents;
+    }
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    @JsonIgnore
+    public boolean hasMore() {
+        return hasMore;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    @JsonIgnore
+    public JsonNullable<String> nextCursor() {
+        return nextCursor;
     }
 
     /**
@@ -58,11 +137,64 @@ public class PlatformAgentsSearchResponse {
 
 
     /**
-     * Agents matching the search request.
+     * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+     * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+     * Becomes required when agents is removed.
      */
+    public PlatformAgentsSearchResponse withResults(List<PlatformAgent> results) {
+        Utils.checkNotNull(results, "results");
+        this.results = Optional.ofNullable(results);
+        return this;
+    }
+
+
+    /**
+     * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+     * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+     * Becomes required when agents is removed.
+     */
+    public PlatformAgentsSearchResponse withResults(Optional<? extends List<PlatformAgent>> results) {
+        Utils.checkNotNull(results, "results");
+        this.results = results;
+        return this;
+    }
+
+    /**
+     * Deprecated. Use results, which has the same contents.
+     * 
+     * @deprecated field: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
+     */
+    @Deprecated
     public PlatformAgentsSearchResponse withAgents(List<PlatformAgent> agents) {
         Utils.checkNotNull(agents, "agents");
         this.agents = agents;
+        return this;
+    }
+
+    /**
+     * Whether more matching agents are available after this page.
+     */
+    public PlatformAgentsSearchResponse withHasMore(boolean hasMore) {
+        Utils.checkNotNull(hasMore, "hasMore");
+        this.hasMore = hasMore;
+        return this;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    public PlatformAgentsSearchResponse withNextCursor(String nextCursor) {
+        Utils.checkNotNull(nextCursor, "nextCursor");
+        this.nextCursor = JsonNullable.of(nextCursor);
+        return this;
+    }
+
+    /**
+     * Opaque cursor for the next page; null or absent when has_more is false.
+     */
+    public PlatformAgentsSearchResponse withNextCursor(JsonNullable<String> nextCursor) {
+        Utils.checkNotNull(nextCursor, "nextCursor");
+        this.nextCursor = nextCursor;
         return this;
     }
 
@@ -85,27 +217,41 @@ public class PlatformAgentsSearchResponse {
         }
         PlatformAgentsSearchResponse other = (PlatformAgentsSearchResponse) o;
         return 
+            Utils.enhancedDeepEquals(this.results, other.results) &&
             Utils.enhancedDeepEquals(this.agents, other.agents) &&
+            Utils.enhancedDeepEquals(this.hasMore, other.hasMore) &&
+            Utils.enhancedDeepEquals(this.nextCursor, other.nextCursor) &&
             Utils.enhancedDeepEquals(this.requestId, other.requestId);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            agents, requestId);
+            results, agents, hasMore,
+            nextCursor, requestId);
     }
     
     @Override
     public String toString() {
         return Utils.toString(PlatformAgentsSearchResponse.class,
+                "results", results,
                 "agents", agents,
+                "hasMore", hasMore,
+                "nextCursor", nextCursor,
                 "requestId", requestId);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
+        private Optional<? extends List<PlatformAgent>> results = Optional.empty();
+
+        @Deprecated
         private List<PlatformAgent> agents;
+
+        private Boolean hasMore;
+
+        private JsonNullable<String> nextCursor = JsonNullable.undefined();
 
         private String requestId;
 
@@ -115,11 +261,66 @@ public class PlatformAgentsSearchResponse {
 
 
         /**
-         * Agents matching the search request.
+         * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+         * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+         * Becomes required when agents is removed.
          */
+        public Builder results(List<PlatformAgent> results) {
+            Utils.checkNotNull(results, "results");
+            this.results = Optional.ofNullable(results);
+            return this;
+        }
+
+        /**
+         * Agents on this page that match the search request, ordered by created_at, oldest first, and then by
+         * agent_id. Servers that predate this field send only agents, so read agents when results is absent.
+         * Becomes required when agents is removed.
+         */
+        public Builder results(Optional<? extends List<PlatformAgent>> results) {
+            Utils.checkNotNull(results, "results");
+            this.results = results;
+            return this;
+        }
+
+
+        /**
+         * Deprecated. Use results, which has the same contents.
+         * 
+         * @deprecated field: Deprecated on 2026-11-30, removal scheduled for 2027-07-15: Use results instead, which returns the same agents. results is the standard field for the items in Platform API list and search responses..
+         */
+        @Deprecated
         public Builder agents(List<PlatformAgent> agents) {
             Utils.checkNotNull(agents, "agents");
             this.agents = agents;
+            return this;
+        }
+
+
+        /**
+         * Whether more matching agents are available after this page.
+         */
+        public Builder hasMore(boolean hasMore) {
+            Utils.checkNotNull(hasMore, "hasMore");
+            this.hasMore = hasMore;
+            return this;
+        }
+
+
+        /**
+         * Opaque cursor for the next page; null or absent when has_more is false.
+         */
+        public Builder nextCursor(String nextCursor) {
+            Utils.checkNotNull(nextCursor, "nextCursor");
+            this.nextCursor = JsonNullable.of(nextCursor);
+            return this;
+        }
+
+        /**
+         * Opaque cursor for the next page; null or absent when has_more is false.
+         */
+        public Builder nextCursor(JsonNullable<String> nextCursor) {
+            Utils.checkNotNull(nextCursor, "nextCursor");
+            this.nextCursor = nextCursor;
             return this;
         }
 
@@ -136,7 +337,8 @@ public class PlatformAgentsSearchResponse {
         public PlatformAgentsSearchResponse build() {
 
             return new PlatformAgentsSearchResponse(
-                agents, requestId);
+                results, agents, hasMore,
+                nextCursor, requestId);
         }
 
     }

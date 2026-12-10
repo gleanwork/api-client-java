@@ -51,10 +51,16 @@ public class ClientAgents {
     private static final Headers _headers = Headers.EMPTY;
     private final SDKConfiguration sdkConfiguration;
     private final AsyncClientAgents asyncSDK;
+    private final Guardrails guardrails;
 
     ClientAgents(SDKConfiguration sdkConfiguration) {
         this.sdkConfiguration = sdkConfiguration;
+        this.guardrails = new Guardrails(this.sdkConfiguration);
         this.asyncSDK = new AsyncClientAgents(this, sdkConfiguration);
+    }
+
+    public final Guardrails guardrails() {
+        return guardrails;
     }
 
     /**

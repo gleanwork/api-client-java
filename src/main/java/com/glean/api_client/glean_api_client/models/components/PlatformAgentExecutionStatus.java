@@ -22,12 +22,15 @@ import java.util.Optional;
 /**
  * PlatformAgentExecutionStatus
  * 
- * <p>Status of the agent run.
+ * <p>Status of the agent run. `requires_input` means the run paused for user input; continue it by
+ * creating a run with `USER` messages and this run's `metadata.chat_session_id`. Tool approval pauses
+ * require DURABLE execution.
  */
 public class PlatformAgentExecutionStatus {
 
     public static final PlatformAgentExecutionStatus ERROR = new PlatformAgentExecutionStatus("error");
     public static final PlatformAgentExecutionStatus SUCCESS = new PlatformAgentExecutionStatus("success");
+    public static final PlatformAgentExecutionStatus REQUIRES_INPUT = new PlatformAgentExecutionStatus("requires_input");
 
     // This map will grow whenever a Color gets created with a new
     // unrecognized value (a potential memory leak if the user is not
@@ -103,6 +106,7 @@ public class PlatformAgentExecutionStatus {
         Map<String, PlatformAgentExecutionStatus> map = new LinkedHashMap<>();
         map.put("error", ERROR);
         map.put("success", SUCCESS);
+        map.put("requires_input", REQUIRES_INPUT);
         return map;
     }
 
@@ -110,6 +114,7 @@ public class PlatformAgentExecutionStatus {
         Map<String, PlatformAgentExecutionStatusEnum> map = new HashMap<>();
         map.put("error", PlatformAgentExecutionStatusEnum.ERROR);
         map.put("success", PlatformAgentExecutionStatusEnum.SUCCESS);
+        map.put("requires_input", PlatformAgentExecutionStatusEnum.REQUIRES_INPUT);
         return map;
     }
     
@@ -117,7 +122,8 @@ public class PlatformAgentExecutionStatus {
     public enum PlatformAgentExecutionStatusEnum {
 
         ERROR("error"),
-        SUCCESS("success"),;
+        SUCCESS("success"),
+        REQUIRES_INPUT("requires_input"),;
 
         private final String value;
 
