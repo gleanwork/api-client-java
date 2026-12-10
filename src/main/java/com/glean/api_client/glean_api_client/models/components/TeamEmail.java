@@ -12,58 +12,72 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
 import java.util.Optional;
 
-/**
- * TeamEmail
- * 
- * <p>Information about a team's email
- */
+
 public class TeamEmail {
     /**
      * An email address
      */
+    @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("email")
-    private String email;
+    private Optional<String> email;
 
-    /**
-     * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-     */
+
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("type")
-    private Optional<String> type;
+    private Optional<? extends TeamEmailType> type;
+
+    /**
+     * true iff the email was manually added by a user from within Glean (aka not from the original data
+     * source)
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("isUserGenerated")
+    private Optional<Boolean> isUserGenerated;
 
     @JsonCreator
     public TeamEmail(
-            @JsonProperty("email") String email,
-            @JsonProperty("type") Optional<String> type) {
+            @JsonProperty("email") Optional<String> email,
+            @JsonProperty("type") Optional<? extends TeamEmailType> type,
+            @JsonProperty("isUserGenerated") Optional<Boolean> isUserGenerated) {
         Utils.checkNotNull(email, "email");
         Utils.checkNotNull(type, "type");
+        Utils.checkNotNull(isUserGenerated, "isUserGenerated");
         this.email = email;
         this.type = type;
+        this.isUserGenerated = isUserGenerated;
     }
     
-    public TeamEmail(
-            String email) {
-        this(email, Optional.empty());
+    public TeamEmail() {
+        this(Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
      * An email address
      */
     @JsonIgnore
-    public String email() {
+    public Optional<String> email() {
         return email;
     }
 
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<TeamEmailType> type() {
+        return (Optional<TeamEmailType>) type;
+    }
+
     /**
-     * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
+     * true iff the email was manually added by a user from within Glean (aka not from the original data
+     * source)
      */
     @JsonIgnore
-    public Optional<String> type() {
-        return type;
+    public Optional<Boolean> isUserGenerated() {
+        return isUserGenerated;
     }
 
     public static Builder builder() {
@@ -76,26 +90,51 @@ public class TeamEmail {
      */
     public TeamEmail withEmail(String email) {
         Utils.checkNotNull(email, "email");
+        this.email = Optional.ofNullable(email);
+        return this;
+    }
+
+
+    /**
+     * An email address
+     */
+    public TeamEmail withEmail(Optional<String> email) {
+        Utils.checkNotNull(email, "email");
         this.email = email;
         return this;
     }
 
-    /**
-     * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-     */
-    public TeamEmail withType(String type) {
+    public TeamEmail withType(TeamEmailType type) {
         Utils.checkNotNull(type, "type");
         this.type = Optional.ofNullable(type);
         return this;
     }
 
 
-    /**
-     * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-     */
-    public TeamEmail withType(Optional<String> type) {
+    public TeamEmail withType(Optional<? extends TeamEmailType> type) {
         Utils.checkNotNull(type, "type");
         this.type = type;
+        return this;
+    }
+
+    /**
+     * true iff the email was manually added by a user from within Glean (aka not from the original data
+     * source)
+     */
+    public TeamEmail withIsUserGenerated(boolean isUserGenerated) {
+        Utils.checkNotNull(isUserGenerated, "isUserGenerated");
+        this.isUserGenerated = Optional.ofNullable(isUserGenerated);
+        return this;
+    }
+
+
+    /**
+     * true iff the email was manually added by a user from within Glean (aka not from the original data
+     * source)
+     */
+    public TeamEmail withIsUserGenerated(Optional<Boolean> isUserGenerated) {
+        Utils.checkNotNull(isUserGenerated, "isUserGenerated");
+        this.isUserGenerated = isUserGenerated;
         return this;
     }
 
@@ -110,28 +149,32 @@ public class TeamEmail {
         TeamEmail other = (TeamEmail) o;
         return 
             Utils.enhancedDeepEquals(this.email, other.email) &&
-            Utils.enhancedDeepEquals(this.type, other.type);
+            Utils.enhancedDeepEquals(this.type, other.type) &&
+            Utils.enhancedDeepEquals(this.isUserGenerated, other.isUserGenerated);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            email, type);
+            email, type, isUserGenerated);
     }
     
     @Override
     public String toString() {
         return Utils.toString(TeamEmail.class,
                 "email", email,
-                "type", type);
+                "type", type,
+                "isUserGenerated", isUserGenerated);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
-        private String email;
+        private Optional<String> email = Optional.empty();
 
-        private Optional<String> type;
+        private Optional<? extends TeamEmailType> type;
+
+        private Optional<Boolean> isUserGenerated = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -143,26 +186,50 @@ public class TeamEmail {
          */
         public Builder email(String email) {
             Utils.checkNotNull(email, "email");
+            this.email = Optional.ofNullable(email);
+            return this;
+        }
+
+        /**
+         * An email address
+         */
+        public Builder email(Optional<String> email) {
+            Utils.checkNotNull(email, "email");
             this.email = email;
             return this;
         }
 
 
-        /**
-         * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-         */
-        public Builder type(String type) {
+        public Builder type(TeamEmailType type) {
             Utils.checkNotNull(type, "type");
             this.type = Optional.ofNullable(type);
             return this;
         }
 
-        /**
-         * An enum of `PRIMARY`, `SECONDARY`, `ONCALL`, `OTHER`
-         */
-        public Builder type(Optional<String> type) {
+        public Builder type(Optional<? extends TeamEmailType> type) {
             Utils.checkNotNull(type, "type");
             this.type = type;
+            return this;
+        }
+
+
+        /**
+         * true iff the email was manually added by a user from within Glean (aka not from the original data
+         * source)
+         */
+        public Builder isUserGenerated(boolean isUserGenerated) {
+            Utils.checkNotNull(isUserGenerated, "isUserGenerated");
+            this.isUserGenerated = Optional.ofNullable(isUserGenerated);
+            return this;
+        }
+
+        /**
+         * true iff the email was manually added by a user from within Glean (aka not from the original data
+         * source)
+         */
+        public Builder isUserGenerated(Optional<Boolean> isUserGenerated) {
+            Utils.checkNotNull(isUserGenerated, "isUserGenerated");
+            this.isUserGenerated = isUserGenerated;
             return this;
         }
 
@@ -172,14 +239,14 @@ public class TeamEmail {
             }
 
             return new TeamEmail(
-                email, type);
+                email, type, isUserGenerated);
         }
 
 
-        private static final LazySingletonValue<Optional<String>> _SINGLETON_VALUE_Type =
+        private static final LazySingletonValue<Optional<? extends TeamEmailType>> _SINGLETON_VALUE_Type =
                 new LazySingletonValue<>(
                         "type",
                         "\"OTHER\"",
-                        new TypeReference<Optional<String>>() {});
+                        new TypeReference<Optional<? extends TeamEmailType>>() {});
     }
 }

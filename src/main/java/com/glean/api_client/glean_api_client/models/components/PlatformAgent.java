@@ -139,6 +139,14 @@ public class PlatformAgent {
     private Optional<? extends PlatformAgentTrigger> trigger;
 
     /**
+     * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+     * agent.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("is_draft")
+    private Optional<Boolean> isDraft;
+
+    /**
      * A lightweight reference to a person, used where a payload merely points at someone.
      */
     @JsonInclude(Include.NON_ABSENT)
@@ -184,6 +192,7 @@ public class PlatformAgent {
             @JsonProperty("channels") Optional<? extends PlatformAgentChannels> channels,
             @JsonProperty("subagents") Optional<? extends List<PlatformSubagent>> subagents,
             @JsonProperty("trigger") Optional<? extends PlatformAgentTrigger> trigger,
+            @JsonProperty("is_draft") Optional<Boolean> isDraft,
             @JsonProperty("created_by") Optional<? extends PlatformPersonReference> createdBy,
             @JsonProperty("updated_by") Optional<? extends PlatformPersonReference> updatedBy,
             @JsonProperty("created_at") Optional<OffsetDateTime> createdAt,
@@ -204,6 +213,7 @@ public class PlatformAgent {
         Utils.checkNotNull(channels, "channels");
         Utils.checkNotNull(subagents, "subagents");
         Utils.checkNotNull(trigger, "trigger");
+        Utils.checkNotNull(isDraft, "isDraft");
         Utils.checkNotNull(createdBy, "createdBy");
         Utils.checkNotNull(updatedBy, "updatedBy");
         Utils.checkNotNull(createdAt, "createdAt");
@@ -224,6 +234,7 @@ public class PlatformAgent {
         this.channels = channels;
         this.subagents = subagents;
         this.trigger = trigger;
+        this.isDraft = isDraft;
         this.createdBy = createdBy;
         this.updatedBy = updatedBy;
         this.createdAt = createdAt;
@@ -240,7 +251,7 @@ public class PlatformAgent {
             agentId, Optional.empty(), capabilities,
             Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -381,6 +392,15 @@ public class PlatformAgent {
     @JsonIgnore
     public Optional<PlatformAgentTrigger> trigger() {
         return (Optional<PlatformAgentTrigger>) trigger;
+    }
+
+    /**
+     * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+     * agent.
+     */
+    @JsonIgnore
+    public Optional<Boolean> isDraft() {
+        return isDraft;
     }
 
     /**
@@ -704,6 +724,27 @@ public class PlatformAgent {
     }
 
     /**
+     * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+     * agent.
+     */
+    public PlatformAgent withIsDraft(boolean isDraft) {
+        Utils.checkNotNull(isDraft, "isDraft");
+        this.isDraft = Optional.ofNullable(isDraft);
+        return this;
+    }
+
+
+    /**
+     * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+     * agent.
+     */
+    public PlatformAgent withIsDraft(Optional<Boolean> isDraft) {
+        Utils.checkNotNull(isDraft, "isDraft");
+        this.isDraft = isDraft;
+        return this;
+    }
+
+    /**
      * A lightweight reference to a person, used where a payload merely points at someone.
      */
     public PlatformAgent withCreatedBy(PlatformPersonReference createdBy) {
@@ -805,6 +846,7 @@ public class PlatformAgent {
             Utils.enhancedDeepEquals(this.channels, other.channels) &&
             Utils.enhancedDeepEquals(this.subagents, other.subagents) &&
             Utils.enhancedDeepEquals(this.trigger, other.trigger) &&
+            Utils.enhancedDeepEquals(this.isDraft, other.isDraft) &&
             Utils.enhancedDeepEquals(this.createdBy, other.createdBy) &&
             Utils.enhancedDeepEquals(this.updatedBy, other.updatedBy) &&
             Utils.enhancedDeepEquals(this.createdAt, other.createdAt) &&
@@ -819,8 +861,8 @@ public class PlatformAgent {
             gleanSearchConfig, model, serviceCredentials,
             agentId, metadata, capabilities,
             useAgentIdentity, channels, subagents,
-            trigger, createdBy, updatedBy,
-            createdAt, updatedAt);
+            trigger, isDraft, createdBy,
+            updatedBy, createdAt, updatedAt);
     }
     
     @Override
@@ -842,6 +884,7 @@ public class PlatformAgent {
                 "channels", channels,
                 "subagents", subagents,
                 "trigger", trigger,
+                "isDraft", isDraft,
                 "createdBy", createdBy,
                 "updatedBy", updatedBy,
                 "createdAt", createdAt,
@@ -882,6 +925,8 @@ public class PlatformAgent {
         private Optional<? extends List<PlatformSubagent>> subagents = Optional.empty();
 
         private Optional<? extends PlatformAgentTrigger> trigger = Optional.empty();
+
+        private Optional<Boolean> isDraft = Optional.empty();
 
         private Optional<? extends PlatformPersonReference> createdBy = Optional.empty();
 
@@ -1181,6 +1226,27 @@ public class PlatformAgent {
 
 
         /**
+         * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+         * agent.
+         */
+        public Builder isDraft(boolean isDraft) {
+            Utils.checkNotNull(isDraft, "isDraft");
+            this.isDraft = Optional.ofNullable(isDraft);
+            return this;
+        }
+
+        /**
+         * Whether the agent is an unpublished draft that has never been published. Omitted for a published
+         * agent.
+         */
+        public Builder isDraft(Optional<Boolean> isDraft) {
+            Utils.checkNotNull(isDraft, "isDraft");
+            this.isDraft = isDraft;
+            return this;
+        }
+
+
+        /**
          * A lightweight reference to a person, used where a payload merely points at someone.
          */
         public Builder createdBy(PlatformPersonReference createdBy) {
@@ -1263,8 +1329,8 @@ public class PlatformAgent {
                 gleanSearchConfig, model, serviceCredentials,
                 agentId, metadata, capabilities,
                 useAgentIdentity, channels, subagents,
-                trigger, createdBy, updatedBy,
-                createdAt, updatedAt);
+                trigger, isDraft, createdBy,
+                updatedBy, createdAt, updatedAt);
         }
 
     }

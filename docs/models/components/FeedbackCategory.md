@@ -28,4 +28,5 @@ FeedbackCategory value = FeedbackCategory.ANNOUNCEMENT;
 | `SUMMARY`      | SUMMARY        |
 | `GENERAL`      | GENERAL        |
 | `PRISM`        | PRISM          |
+| `GERALD`       | GERALD         |
 | `PROMPTS`      | PROMPTS        |
