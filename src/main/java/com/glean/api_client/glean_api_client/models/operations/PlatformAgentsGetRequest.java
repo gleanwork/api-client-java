@@ -6,10 +6,14 @@ package com.glean.api_client.glean_api_client.models.operations;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.glean.api_client.glean_api_client.utils.LazySingletonValue;
 import com.glean.api_client.glean_api_client.utils.SpeakeasyMetadata;
 import com.glean.api_client.glean_api_client.utils.Utils;
 import java.lang.Override;
 import java.lang.String;
+import java.lang.SuppressWarnings;
+import java.util.Optional;
 
 
 public class PlatformAgentsGetRequest {
@@ -19,11 +23,29 @@ public class PlatformAgentsGetRequest {
     @SpeakeasyMetadata("pathParam:style=simple,explode=false,name=agent_id")
     private String agentId;
 
+    /**
+     * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+     * exists and the caller can edit it, and otherwise the published version. Editors get a
+     * never-published agent's draft with either value.
+     * 
+     * <p>Has no effect when the response includes only the agent summary.
+     */
+    @SpeakeasyMetadata("queryParam:style=form,explode=true,name=state")
+    private Optional<? extends State> state;
+
     @JsonCreator
     public PlatformAgentsGetRequest(
-            String agentId) {
+            String agentId,
+            Optional<? extends State> state) {
         Utils.checkNotNull(agentId, "agentId");
+        Utils.checkNotNull(state, "state");
         this.agentId = agentId;
+        this.state = state;
+    }
+    
+    public PlatformAgentsGetRequest(
+            String agentId) {
+        this(agentId, Optional.empty());
     }
 
     /**
@@ -32,6 +54,19 @@ public class PlatformAgentsGetRequest {
     @JsonIgnore
     public String agentId() {
         return agentId;
+    }
+
+    /**
+     * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+     * exists and the caller can edit it, and otherwise the published version. Editors get a
+     * never-published agent's draft with either value.
+     * 
+     * <p>Has no effect when the response includes only the agent summary.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<State> state() {
+        return (Optional<State>) state;
     }
 
     public static Builder builder() {
@@ -48,6 +83,33 @@ public class PlatformAgentsGetRequest {
         return this;
     }
 
+    /**
+     * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+     * exists and the caller can edit it, and otherwise the published version. Editors get a
+     * never-published agent's draft with either value.
+     * 
+     * <p>Has no effect when the response includes only the agent summary.
+     */
+    public PlatformAgentsGetRequest withState(State state) {
+        Utils.checkNotNull(state, "state");
+        this.state = Optional.ofNullable(state);
+        return this;
+    }
+
+
+    /**
+     * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+     * exists and the caller can edit it, and otherwise the published version. Editors get a
+     * never-published agent's draft with either value.
+     * 
+     * <p>Has no effect when the response includes only the agent summary.
+     */
+    public PlatformAgentsGetRequest withState(Optional<? extends State> state) {
+        Utils.checkNotNull(state, "state");
+        this.state = state;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -58,25 +120,29 @@ public class PlatformAgentsGetRequest {
         }
         PlatformAgentsGetRequest other = (PlatformAgentsGetRequest) o;
         return 
-            Utils.enhancedDeepEquals(this.agentId, other.agentId);
+            Utils.enhancedDeepEquals(this.agentId, other.agentId) &&
+            Utils.enhancedDeepEquals(this.state, other.state);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            agentId);
+            agentId, state);
     }
     
     @Override
     public String toString() {
         return Utils.toString(PlatformAgentsGetRequest.class,
-                "agentId", agentId);
+                "agentId", agentId,
+                "state", state);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
         private String agentId;
+
+        private Optional<? extends State> state;
 
         private Builder() {
           // force use of static builder() method
@@ -92,11 +158,47 @@ public class PlatformAgentsGetRequest {
             return this;
         }
 
-        public PlatformAgentsGetRequest build() {
 
-            return new PlatformAgentsGetRequest(
-                agentId);
+        /**
+         * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+         * exists and the caller can edit it, and otherwise the published version. Editors get a
+         * never-published agent's draft with either value.
+         * 
+         * <p>Has no effect when the response includes only the agent summary.
+         */
+        public Builder state(State state) {
+            Utils.checkNotNull(state, "state");
+            this.state = Optional.ofNullable(state);
+            return this;
         }
 
+        /**
+         * Which version of the agent to return, case-insensitive. `DRAFT` returns the working draft if it
+         * exists and the caller can edit it, and otherwise the published version. Editors get a
+         * never-published agent's draft with either value.
+         * 
+         * <p>Has no effect when the response includes only the agent summary.
+         */
+        public Builder state(Optional<? extends State> state) {
+            Utils.checkNotNull(state, "state");
+            this.state = state;
+            return this;
+        }
+
+        public PlatformAgentsGetRequest build() {
+            if (state == null) {
+                state = _SINGLETON_VALUE_State.value();
+            }
+
+            return new PlatformAgentsGetRequest(
+                agentId, state);
+        }
+
+
+        private static final LazySingletonValue<Optional<? extends State>> _SINGLETON_VALUE_State =
+                new LazySingletonValue<>(
+                        "state",
+                        "\"PUBLISHED\"",
+                        new TypeReference<Optional<? extends State>>() {});
     }
 }
