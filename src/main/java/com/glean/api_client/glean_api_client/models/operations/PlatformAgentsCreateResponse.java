@@ -35,7 +35,7 @@ public class PlatformAgentsCreateResponse implements Response {
     private HttpResponse<InputStream> rawResponse;
 
     /**
-     * Agent created and published.
+     * Agent created.
      */
     private Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse;
 
@@ -88,7 +88,7 @@ public class PlatformAgentsCreateResponse implements Response {
     }
 
     /**
-     * Agent created and published.
+     * Agent created.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -129,7 +129,7 @@ public class PlatformAgentsCreateResponse implements Response {
     }
 
     /**
-     * Agent created and published.
+     * Agent created.
      */
     public PlatformAgentsCreateResponse withPlatformAgentGetResponse(PlatformAgentGetResponse platformAgentGetResponse) {
         Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -139,7 +139,7 @@ public class PlatformAgentsCreateResponse implements Response {
 
 
     /**
-     * Agent created and published.
+     * Agent created.
      */
     public PlatformAgentsCreateResponse withPlatformAgentGetResponse(Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse) {
         Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -226,7 +226,7 @@ public class PlatformAgentsCreateResponse implements Response {
 
 
         /**
-         * Agent created and published.
+         * Agent created.
          */
         public Builder platformAgentGetResponse(PlatformAgentGetResponse platformAgentGetResponse) {
             Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");
@@ -235,7 +235,7 @@ public class PlatformAgentsCreateResponse implements Response {
         }
 
         /**
-         * Agent created and published.
+         * Agent created.
          */
         public Builder platformAgentGetResponse(Optional<? extends PlatformAgentGetResponse> platformAgentGetResponse) {
             Utils.checkNotNull(platformAgentGetResponse, "platformAgentGetResponse");

@@ -23,7 +23,9 @@ import org.openapitools.jackson.nullable.JsonNullable;
  */
 public class PlatformListDepartmentsResponse {
     /**
-     * The departments on this page, ordered by display_name and then by department_id.
+     * The departments on this page, ordered by display_name and then by department_id. Only about the
+     * first 2 KB of a name is compared, less when department_id is long, so names that share that leading
+     * part are ordered by department_id.
      */
     @JsonProperty("results")
     private List<PlatformDepartmentReference> results;
@@ -72,7 +74,9 @@ public class PlatformListDepartmentsResponse {
     }
 
     /**
-     * The departments on this page, ordered by display_name and then by department_id.
+     * The departments on this page, ordered by display_name and then by department_id. Only about the
+     * first 2 KB of a name is compared, less when department_id is long, so names that share that leading
+     * part are ordered by department_id.
      */
     @JsonIgnore
     public List<PlatformDepartmentReference> results() {
@@ -109,7 +113,9 @@ public class PlatformListDepartmentsResponse {
 
 
     /**
-     * The departments on this page, ordered by display_name and then by department_id.
+     * The departments on this page, ordered by display_name and then by department_id. Only about the
+     * first 2 KB of a name is compared, less when department_id is long, so names that share that leading
+     * part are ordered by department_id.
      */
     public PlatformListDepartmentsResponse withResults(List<PlatformDepartmentReference> results) {
         Utils.checkNotNull(results, "results");
@@ -202,7 +208,9 @@ public class PlatformListDepartmentsResponse {
 
 
         /**
-         * The departments on this page, ordered by display_name and then by department_id.
+         * The departments on this page, ordered by display_name and then by department_id. Only about the
+         * first 2 KB of a name is compared, less when department_id is long, so names that share that leading
+         * part are ordered by department_id.
          */
         public Builder results(List<PlatformDepartmentReference> results) {
             Utils.checkNotNull(results, "results");
