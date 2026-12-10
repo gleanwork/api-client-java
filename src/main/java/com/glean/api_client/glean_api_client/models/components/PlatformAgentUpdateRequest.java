@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
@@ -23,8 +24,8 @@ import org.openapitools.jackson.nullable.JsonNullable;
  * <p>Agent fields to change. At least one field is required. Each supplied field replaces its saved
  * value, and arrays and objects are replaced whole.
  * 
- * <p>Omitted fields keep their saved values. Send an empty string or array to clear a field, `{}` to
- * clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search.
+ * <p>Omitted fields keep their saved values. Send an empty string or array to clear a field where
+ * allowed, `{}` to clear `channels` or reset `model` to defaults, and `null` to turn off Glean Search.
  * `use_agent_identity` is set at creation and cannot be changed.
  */
 public class PlatformAgentUpdateRequest {
@@ -119,6 +120,14 @@ public class PlatformAgentUpdateRequest {
     @JsonProperty("trigger")
     private Optional<? extends PlatformAgentTrigger> trigger;
 
+    /**
+     * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+     * agents stay in draft and previously published agents are published.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("draft")
+    private Optional<Boolean> draft;
+
     @JsonCreator
     public PlatformAgentUpdateRequest(
             @JsonProperty("name") Optional<String> name,
@@ -132,7 +141,8 @@ public class PlatformAgentUpdateRequest {
             @JsonProperty("service_credentials") Optional<? extends List<PlatformAgentServiceCredential>> serviceCredentials,
             @JsonProperty("channels") Optional<? extends PlatformAgentChannels> channels,
             @JsonProperty("subagents") Optional<? extends List<PlatformSubagent>> subagents,
-            @JsonProperty("trigger") Optional<? extends PlatformAgentTrigger> trigger) {
+            @JsonProperty("trigger") Optional<? extends PlatformAgentTrigger> trigger,
+            @JsonProperty("draft") Optional<Boolean> draft) {
         Utils.checkNotNull(name, "name");
         Utils.checkNotNull(description, "description");
         Utils.checkNotNull(instructions, "instructions");
@@ -145,6 +155,7 @@ public class PlatformAgentUpdateRequest {
         Utils.checkNotNull(channels, "channels");
         Utils.checkNotNull(subagents, "subagents");
         Utils.checkNotNull(trigger, "trigger");
+        Utils.checkNotNull(draft, "draft");
         this.name = name;
         this.description = description;
         this.instructions = instructions;
@@ -157,13 +168,15 @@ public class PlatformAgentUpdateRequest {
         this.channels = channels;
         this.subagents = subagents;
         this.trigger = trigger;
+        this.draft = draft;
     }
     
     public PlatformAgentUpdateRequest() {
         this(Optional.empty(), Optional.empty(), Optional.empty(),
             Optional.empty(), Optional.empty(), Optional.empty(),
             JsonNullable.undefined(), Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty(),
+            Optional.empty());
     }
 
     /**
@@ -276,6 +289,15 @@ public class PlatformAgentUpdateRequest {
     @JsonIgnore
     public Optional<PlatformAgentTrigger> trigger() {
         return (Optional<PlatformAgentTrigger>) trigger;
+    }
+
+    /**
+     * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+     * agents stay in draft and previously published agents are published.
+     */
+    @JsonIgnore
+    public Optional<Boolean> draft() {
+        return draft;
     }
 
     public static Builder builder() {
@@ -524,6 +546,27 @@ public class PlatformAgentUpdateRequest {
         return this;
     }
 
+    /**
+     * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+     * agents stay in draft and previously published agents are published.
+     */
+    public PlatformAgentUpdateRequest withDraft(boolean draft) {
+        Utils.checkNotNull(draft, "draft");
+        this.draft = Optional.ofNullable(draft);
+        return this;
+    }
+
+
+    /**
+     * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+     * agents stay in draft and previously published agents are published.
+     */
+    public PlatformAgentUpdateRequest withDraft(Optional<Boolean> draft) {
+        Utils.checkNotNull(draft, "draft");
+        this.draft = draft;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -545,7 +588,8 @@ public class PlatformAgentUpdateRequest {
             Utils.enhancedDeepEquals(this.serviceCredentials, other.serviceCredentials) &&
             Utils.enhancedDeepEquals(this.channels, other.channels) &&
             Utils.enhancedDeepEquals(this.subagents, other.subagents) &&
-            Utils.enhancedDeepEquals(this.trigger, other.trigger);
+            Utils.enhancedDeepEquals(this.trigger, other.trigger) &&
+            Utils.enhancedDeepEquals(this.draft, other.draft);
     }
     
     @Override
@@ -554,7 +598,8 @@ public class PlatformAgentUpdateRequest {
             name, description, instructions,
             skills, dependencies, tools,
             gleanSearchConfig, model, serviceCredentials,
-            channels, subagents, trigger);
+            channels, subagents, trigger,
+            draft);
     }
     
     @Override
@@ -571,7 +616,8 @@ public class PlatformAgentUpdateRequest {
                 "serviceCredentials", serviceCredentials,
                 "channels", channels,
                 "subagents", subagents,
-                "trigger", trigger);
+                "trigger", trigger,
+                "draft", draft);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -600,6 +646,8 @@ public class PlatformAgentUpdateRequest {
         private Optional<? extends List<PlatformSubagent>> subagents = Optional.empty();
 
         private Optional<? extends PlatformAgentTrigger> trigger = Optional.empty();
+
+        private Optional<Boolean> draft = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -847,13 +895,35 @@ public class PlatformAgentUpdateRequest {
             return this;
         }
 
+
+        /**
+         * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+         * agents stay in draft and previously published agents are published.
+         */
+        public Builder draft(boolean draft) {
+            Utils.checkNotNull(draft, "draft");
+            this.draft = Optional.ofNullable(draft);
+            return this;
+        }
+
+        /**
+         * Set true to save the update as a draft or false to publish the update. If omitted, never-published
+         * agents stay in draft and previously published agents are published.
+         */
+        public Builder draft(Optional<Boolean> draft) {
+            Utils.checkNotNull(draft, "draft");
+            this.draft = draft;
+            return this;
+        }
+
         public PlatformAgentUpdateRequest build() {
 
             return new PlatformAgentUpdateRequest(
                 name, description, instructions,
                 skills, dependencies, tools,
                 gleanSearchConfig, model, serviceCredentials,
-                channels, subagents, trigger);
+                channels, subagents, trigger,
+                draft);
         }
 
     }
