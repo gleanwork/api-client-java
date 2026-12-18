@@ -10,10 +10,12 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
 import java.lang.SuppressWarnings;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -34,7 +36,7 @@ public class PlatformChatOutputTextContent {
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("structured_output")
-    private JsonNullable<? extends StructuredOutput> structuredOutput;
+    private JsonNullable<? extends Map<String, Object>> structuredOutput;
 
 
     @JsonInclude(Include.NON_ABSENT)
@@ -45,7 +47,7 @@ public class PlatformChatOutputTextContent {
     public PlatformChatOutputTextContent(
             @JsonProperty("type") PlatformChatOutputTextContentType type,
             @JsonProperty("text") String text,
-            @JsonProperty("structured_output") JsonNullable<? extends StructuredOutput> structuredOutput,
+            @JsonProperty("structured_output") JsonNullable<? extends Map<String, Object>> structuredOutput,
             @JsonProperty("annotations") Optional<? extends List<PlatformChatCitationAnnotation>> annotations) {
         Utils.checkNotNull(type, "type");
         Utils.checkNotNull(text, "text");
@@ -81,8 +83,8 @@ public class PlatformChatOutputTextContent {
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
-    public JsonNullable<StructuredOutput> structuredOutput() {
-        return (JsonNullable<StructuredOutput>) structuredOutput;
+    public JsonNullable<Map<String, Object>> structuredOutput() {
+        return (JsonNullable<Map<String, Object>>) structuredOutput;
     }
 
     @SuppressWarnings("unchecked")
@@ -113,7 +115,7 @@ public class PlatformChatOutputTextContent {
      * included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace,
      * and annotation offsets index into `text`.
      */
-    public PlatformChatOutputTextContent withStructuredOutput(StructuredOutput structuredOutput) {
+    public PlatformChatOutputTextContent withStructuredOutput(Map<String, Object> structuredOutput) {
         Utils.checkNotNull(structuredOutput, "structuredOutput");
         this.structuredOutput = JsonNullable.of(structuredOutput);
         return this;
@@ -124,7 +126,7 @@ public class PlatformChatOutputTextContent {
      * included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace,
      * and annotation offsets index into `text`.
      */
-    public PlatformChatOutputTextContent withStructuredOutput(JsonNullable<? extends StructuredOutput> structuredOutput) {
+    public PlatformChatOutputTextContent withStructuredOutput(JsonNullable<? extends Map<String, Object>> structuredOutput) {
         Utils.checkNotNull(structuredOutput, "structuredOutput");
         this.structuredOutput = structuredOutput;
         return this;
@@ -182,7 +184,7 @@ public class PlatformChatOutputTextContent {
 
         private String text;
 
-        private JsonNullable<? extends StructuredOutput> structuredOutput = JsonNullable.undefined();
+        private JsonNullable<? extends Map<String, Object>> structuredOutput = JsonNullable.undefined();
 
         private Optional<? extends List<PlatformChatCitationAnnotation>> annotations = Optional.empty();
 
@@ -210,7 +212,7 @@ public class PlatformChatOutputTextContent {
          * included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace,
          * and annotation offsets index into `text`.
          */
-        public Builder structuredOutput(StructuredOutput structuredOutput) {
+        public Builder structuredOutput(Map<String, Object> structuredOutput) {
             Utils.checkNotNull(structuredOutput, "structuredOutput");
             this.structuredOutput = JsonNullable.of(structuredOutput);
             return this;
@@ -221,7 +223,7 @@ public class PlatformChatOutputTextContent {
          * included `text.format.type: JSON_SCHEMA`. `text` holds the same answer with the model's whitespace,
          * and annotation offsets index into `text`.
          */
-        public Builder structuredOutput(JsonNullable<? extends StructuredOutput> structuredOutput) {
+        public Builder structuredOutput(JsonNullable<? extends Map<String, Object>> structuredOutput) {
             Utils.checkNotNull(structuredOutput, "structuredOutput");
             this.structuredOutput = structuredOutput;
             return this;

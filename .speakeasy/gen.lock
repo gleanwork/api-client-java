@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 0359d4fe-2923-46fc-aaca-cf70b48dcfa1
 management:
-  docChecksum: 28d0dd64483dc9e13cd233dc290a65b4
+  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
   docVersion: 0.9.0
   speakeasyVersion: 1.814.6
   generationVersion: 2.973.6
-  releaseVersion: 0.19.1
-  configChecksum: 3308b1ee14be9472cef25bce867387cb
+  releaseVersion: 0.19.2
+  configChecksum: 5a003c7f5f7dcc8377669fe2f862bf90
   repoURL: https://github.com/gleanwork/api-client-java.git
   installationURL: https://github.com/gleanwork/api-client-java
   published: true
 persistentEdits:
-  generation_id: a419efff-f5c5-4f14-9ecc-9f1d78c4183f
-  pristine_commit_hash: e4f11c3d34f0fe111f820f10665e888649693f1f
-  pristine_tree_hash: a7efbd2bc8a3938300984deab8e18088f7ac92fa
+  generation_id: 27c805a0-a8a6-4edf-ac06-69d7e4e6b37f
+  pristine_commit_hash: 665fdfe40bb1f44bcfd0cf8bc0262d9c6cdad9f4
+  pristine_tree_hash: 24b4d408683d8cabcdfced94294477a2b6627154
 features:
   java:
     acceptHeaders: 2.81.2
@@ -2326,8 +2326,8 @@ trackedFiles:
     pristine_git_object: aa3ecd267f4c0998ad26cd30ca5b3198440e49f8
   docs/models/components/PlatformChatOutputTextContent.md:
     id: 47a9370ffd32
-    last_write_checksum: sha1:5fdc9ce5cbd7c0ea256bb5fe835ba2058bc6a1dd
-    pristine_git_object: 8fd80267c23f401cef2a6992e7b2f93f92a67dd3
+    last_write_checksum: sha1:5567ed1ef4664eab5b862f952165a26970765b8b
+    pristine_git_object: aa11b38c10fc861a3b864d5336b73c8a2fd9818d
   docs/models/components/PlatformChatOutputTextContentType.md:
     id: 9570f09d46ec
     last_write_checksum: sha1:3f75395a011965bb00747c97dce15d8ee34b153c
@@ -3416,10 +3416,6 @@ trackedFiles:
     id: 72fda227d869
     last_write_checksum: sha1:c88d0412cde34bd585b718b7a3d3fbe018d38732
     pristine_git_object: c8c4f6e3872702d52e9c0885c1a18853a4da5086
-  docs/models/components/StructuredOutput.md:
-    id: e605df82da82
-    last_write_checksum: sha1:5c2bb54997898fed60450c71ba6000b8a2923ccf
-    pristine_git_object: e0e9b12acd465e9075073ddbfbc604d539d7c4b2
   docs/models/components/StructuredResult.md:
     id: 41fbc7bf1743
     last_write_checksum: sha1:f02e60ae933b1afe33268591c495699ba44abb57
@@ -5490,8 +5486,8 @@ trackedFiles:
     pristine_git_object: 3decbce5bd40edbe278c1c5d2dbf585808e51d9a
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:53d6962c690b12e6cbb7233c7aba2b5b56cfd9a0
-    pristine_git_object: 7ab0d61d0bb723ead32fce9b0d87d0ca178c8a13
+    last_write_checksum: sha1:f3116b2f1c830187dc8638fc9669b6ead20c56bc
+    pristine_git_object: e75fe5a7e1bf90255156c7a4fcb8ca08d737c5ae
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5906,8 +5902,8 @@ trackedFiles:
     pristine_git_object: 7b602f4005b8033d4d3c3e71ea1d7118eb47abaa
   src/main/java/com/glean/api_client/glean_api_client/SDKConfiguration.java:
     id: d5fcc61f5992
-    last_write_checksum: sha1:d4d764bd3ac9afebb1a1cad6a2fd122c7e196d1a
-    pristine_git_object: ae5fe558f48cfe71581fd4b6d43254122372cc08
+    last_write_checksum: sha1:01e1e94c109cbeb6f251c5249f7dacb0fcbeb9c3
+    pristine_git_object: c374306420fa9f22161d121b0ce7fcf412aef2ab
   src/main/java/com/glean/api_client/glean_api_client/Search.java:
     id: f22d94b920b5
     last_write_checksum: sha1:1f78fef1e3e7efa317f39117e8ecd550bd2d0c30
@@ -8238,8 +8234,8 @@ trackedFiles:
     pristine_git_object: 6127a9fa518d39b1d427470deeaed19fb9d0872f
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformChatOutputTextContent.java:
     id: a322812aaabe
-    last_write_checksum: sha1:0e71383489a3aee9dcee304f115f734ac1b8e8e9
-    pristine_git_object: b7742708c7ad5f7e54ca488297a2bc2d50537364
+    last_write_checksum: sha1:7303e0bc306e51cb7c03cb85745253e344d44502
+    pristine_git_object: b30359315891717488b3b5f14cc1fed204ee3921
   src/main/java/com/glean/api_client/glean_api_client/models/components/PlatformChatOutputTextContentType.java:
     id: f0b0e0085fe8
     last_write_checksum: sha1:7b41b321fe2d21d411a279b7dbed9ce0625ce606
@@ -9340,10 +9336,6 @@ trackedFiles:
     id: f881d067e151
     last_write_checksum: sha1:b94151801d113ad646eca6ff50c9c2e002e0c48b
     pristine_git_object: 290f7e66af4d20fd31e561304bdbd5f2e2b52c07
-  src/main/java/com/glean/api_client/glean_api_client/models/components/StructuredOutput.java:
-    id: e550fa39395c
-    last_write_checksum: sha1:fe53af2c49ca5a62030f6d516c95969b623f147e
-    pristine_git_object: bd4ddad5b861e83e6f25fc4a036bef37a62e5e45
   src/main/java/com/glean/api_client/glean_api_client/models/components/StructuredResult.java:
     id: 07f7a7e0cb13
     last_write_checksum: sha1:7fc068406bb0675bf9e5d876ca6c6c07bc3afe19
@@ -16810,7 +16802,11 @@ generatedTests:
   get_/rest/api/v1/tools/list: "2025-06-09T18:03:44Z"
   post_/rest/api/v1/tools/call: "2025-06-09T18:03:44Z"
   listpolicies: "2025-06-09T18:03:44Z"
-releaseNotes: "## Java SDK Changes:\n* `glean.client.agents.create()`:  `response.workflow.webhookUrl` **Removed** (Breaking ⚠️)\n* `glean.client.agents.retrieve()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.agents.retrieveSchemas()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.agents.import()`:  `response.workflowResult.workflow.webhookUrl` **Removed** (Breaking ⚠️)\n* `glean.client.agents.runStream()`:  `error` **Changed** (Breaking ⚠️)\n* `glean.client.search.retrieveFeed()`:  `response.results[].primaryEntry.workflow.workflow.webhookUrl` **Removed** (Breaking ⚠️)\n* `glean.skills.sync()`:  `error.code` **Changed**\n* `glean.skills.previewSourceStream()`: \n  *  `response.[].union(ERROR).data.error.code` **Changed**\n  *  `error.code` **Changed**\n* `glean.agents.search()`:  `error.code` **Changed**\n* `glean.agents.get()`:  `error.code` **Changed**\n* `glean.agents.update()`:  `error.code` **Changed**\n* `glean.agents.delete()`:  `error.code` **Changed**\n* `glean.agents.getSchemas()`:  `error.code` **Changed**\n* `glean.agents.listRuns()`:  `error.code` **Changed**\n* `glean.agents.createRun()`:  `error.code` **Changed**\n* `glean.search.query()`:  `error.code` **Changed**\n* `glean.agents.cancelRun()`:  `error.code` **Changed**\n* `glean.agents.respondToRun()`:  `error.code` **Changed**\n* `glean.agents.listVersions()`:  `error.code` **Changed**\n* `glean.agents.createVersion()`:  `error.code` **Changed**\n* `glean.agents.getVersion()`:  `error.code` **Changed**\n* `glean.agents.deleteVersion()`:  `error.code` **Changed**\n* `glean.agents.createRunStream()`: \n  *  `response.[].union(run.failed).data.error.code` **Changed**\n  *  `error.code` **Changed**\n* `glean.chat.create()`: \n  *  `request.text` **Added**\n  *  `response.output[].content[].structuredOutput` **Added**\n  *  `error.code` **Changed**\n* `glean.chat.update()`:  `error.code` **Changed**\n* `glean.chat.resume()`: \n  *  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Added**\n  *  `error.code` **Changed**\n* `glean.chat.cancel()`:  `error.code` **Changed**\n* `glean.chat.createStream()`: \n  *  `request.text` **Added**\n  *  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Added**\n  *  `error.code` **Changed**\n* `glean.models.list()`: \n  *  `response.results[].endpoints.chat.structuredOutput` **Added**\n  *  `error.code` **Changed**\n* `glean.skills.create()`:  `error.code` **Changed**\n* `glean.skills.list()`:  `error.code` **Changed**\n* `glean.skills.import()`:  `error.code` **Changed**\n* `glean.skills.validate()`:  `error.code` **Changed**\n* `glean.skills.previewSource()`:  `error.code` **Changed**\n* `glean.skills.update()`:  `error.code` **Changed**\n* `glean.skills.delete()`:  `error.code` **Changed**\n* `glean.skills.retrieve()`:  `error.code` **Changed**\n* `glean.skills.retrieveContent()`:  `error.code` **Changed**\n* `glean.admin.usage.updatePools()`: **Added**\n* `glean.skills.createVersion()`:  `error.code` **Changed**\n* `glean.skills.listVersions()`:  `error.code` **Changed**\n* `glean.skills.retrieveVersion()`:  `error.code` **Changed**\n* `glean.agents.create()`:  `error.code` **Changed**\n* `glean.skills.retrieveVersionContent()`:  `error.code` **Changed**\n* `glean.agents.getRun()`:  `error.code` **Changed**\n* `glean.search.listFilters()`:  `error.code` **Changed**\n* `glean.admin.oauth.clients.list()`:  `error.code` **Changed**\n* `glean.admin.oauth.clients.get()`:  `error.code` **Changed**\n* `glean.admin.idpgroups.list()`:  `error.code` **Changed**\n* `glean.admin.idpgroups.get()`:  `error.code` **Changed**\n* `glean.admin.agents.list()`:  `error.code` **Changed**\n* `glean.departments.list()`:  `error.code` **Changed**\n* `glean.departments.get()`:  `error.code` **Changed**\n* `glean.anonymousauthtokens.create()`:  `error.code` **Changed**\n* `glean.users.list()`:  `error.code` **Changed**\n* `glean.users.get()`:  `error.code` **Changed**\n* `glean.documents.getByUrl()`:  `error.code` **Changed**\n* `glean.documents.getById()`:  `error.code` **Changed**\n* `glean.documents.batch()`:  `error.code` **Changed**\n* `glean.triggers.create()`:  `error.code` **Changed**\n* `glean.triggers.list()`:  `error.code` **Changed**\n* `glean.triggers.get()`:  `error.code` **Changed**\n* `glean.triggers.update()`:  `error.code` **Changed**\n* `glean.triggers.delete()`:  `error.code` **Changed**\n* `glean.triggers.searchEvents()`:  `error.code` **Changed**\n* `glean.triggers.listPresets()`:  `error.code` **Changed**\n* `glean.triggers.getPreset()`:  `error.code` **Changed**\n* `glean.triggers.listPresetInputValues()`:  `error.code` **Changed**\n* `glean.triggers.searchPresetEvents()`:  `error.code` **Changed**\n* `glean.client.chat.retrieveApplication()`:  `error.status[404]` **Added**\n* `glean.client.agents.list()`:  `error.status[401]` **Added**\n* `glean.client.agents.run()`:  `error.status[401]` **Added**\n* `glean.client.documents.retrievePermissions()`:  `error.status[404]` **Added**\n* `glean.client.documents.summarize()`:  `error.status[404]` **Added**\n* `glean.client.pins.update()`:  `error.status[403]` **Added**\n* `glean.client.pins.retrieve()`:  `error` **Changed**\n* `glean.admin.usage.getPools()`: **Added**\n* `glean.client.shortcuts.delete()`:  `error.status[403]` **Added**\n* `glean.client.shortcuts.update()`:  `error.status[403]` **Added**\n"
+releaseNotes: |
+  ## Java SDK Changes:
+  * `glean.chat.create()`:  `response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
+  * `glean.chat.resume()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
+  * `glean.chat.createStream()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - USAGE.md
