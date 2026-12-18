@@ -6,11 +6,15 @@ package com.glean.api_client.glean_api_client.models.components;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.glean.api_client.glean_api_client.utils.Utils;
+import java.lang.Boolean;
 import java.lang.Override;
 import java.lang.String;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * PlatformModelChatEndpoint
@@ -26,6 +30,15 @@ import java.util.List;
  */
 public class PlatformModelChatEndpoint {
     /**
+     * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+     * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+     * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("structured_output")
+    private Optional<Boolean> structuredOutput;
+
+    /**
      * Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from
      * least to most. The list comes from the chat decision for the caller. `POST /api/chat` does not
      * reject a listed effort at `/reasoning_effort`, except across a deployment change.
@@ -38,9 +51,27 @@ public class PlatformModelChatEndpoint {
 
     @JsonCreator
     public PlatformModelChatEndpoint(
+            @JsonProperty("structured_output") Optional<Boolean> structuredOutput,
             @JsonProperty("reasoning_efforts") List<PlatformReasoningEffort> reasoningEfforts) {
+        Utils.checkNotNull(structuredOutput, "structuredOutput");
         Utils.checkNotNull(reasoningEfforts, "reasoningEfforts");
+        this.structuredOutput = structuredOutput;
         this.reasoningEfforts = reasoningEfforts;
+    }
+    
+    public PlatformModelChatEndpoint(
+            List<PlatformReasoningEffort> reasoningEfforts) {
+        this(Optional.empty(), reasoningEfforts);
+    }
+
+    /**
+     * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+     * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+     * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+     */
+    @JsonIgnore
+    public Optional<Boolean> structuredOutput() {
+        return structuredOutput;
     }
 
     /**
@@ -60,6 +91,29 @@ public class PlatformModelChatEndpoint {
         return new Builder();
     }
 
+
+    /**
+     * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+     * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+     * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+     */
+    public PlatformModelChatEndpoint withStructuredOutput(boolean structuredOutput) {
+        Utils.checkNotNull(structuredOutput, "structuredOutput");
+        this.structuredOutput = Optional.ofNullable(structuredOutput);
+        return this;
+    }
+
+
+    /**
+     * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+     * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+     * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+     */
+    public PlatformModelChatEndpoint withStructuredOutput(Optional<Boolean> structuredOutput) {
+        Utils.checkNotNull(structuredOutput, "structuredOutput");
+        this.structuredOutput = structuredOutput;
+        return this;
+    }
 
     /**
      * Reasoning efforts that `POST /api/chat` accepts for this model as `reasoning_effort`, ordered from
@@ -85,28 +139,55 @@ public class PlatformModelChatEndpoint {
         }
         PlatformModelChatEndpoint other = (PlatformModelChatEndpoint) o;
         return 
+            Utils.enhancedDeepEquals(this.structuredOutput, other.structuredOutput) &&
             Utils.enhancedDeepEquals(this.reasoningEfforts, other.reasoningEfforts);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
-            reasoningEfforts);
+            structuredOutput, reasoningEfforts);
     }
     
     @Override
     public String toString() {
         return Utils.toString(PlatformModelChatEndpoint.class,
+                "structuredOutput", structuredOutput,
                 "reasoningEfforts", reasoningEfforts);
     }
 
     @SuppressWarnings("UnusedReturnValue")
     public final static class Builder {
 
+        private Optional<Boolean> structuredOutput = Optional.empty();
+
         private List<PlatformReasoningEffort> reasoningEfforts;
 
         private Builder() {
           // force use of static builder() method
+        }
+
+
+        /**
+         * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+         * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+         * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+         */
+        public Builder structuredOutput(boolean structuredOutput) {
+            Utils.checkNotNull(structuredOutput, "structuredOutput");
+            this.structuredOutput = Optional.ofNullable(structuredOutput);
+            return this;
+        }
+
+        /**
+         * Present and true when `POST /api/chat` accepts a `JSON_SCHEMA` text format with this model for the
+         * caller; omitted otherwise. It carries no schema limits. A deployment change, or an experiment that
+         * changes the model, provider, or route for a turn, can still reject a schema at `/text/format`.
+         */
+        public Builder structuredOutput(Optional<Boolean> structuredOutput) {
+            Utils.checkNotNull(structuredOutput, "structuredOutput");
+            this.structuredOutput = structuredOutput;
+            return this;
         }
 
 
@@ -127,7 +208,7 @@ public class PlatformModelChatEndpoint {
         public PlatformModelChatEndpoint build() {
 
             return new PlatformModelChatEndpoint(
-                reasoningEfforts);
+                structuredOutput, reasoningEfforts);
         }
 
     }

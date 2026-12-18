@@ -31,7 +31,8 @@ public class ReminderRequest {
     private Optional<String> assignee;
 
     /**
-     * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+     * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+     * immediately. Each request adds a new reminder and leaves existing reminders in place.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("remindInDays")
@@ -84,7 +85,8 @@ public class ReminderRequest {
     }
 
     /**
-     * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+     * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+     * immediately. Each request adds a new reminder and leaves existing reminders in place.
      */
     @JsonIgnore
     public Optional<Long> remindInDays() {
@@ -134,7 +136,8 @@ public class ReminderRequest {
     }
 
     /**
-     * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+     * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+     * immediately. Each request adds a new reminder and leaves existing reminders in place.
      */
     public ReminderRequest withRemindInDays(long remindInDays) {
         Utils.checkNotNull(remindInDays, "remindInDays");
@@ -144,7 +147,8 @@ public class ReminderRequest {
 
 
     /**
-     * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+     * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+     * immediately. Each request adds a new reminder and leaves existing reminders in place.
      */
     public ReminderRequest withRemindInDays(Optional<Long> remindInDays) {
         Utils.checkNotNull(remindInDays, "remindInDays");
@@ -251,7 +255,8 @@ public class ReminderRequest {
 
 
         /**
-         * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+         * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+         * immediately. Each request adds a new reminder and leaves existing reminders in place.
          */
         public Builder remindInDays(long remindInDays) {
             Utils.checkNotNull(remindInDays, "remindInDays");
@@ -260,7 +265,8 @@ public class ReminderRequest {
         }
 
         /**
-         * Reminder for the next verifications in terms of days. For deletion, this will be omitted.
+         * Number of days from now until the reminder is due. When omitted or 0, the reminder is due
+         * immediately. Each request adds a new reminder and leaves existing reminders in place.
          */
         public Builder remindInDays(Optional<Long> remindInDays) {
             Utils.checkNotNull(remindInDays, "remindInDays");

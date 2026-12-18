@@ -200,7 +200,7 @@ public class Getdocpermissions {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "429", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "429", "4XX")) {
                 // no content
                 throw APIException.from("API error occurred", response);
             }
@@ -279,7 +279,7 @@ public class Getdocpermissions {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "429", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "429", "4XX")) {
                 // no content
                 return Utils.createAsyncApiError(response, "API error occurred");
             }
