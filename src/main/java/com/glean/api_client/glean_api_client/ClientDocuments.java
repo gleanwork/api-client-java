@@ -182,8 +182,9 @@ public class ClientDocuments {
     /**
      * Read documents by facets
      * 
-     * <p>Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`)
-     * macthing the given facet conditions.
+     * <p>Read documents matching the given facet conditions, including metadata but not the enhanced metadata
+     * available through `/documentmetadata`. Reading documents by facets must be enabled for your
+     * deployment.
      * 
      * @return The call builder
      */
@@ -194,8 +195,9 @@ public class ClientDocuments {
     /**
      * Read documents by facets
      * 
-     * <p>Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`)
-     * macthing the given facet conditions.
+     * <p>Read documents matching the given facet conditions, including metadata but not the enhanced metadata
+     * available through `/documentmetadata`. Reading documents by facets must be enabled for your
+     * deployment.
      * 
      * @return The response from the API call
      * @throws RuntimeException subclass if the API call fails
@@ -207,8 +209,9 @@ public class ClientDocuments {
     /**
      * Read documents by facets
      * 
-     * <p>Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`)
-     * macthing the given facet conditions.
+     * <p>Read documents matching the given facet conditions, including metadata but not the enhanced metadata
+     * available through `/documentmetadata`. Reading documents by facets must be enabled for your
+     * deployment.
      * 
      * @param locale The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
      * @param getDocumentsByFacetsRequest 
@@ -222,8 +225,9 @@ public class ClientDocuments {
     /**
      * Read documents by facets
      * 
-     * <p>Read the documents including metadata (does not include enhanced metadata via `/documentmetadata`)
-     * macthing the given facet conditions.
+     * <p>Read documents matching the given facet conditions, including metadata but not the enhanced metadata
+     * available through `/documentmetadata`. Reading documents by facets must be enabled for your
+     * deployment.
      * 
      * @param locale The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
      * @param getDocumentsByFacetsRequest 

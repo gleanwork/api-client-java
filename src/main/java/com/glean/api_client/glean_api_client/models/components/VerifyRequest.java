@@ -24,7 +24,7 @@ public class VerifyRequest {
     private String documentId;
 
     /**
-     * The verification action requested.
+     * The verification action is case-insensitive and defaults to VERIFY when omitted.
      */
     @JsonInclude(Include.NON_ABSENT)
     @JsonProperty("action")
@@ -54,7 +54,7 @@ public class VerifyRequest {
     }
 
     /**
-     * The verification action requested.
+     * The verification action is case-insensitive and defaults to VERIFY when omitted.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -77,7 +77,7 @@ public class VerifyRequest {
     }
 
     /**
-     * The verification action requested.
+     * The verification action is case-insensitive and defaults to VERIFY when omitted.
      */
     public VerifyRequest withAction(VerifyRequestAction action) {
         Utils.checkNotNull(action, "action");
@@ -87,7 +87,7 @@ public class VerifyRequest {
 
 
     /**
-     * The verification action requested.
+     * The verification action is case-insensitive and defaults to VERIFY when omitted.
      */
     public VerifyRequest withAction(Optional<? extends VerifyRequestAction> action) {
         Utils.checkNotNull(action, "action");
@@ -145,7 +145,7 @@ public class VerifyRequest {
 
 
         /**
-         * The verification action requested.
+         * The verification action is case-insensitive and defaults to VERIFY when omitted.
          */
         public Builder action(VerifyRequestAction action) {
             Utils.checkNotNull(action, "action");
@@ -154,7 +154,7 @@ public class VerifyRequest {
         }
 
         /**
-         * The verification action requested.
+         * The verification action is case-insensitive and defaults to VERIFY when omitted.
          */
         public Builder action(Optional<? extends VerifyRequestAction> action) {
             Utils.checkNotNull(action, "action");

@@ -43,7 +43,7 @@ public class Application {
             .build();
 
         PlatformTriggerCreateRequest req = PlatformTriggerCreateRequest.builder()
-                .presetId("GITHUB_1")
+                .presetId("github.pull_request.review_requested")
                 .delivery(PlatformTriggerDelivery.builder()
                     .webhookUrl("https://example.com/webhook")
                     .build())

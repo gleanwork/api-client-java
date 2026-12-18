@@ -196,7 +196,7 @@ public class Deleteshortcut {
                 // no content
                 return res;
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "429", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "429", "4XX")) {
                 // no content
                 throw APIException.from("API error occurred", response);
             }
@@ -271,7 +271,7 @@ public class Deleteshortcut {
                 // no content
                 return CompletableFuture.completedFuture(res);
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "429", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "429", "4XX")) {
                 // no content
                 return Utils.createAsyncApiError(response, "API error occurred");
             }

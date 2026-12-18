@@ -428,7 +428,8 @@ public class ClientChat {
     /**
      * Gets the metadata for a custom Chat application
      * 
-     * <p>Gets the Chat application details for the specified application ID.
+     * <p>Gets the Chat application details for the specified application ID. After migration to agents, this
+     * endpoint returns 404. Use the Agents API to look up agents instead.
      * 
      * @return The call builder
      */
@@ -439,7 +440,8 @@ public class ClientChat {
     /**
      * Gets the metadata for a custom Chat application
      * 
-     * <p>Gets the Chat application details for the specified application ID.
+     * <p>Gets the Chat application details for the specified application ID. After migration to agents, this
+     * endpoint returns 404. Use the Agents API to look up agents instead.
      * 
      * @param getChatApplicationRequest 
      * @return The response from the API call
@@ -453,7 +455,8 @@ public class ClientChat {
     /**
      * Gets the metadata for a custom Chat application
      * 
-     * <p>Gets the Chat application details for the specified application ID.
+     * <p>Gets the Chat application details for the specified application ID. After migration to agents, this
+     * endpoint returns 404. Use the Agents API to look up agents instead.
      * 
      * @param locale The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
      * @param timezoneOffset The offset of the client's timezone in minutes from UTC. e.g. PDT is -420 because it's 7 hours behind UTC.
@@ -471,7 +474,8 @@ public class ClientChat {
     /**
      * Gets the metadata for a custom Chat application
      * 
-     * <p>Gets the Chat application details for the specified application ID.
+     * <p>Gets the Chat application details for the specified application ID. After migration to agents, this
+     * endpoint returns 404. Use the Agents API to look up agents instead.
      * 
      * @param locale The client's preferred locale in rfc5646 format (e.g. `en`, `ja`, `pt-BR`). If omitted, the `Accept-Language` will be used. If not present or not supported, defaults to the closest match or `en`.
      * @param timezoneOffset The offset of the client's timezone in minutes from UTC. e.g. PDT is -420 because it's 7 hours behind UTC.

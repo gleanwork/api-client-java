@@ -34,7 +34,8 @@ public class ChatResponse implements Response {
     private HttpResponse<InputStream> rawResponse;
 
     /**
-     * OK
+     * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+     * returns `text/plain` with one ChatResponse JSON object per line.
      */
     private Optional<? extends com.glean.api_client.glean_api_client.models.components.ChatResponse> chatResponse;
 
@@ -87,7 +88,8 @@ public class ChatResponse implements Response {
     }
 
     /**
-     * OK
+     * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+     * returns `text/plain` with one ChatResponse JSON object per line.
      */
     @SuppressWarnings("unchecked")
     @JsonIgnore
@@ -128,7 +130,8 @@ public class ChatResponse implements Response {
     }
 
     /**
-     * OK
+     * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+     * returns `text/plain` with one ChatResponse JSON object per line.
      */
     public ChatResponse withChatResponse(com.glean.api_client.glean_api_client.models.components.ChatResponse chatResponse) {
         Utils.checkNotNull(chatResponse, "chatResponse");
@@ -138,7 +141,8 @@ public class ChatResponse implements Response {
 
 
     /**
-     * OK
+     * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+     * returns `text/plain` with one ChatResponse JSON object per line.
      */
     public ChatResponse withChatResponse(Optional<? extends com.glean.api_client.glean_api_client.models.components.ChatResponse> chatResponse) {
         Utils.checkNotNull(chatResponse, "chatResponse");
@@ -225,7 +229,8 @@ public class ChatResponse implements Response {
 
 
         /**
-         * OK
+         * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+         * returns `text/plain` with one ChatResponse JSON object per line.
          */
         public Builder chatResponse(com.glean.api_client.glean_api_client.models.components.ChatResponse chatResponse) {
             Utils.checkNotNull(chatResponse, "chatResponse");
@@ -234,7 +239,8 @@ public class ChatResponse implements Response {
         }
 
         /**
-         * OK
+         * OK. A non-streaming request returns a single `application/json` ChatResponse. A streaming request
+         * returns `text/plain` with one ChatResponse JSON object per line.
          */
         public Builder chatResponse(Optional<? extends com.glean.api_client.glean_api_client.models.components.ChatResponse> chatResponse) {
             Utils.checkNotNull(chatResponse, "chatResponse");
