@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 0359d4fe-2923-46fc-aaca-cf70b48dcfa1
 management:
-  docChecksum: a464dbc1f68d74140ba82beaf94e37a8
+  docChecksum: a8449f596ca1261afddc3a71ae446647
   docVersion: 0.9.0
-  speakeasyVersion: 1.814.6
-  generationVersion: 2.973.6
-  releaseVersion: 0.19.2
-  configChecksum: 5a003c7f5f7dcc8377669fe2f862bf90
+  speakeasyVersion: 1.814.7
+  generationVersion: 2.973.8
+  releaseVersion: 0.19.3
+  configChecksum: 1cf5461cacd1ac8acd5f1df023343439
   repoURL: https://github.com/gleanwork/api-client-java.git
   installationURL: https://github.com/gleanwork/api-client-java
   published: true
 persistentEdits:
-  generation_id: 27c805a0-a8a6-4edf-ac06-69d7e4e6b37f
-  pristine_commit_hash: 665fdfe40bb1f44bcfd0cf8bc0262d9c6cdad9f4
-  pristine_tree_hash: 24b4d408683d8cabcdfced94294477a2b6627154
+  generation_id: c84ad037-276e-4ba4-83c5-c273e42fafc5
+  pristine_commit_hash: 347b64a4846a9e80b6918cc019a0268781217ee2
+  pristine_tree_hash: 5e08100912701ffabd958bae3cd8368a6ef1282b
 features:
   java:
     acceptHeaders: 2.81.2
@@ -5486,8 +5486,8 @@ trackedFiles:
     pristine_git_object: 3decbce5bd40edbe278c1c5d2dbf585808e51d9a
   gradle.properties:
     id: 2afbb999f001
-    last_write_checksum: sha1:f3116b2f1c830187dc8638fc9669b6ead20c56bc
-    pristine_git_object: e75fe5a7e1bf90255156c7a4fcb8ca08d737c5ae
+    last_write_checksum: sha1:190721b3563d81b0078f1394a7827690b1c276f8
+    pristine_git_object: f00273d78ef8c54d73759cffa5add7af92d3ee4b
   gradle/wrapper/gradle-wrapper.jar:
     id: ec27dae6e852
     last_write_checksum: sha1:f725fb1467084142d74fd7cd8eab691ab3442611
@@ -5902,8 +5902,8 @@ trackedFiles:
     pristine_git_object: 7b602f4005b8033d4d3c3e71ea1d7118eb47abaa
   src/main/java/com/glean/api_client/glean_api_client/SDKConfiguration.java:
     id: d5fcc61f5992
-    last_write_checksum: sha1:01e1e94c109cbeb6f251c5249f7dacb0fcbeb9c3
-    pristine_git_object: c374306420fa9f22161d121b0ce7fcf412aef2ab
+    last_write_checksum: sha1:b675cfd1c33555bf34c06413faba721c159bc13d
+    pristine_git_object: fa6e9c8900d88e75c2c8e439746bb4fce766c441
   src/main/java/com/glean/api_client/glean_api_client/Search.java:
     id: f22d94b920b5
     last_write_checksum: sha1:1f78fef1e3e7efa317f39117e8ecd550bd2d0c30
@@ -16802,11 +16802,6 @@ generatedTests:
   get_/rest/api/v1/tools/list: "2025-06-09T18:03:44Z"
   post_/rest/api/v1/tools/call: "2025-06-09T18:03:44Z"
   listpolicies: "2025-06-09T18:03:44Z"
-releaseNotes: |
-  ## Java SDK Changes:
-  * `glean.chat.create()`:  `response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
-  * `glean.chat.resume()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
-  * `glean.chat.createStream()`:  `response.[].union(RESPONSE_COMPLETED).data.response.output[].content[].structuredOutput` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .gitattributes
   - USAGE.md

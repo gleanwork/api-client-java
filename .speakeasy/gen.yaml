@@ -32,7 +32,7 @@ generation:
     generateNewTests: false
     skipResponseBodyAssertions: false
 java:
-  version: 0.19.2
+  version: 0.19.3
   additionalDependencies: []
   additionalPlugins: []
   artifactID: glean-api-client
