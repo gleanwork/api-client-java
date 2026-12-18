@@ -79,13 +79,12 @@ Returns details of an [agent](https://developers.glean.com/agents/agents-api) cr
 package hello.world;
 
 import com.glean.api_client.glean_api_client.Glean;
-import com.glean.api_client.glean_api_client.models.errors.ErrorResponse;
 import com.glean.api_client.glean_api_client.models.operations.GetAgentResponse;
 import java.lang.Exception;
 
 public class Application {
 
-    public static void main(String[] args) throws ErrorResponse, Exception {
+    public static void main(String[] args) throws Exception {
 
         Glean sdk = Glean.builder()
                 .apiToken(System.getenv().getOrDefault("GLEAN_API_TOKEN", ""))
@@ -116,10 +115,9 @@ public class Application {
 
 ### Errors
 
-| Error Type                  | Status Code                 | Content Type                |
-| --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 404                         | application/json            |
-| models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
+| Error Type                 | Status Code                | Content Type               |
+| -------------------------- | -------------------------- | -------------------------- |
+| models/errors/APIException | 4XX, 5XX                   | \*/\*                      |
 
 ## update
 
@@ -228,7 +226,7 @@ public class Application {
 
 | Error Type                  | Status Code                 | Content Type                |
 | --------------------------- | --------------------------- | --------------------------- |
-| models/errors/ErrorResponse | 404, 422                    | application/json            |
+| models/errors/ErrorResponse | 422                         | application/json            |
 | models/errors/APIException  | 4XX, 5XX                    | \*/\*                       |
 
 ## import_
@@ -412,7 +410,7 @@ public class Application {
 
 | Error Type                                | Status Code                               | Content Type                              |
 | ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
-| models/errors/ErrorResponse               | 404, 409                                  | application/json                          |
+| models/errors/ErrorResponse               | 409                                       | application/json                          |
 | models/errors/UnauthorizedAgentToolsError | 422                                       | application/json                          |
 | models/errors/APIException                | 4XX, 5XX                                  | \*/\*                                     |
 

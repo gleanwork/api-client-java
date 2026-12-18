@@ -12,7 +12,7 @@ import java.util.Optional;
 /**
  * VerifyRequestAction
  * 
- * <p>The verification action requested.
+ * <p>The verification action is case-insensitive and defaults to VERIFY when omitted.
  */
 public enum VerifyRequestAction {
     VERIFY("VERIFY"),

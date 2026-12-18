@@ -73,30 +73,46 @@ public class PlatformChatCreateRequest {
     @JsonProperty("reasoning_effort")
     private Optional<? extends PlatformReasoningEffort> reasoningEffort;
 
+    /**
+     * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+     * response is constrained to the supplied JSON schema and returned in
+     * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+     * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+     * at `/text/format`.
+     * 
+     * <p>Structured output is not supported when `stream` is true.
+     */
+    @JsonInclude(Include.NON_ABSENT)
+    @JsonProperty("text")
+    private Optional<? extends PlatformChatCreateText> text;
+
     @JsonCreator
     public PlatformChatCreateRequest(
             @JsonProperty("input") PlatformChatCreateInput input,
             @JsonProperty("store") Optional<Boolean> store,
             @JsonProperty("conversation_id") Optional<String> conversationId,
             @JsonProperty("model") Optional<String> model,
-            @JsonProperty("reasoning_effort") Optional<? extends PlatformReasoningEffort> reasoningEffort) {
+            @JsonProperty("reasoning_effort") Optional<? extends PlatformReasoningEffort> reasoningEffort,
+            @JsonProperty("text") Optional<? extends PlatformChatCreateText> text) {
         Utils.checkNotNull(input, "input");
         Utils.checkNotNull(store, "store");
         Utils.checkNotNull(conversationId, "conversationId");
         Utils.checkNotNull(model, "model");
         Utils.checkNotNull(reasoningEffort, "reasoningEffort");
+        Utils.checkNotNull(text, "text");
         this.input = input;
         this.stream = Builder._SINGLETON_VALUE_Stream.value();
         this.store = store;
         this.conversationId = conversationId;
         this.model = model;
         this.reasoningEffort = reasoningEffort;
+        this.text = text;
     }
     
     public PlatformChatCreateRequest(
             PlatformChatCreateInput input) {
         this(input, Optional.empty(), Optional.empty(),
-            Optional.empty(), Optional.empty());
+            Optional.empty(), Optional.empty(), Optional.empty());
     }
 
     /**
@@ -156,6 +172,21 @@ public class PlatformChatCreateRequest {
     @JsonIgnore
     public Optional<PlatformReasoningEffort> reasoningEffort() {
         return (Optional<PlatformReasoningEffort>) reasoningEffort;
+    }
+
+    /**
+     * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+     * response is constrained to the supplied JSON schema and returned in
+     * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+     * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+     * at `/text/format`.
+     * 
+     * <p>Structured output is not supported when `stream` is true.
+     */
+    @SuppressWarnings("unchecked")
+    @JsonIgnore
+    public Optional<PlatformChatCreateText> text() {
+        return (Optional<PlatformChatCreateText>) text;
     }
 
     public static Builder builder() {
@@ -273,6 +304,37 @@ public class PlatformChatCreateRequest {
         return this;
     }
 
+    /**
+     * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+     * response is constrained to the supplied JSON schema and returned in
+     * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+     * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+     * at `/text/format`.
+     * 
+     * <p>Structured output is not supported when `stream` is true.
+     */
+    public PlatformChatCreateRequest withText(PlatformChatCreateText text) {
+        Utils.checkNotNull(text, "text");
+        this.text = Optional.ofNullable(text);
+        return this;
+    }
+
+
+    /**
+     * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+     * response is constrained to the supplied JSON schema and returned in
+     * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+     * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+     * at `/text/format`.
+     * 
+     * <p>Structured output is not supported when `stream` is true.
+     */
+    public PlatformChatCreateRequest withText(Optional<? extends PlatformChatCreateText> text) {
+        Utils.checkNotNull(text, "text");
+        this.text = text;
+        return this;
+    }
+
     @Override
     public boolean equals(java.lang.Object o) {
         if (this == o) {
@@ -288,14 +350,16 @@ public class PlatformChatCreateRequest {
             Utils.enhancedDeepEquals(this.store, other.store) &&
             Utils.enhancedDeepEquals(this.conversationId, other.conversationId) &&
             Utils.enhancedDeepEquals(this.model, other.model) &&
-            Utils.enhancedDeepEquals(this.reasoningEffort, other.reasoningEffort);
+            Utils.enhancedDeepEquals(this.reasoningEffort, other.reasoningEffort) &&
+            Utils.enhancedDeepEquals(this.text, other.text);
     }
     
     @Override
     public int hashCode() {
         return Utils.enhancedHash(
             input, stream, store,
-            conversationId, model, reasoningEffort);
+            conversationId, model, reasoningEffort,
+            text);
     }
     
     @Override
@@ -306,7 +370,8 @@ public class PlatformChatCreateRequest {
                 "store", store,
                 "conversationId", conversationId,
                 "model", model,
-                "reasoningEffort", reasoningEffort);
+                "reasoningEffort", reasoningEffort,
+                "text", text);
     }
 
     @SuppressWarnings("UnusedReturnValue")
@@ -321,6 +386,8 @@ public class PlatformChatCreateRequest {
         private Optional<String> model = Optional.empty();
 
         private Optional<? extends PlatformReasoningEffort> reasoningEffort = Optional.empty();
+
+        private Optional<? extends PlatformChatCreateText> text = Optional.empty();
 
         private Builder() {
           // force use of static builder() method
@@ -437,6 +504,37 @@ public class PlatformChatCreateRequest {
             return this;
         }
 
+
+        /**
+         * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+         * response is constrained to the supplied JSON schema and returned in
+         * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+         * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+         * at `/text/format`.
+         * 
+         * <p>Structured output is not supported when `stream` is true.
+         */
+        public Builder text(PlatformChatCreateText text) {
+            Utils.checkNotNull(text, "text");
+            this.text = Optional.ofNullable(text);
+            return this;
+        }
+
+        /**
+         * Optional configuration for the assistant's text response. When `format.type` is `JSON_SCHEMA`, the
+         * response is constrained to the supplied JSON schema and returned in
+         * `output[*].content[*].structured_output`. A `JSON_SCHEMA` request requires `model`, and the model
+         * must report `endpoints.chat.structured_output` in GET /api/models; otherwise the request is rejected
+         * at `/text/format`.
+         * 
+         * <p>Structured output is not supported when `stream` is true.
+         */
+        public Builder text(Optional<? extends PlatformChatCreateText> text) {
+            Utils.checkNotNull(text, "text");
+            this.text = text;
+            return this;
+        }
+
         public PlatformChatCreateRequest build() {
             if (store == null) {
                 store = _SINGLETON_VALUE_Store.value();
@@ -444,7 +542,7 @@ public class PlatformChatCreateRequest {
 
             return new PlatformChatCreateRequest(
                 input, store, conversationId,
-                model, reasoningEffort);
+                model, reasoningEffort, text);
         }
 
 

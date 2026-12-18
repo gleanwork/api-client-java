@@ -200,7 +200,7 @@ public class CreateAndStreamRun {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "404", "409")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "409")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
                     throw ErrorResponse.from(response);
                 } else {
@@ -214,7 +214,7 @@ public class CreateAndStreamRun {
                     throw APIException.from("Unexpected content-type received: " + contentType, response);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "403", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "4XX")) {
                 // no content
                 throw APIException.from("API error occurred", response);
             }
@@ -300,7 +300,7 @@ public class CreateAndStreamRun {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "404", "409")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "409")) {
                 if (Utils.contentTypeMatches(contentType, "application/json")) {
                     return ErrorResponse.fromAsync(response)
                             .thenCompose(CompletableFuture::failedFuture);
@@ -316,7 +316,7 @@ public class CreateAndStreamRun {
                     return Utils.createAsyncApiError(response, "Unexpected content-type received: " + contentType);
                 }
             }
-            if (Utils.statusCodeMatches(response.statusCode(), "400", "403", "4XX")) {
+            if (Utils.statusCodeMatches(response.statusCode(), "400", "401", "403", "404", "4XX")) {
                 // no content
                 return Utils.createAsyncApiError(response, "API error occurred");
             }

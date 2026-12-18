@@ -49922,7 +49922,7 @@ public class Application {
 
 ## retrieveApplication
 
-Gets the Chat application details for the specified application ID.
+Gets the Chat application details for the specified application ID. After migration to agents, this endpoint returns 404. Use the Agents API to look up agents instead.
 
 ### Example Usage
 
